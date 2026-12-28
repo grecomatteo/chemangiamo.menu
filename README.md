@@ -31,6 +31,7 @@ Nuxt 4 e TypeScript, PostgreSQL con Drizzle, CSS semplice, Docker.
 | `shared/` | Regole comuni a server e browser: tipi, controlli sui dati, tema, font, allergeni, prezzi |
 | `server/services/` | La logica: menu, accessi, foto, creazione clienti |
 | `server/api/` | API sottili che chiamano i servizi |
+| `public/marchio/`, `marchio/` | Logo e icone di Che Mangiamo, e il disegno da cui nascono |
 | `deploy/` | File per la VPS |
 
 Come viaggia una richiesta: `server/middleware/tenant.ts` legge il sottodominio e trova il ristorante. Da lì in poi ogni lettura e scrittura usa quel ristorante, mai un id arrivato dal browser. Le API dell'admin si scrivono solo con `defineAdminHandler`, che controlla ristorante, provenienza e accesso.
@@ -39,5 +40,6 @@ Come viaggia una richiesta: `server/middleware/tenant.ts` legge il sottodominio 
 
 - [Aggiungere un cliente](docs/nuovo-cliente.md)
 - [Aggiungere un template](docs/nuovo-template.md)
+- [Marchio: logo, colori e font](docs/marchio.md)
 - [VPS, tunnel Cloudflare e aggiornamenti](docs/vps.md)
 - [Piano](docs/piano.md) e [decisioni](docs/decisioni.md)
