@@ -50,7 +50,7 @@ Altre sfumature si ricavano con `color-mix()`, senza colori fissi.
 | `vetrina` | Griglia di schede con foto, barra delle categorie | Menu lunghi, anche con poche foto | `demo-hamburgeria` |
 | `storie` | Categorie come storie, poi un piatto per schermata da scorrere come i reel | Locali con foto di quasi tutti i piatti | `demo-due-fratelli` |
 
-In `storie` i piatti senza foto stanno insieme in un elenco, in fondo alla loro categoria. Una categoria tutta senza foto, per esempio le bibite, è solo un elenco. Una foto verticale (larga al massimo l'80% dell'altezza) riempie lo schermo, con il testo sopra. Una foto orizzontale o quadrata sta in alto, nitida, con il testo sotto e la stessa foto sfocata dietro, velata con il colore di sfondo, e l'inquadratura si sposta piano da un lato all'altro per mostrarla tutta. Il formato da chiedere ai locali è in [nuovo-cliente.md](nuovo-cliente.md#foto-da-chiedere-o-da-scattare).
+In `storie` i piatti senza foto stanno insieme in un elenco, in fondo alla loro categoria. Una categoria tutta senza foto, per esempio le bibite, è solo un elenco. Sul telefono il piatto sta al centro, sopra il testo, con qualunque foto: quelle orizzontali e quelle corte proseguono oltre i bordi con il loro riflesso sfocato, così non si taglia il piatto per riempire lo schermo. Sopra le foto i testi sono bianchi e il colore del locale non le copre: si vede in copertina, negli elenchi e sul computer. Il formato da chiedere ai locali è in [nuovo-cliente.md](nuovo-cliente.md#foto-da-chiedere-o-da-scattare).
 
 **Colori di `storie`.** Due combinazioni approvate, da copiare in `theme.colors`:
 

@@ -65,13 +65,13 @@ Crea `clienti/<nome>/cliente.json`. L'esempio più semplice è `clienti/demo-ost
 
 ### Foto da chiedere o da scattare
 
-- **Verticali, 9:16 o 3:4**, almeno 1080 px di larghezza. Con il telefono dritto e la fotocamera normale va già bene.
+- **Verticali, 3:4 o 9:16**, almeno 1080 px di larghezza. Con il telefono dritto e la fotocamera normale va già bene.
 - **Piatto intero al centro**, con un po' di tavolo intorno: i bordi possono finire tagliati.
 - **Luce naturale**, vicino a una finestra, senza flash. Stesso tavolo e stessa angolazione per tutti i piatti.
 - **Niente scritte, loghi o cornici** sopra la foto.
 - **File originali**, non quelli ricevuti in chat su WhatsApp, che sono compressi. Si possono mandare come documento.
 
-Le foto orizzontali che il locale ha già vanno bene lo stesso. Non si allungano e non si completano con parti inventate: il cliente deve vedere il piatto vero.
+Le foto orizzontali che il locale ha già vanno bene lo stesso. Se il piatto è spostato da un lato, ritagliale per metterlo al centro. Non si aggiungono parti inventate: chi legge deve vedere il piatto vero.
 
 ## 3. Prova sul computer
 
