@@ -2,6 +2,7 @@ import { asc, eq } from 'drizzle-orm'
 import { PLANS } from '../../shared/plans'
 import type { AdminItem, AdminSection, Photo, PublicMenu } from '../../shared/types'
 import type { Db } from '../db/client'
+import { previewVersion } from './preview'
 import { items, photos, restaurants, sections } from '../db/schema'
 
 export type Restaurant = typeof restaurants.$inferSelect
@@ -71,6 +72,7 @@ export async function publicMenu(db: Db, restaurant: Restaurant): Promise<Public
     theme: restaurant.theme,
     signature: PLANS[restaurant.plan].signature,
     draft: !isListed(restaurant),
+    preview: previewVersion(restaurant),
     sections: all.filter(section => section.visible).map(section => ({
       id: section.id,
       name: section.name,
