@@ -49,16 +49,6 @@ export async function savePhoto(db: Db, dataDir: string, restaurantId: string, s
   return { id, ...size }
 }
 
-/** Anteprima 1200 × 630 per i link condivisi: la foto di copertina, oppure il logo sul colore del locale. */
-export async function sharePreview(dataDir: string, { coverId, logoId, background }: { coverId: string | null, logoId: string | null, background: string }): Promise<Buffer | null> {
-  const size = { width: 1200, height: 630 }
-  const jpeg = { quality: 78, mozjpeg: true }
-  if (coverId) return sharp(photoFile(dataDir, coverId, 1600)).resize({ ...size, fit: 'cover' }).flatten({ background }).jpeg(jpeg).toBuffer()
-  if (!logoId) return null
-  const logo = await sharp(photoFile(dataDir, logoId, 960)).resize({ width: 640, height: 360, fit: 'inside' }).toBuffer()
-  return sharp({ create: { ...size, channels: 3, background } }).composite([{ input: logo }]).jpeg(jpeg).toBuffer()
-}
-
 /** Elimina le foto non più usate. Quelle di oggi restano: possono servire a un piatto non ancora salvato. */
 export async function cleanPhotos(db: Db, dataDir: string, restaurantId: string): Promise<void> {
   const removed = await db.delete(photos).where(and(
