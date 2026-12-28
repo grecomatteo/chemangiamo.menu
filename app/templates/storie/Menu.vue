@@ -132,6 +132,7 @@ async function share(item: MenuItem) {
           v-if="slide.kind === 'dish'" :id="slide.id" :data-slide="place" class="slide dish"
           :class="{ playing: place === current, paused, sold: slide.item.soldOut, story: isStory(slide.item.photo!) }"
         >
+          <div v-if="near(place) && !isStory(slide.item.photo!)" class="ambient" aria-hidden="true"><MenuPhoto :photo="slide.item.photo!" sizes="(min-width: 900px) 620px, 100vw" /></div>
           <div class="media" @click="paused = !paused">
             <LivePhoto v-if="near(place)" :photo="slide.item.photo!" :alt="slide.item.name" sizes="(min-width: 900px) 620px, 100vw" :eager="place - current < 2" />
             <PhPlay v-if="paused && place === current" class="play" :size="64" weight="fill" aria-hidden="true" />
@@ -238,22 +239,25 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
 .dish { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
 /* Foto orizzontale o quadrata: in alto e quasi intera. Se il testo è lungo, cede lei lo spazio. */
 .media { position: relative; flex: 0 1 max(114vw, 57%); min-height: 40%; overflow: hidden; border-radius: 0 0 32px 32px; background: var(--surface); }
+/* Dietro al testo si intravede la stessa foto, sfocata. È disegnata piccola e poi ingrandita: la sfocatura costa poco. */
+.ambient { position: absolute; top: 50%; left: 50%; width: 12.5%; height: 12.5%; overflow: hidden; transform: translate(-50%, -50%) scale(8.8); }
+.ambient img { width: 100%; height: 100%; object-fit: cover; filter: blur(5px); }
+.ambient::after { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 74%, transparent); }
 /* Foto in formato storia: a tutto schermo, con il testo sopra. */
-.story .media { position: absolute; inset: 0 0 auto; height: 88%; border-radius: 0; }
-.story .media::after { content: ''; position: absolute; inset: auto 0 -1px; height: 48%; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 55%, transparent) 45%, var(--bg)); }
+.story .media { position: absolute; inset: 0; border-radius: 0; }
 .playing .media { view-transition-name: storia; }
 .play { position: absolute; top: 45%; left: 50%; z-index: 1; translate: -50% -50%; color: #fff; filter: drop-shadow(0 2px 12px rgb(0 0 0 / .5)); opacity: .9; }
-.info { display: flex; flex: 1 0 auto; flex-direction: column; justify-content: space-between; gap: 16px; padding: 20px 20px max(32px, calc(env(safe-area-inset-bottom) + 16px)); }
-.story .info { position: absolute; inset: auto 0 0; padding-top: 80px; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 78%, transparent) 90px, var(--bg)); pointer-events: none; }
+.info { position: relative; display: flex; flex: 1 0 auto; flex-direction: column; justify-content: space-between; gap: 16px; padding: 20px 20px max(32px, calc(env(safe-area-inset-bottom) + 16px)); }
+.story .info { position: absolute; inset: auto 0 0; padding-top: 80px; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 74%, transparent) 90px, color-mix(in srgb, var(--bg) 84%, transparent)); pointer-events: none; }
 .info > * { pointer-events: auto; }
 .text { min-width: 0; }
 .place { font-size: .875rem; font-weight: 600; }
 .dish h2 { margin-top: 6px; font-family: var(--font-heading); font-size: clamp(2rem, 10.5vw, 2.75rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; overflow-wrap: break-word; }
 .description { font-size: 1rem; line-height: 1.4; color: var(--muted); }
-.dish .description { display: -webkit-box; overflow: hidden; margin-top: 10px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.dish .description { display: -webkit-box; color: color-mix(in srgb, var(--text) 86%, var(--bg)); overflow: hidden; margin-top: 10px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .price { margin-top: 14px; }
 .rail { display: flex; gap: 10px; }
-.rail button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 24px; background: var(--surface); font-size: .9375rem; font-weight: 700; transition: transform .15s ease-out; }
+.rail button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 24px; background: color-mix(in srgb, var(--text) 14%, transparent); font-size: .9375rem; font-weight: 700; transition: transform .15s ease-out; }
 .rail button:active { transform: scale(.96); }
 .sold :deep(img) { filter: grayscale(1); }
 
@@ -305,8 +309,8 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
   header nav a:hover { color: var(--text); }
   .dish { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 48px; max-width: 1180px; padding: 32px 96px 32px 24px; }
   .media { height: auto; min-height: 0; max-height: 100%; aspect-ratio: 1; border-radius: 28px; }
+  .ambient { display: none; }
   .story .media { position: relative; inset: auto; height: min(100%, 760px); aspect-ratio: auto; border-radius: 28px; }
-  .story .media::after { display: none; }
   .info, .story .info { position: static; justify-content: flex-start; gap: 32px; padding: 0; background: none; }
   .dish h2 { font-size: clamp(2.5rem, 4.2vw, 3.75rem); }
   .dish .description { font-size: 1.125rem; }
