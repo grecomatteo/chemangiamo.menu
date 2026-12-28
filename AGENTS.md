@@ -1,6 +1,6 @@
 # Istruzioni per chi lavora sul codice
 
-Parti dal README. Per un nuovo cliente segui `docs/nuovo-cliente.md`, per un template `docs/nuovo-template.md`.
+Parti dal README. Per un nuovo cliente segui `docs/nuovo-cliente.md`, per un template `docs/nuovo-template.md`. Prima di toccare l'aspetto o i testi di landing e admin leggi `docs/design-system.md` e `docs/marchio.md`.
 
 - Testi dell'interfaccia, documenti e commenti in italiano semplice. Nomi nel codice in inglese.
 - Un nuovo cliente non richiede codice: solo la cartella `clienti/<nome>`. Se serve codice, manca una funzione alla piattaforma.

@@ -76,10 +76,10 @@ function onMove(event: PointerEvent) {
 /* Il font lascia un po' di spazio sopra: così la lettera riempie la riga dal bordo alto alla base. */
 .row span { position: relative; top: -.05em; flex: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .row span { transition: font-stretch .7s cubic-bezier(.16, 1, .3, 1); }
+  .row span { transition: font-stretch .7s var(--ease); }
   .row.instant span { transition-duration: .12s; }
   .waiting .row span { font-stretch: var(--from) !important; transition: none; }
-  .load .row span { animation: settle 1s .15s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .load .row span { animation: settle 1s .15s var(--ease) backwards; }
   @keyframes settle { from { font-stretch: var(--from); } }
 }
 </style>
