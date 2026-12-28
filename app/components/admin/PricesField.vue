@@ -1,0 +1,42 @@
+<script setup lang="ts">
+import { PhPlus, PhX } from '@phosphor-icons/vue'
+
+/** Prezzi come testo, così si può scrivere liberamente "8,5". Il controllo avviene al salvataggio. */
+const rows = defineModel<{ label: string, price: string }[]>({ required: true })
+const many = ref(rows.value.length > 1 || !!rows.value[0]?.label)
+
+function add() {
+  if (rows.value.length) many.value = true
+  rows.value.push({ label: '', price: '' })
+}
+function remove(index: number) {
+  rows.value.splice(index, 1)
+  if (rows.value.length <= 1 && !rows.value[0]?.label) many.value = false
+}
+</script>
+
+<template>
+  <fieldset>
+    <legend class="legend">Prezzo</legend>
+    <div v-for="(row, i) in rows" :key="i" class="row">
+      <input v-if="many" v-model="row.label" class="input" maxlength="30" placeholder="Per esempio Calice" :aria-label="`Nome del prezzo ${i + 1}`">
+      <div class="euro">
+        <input v-model="row.price" class="input" inputmode="decimal" placeholder="0,00" autocomplete="off" :aria-label="many ? `Prezzo ${i + 1} in euro` : 'Prezzo in euro'">
+        <span aria-hidden="true">€</span>
+      </div>
+      <button v-if="many" type="button" class="icon-btn" :aria-label="`Togli il prezzo ${i + 1}`" @click="remove(i)"><PhX :size="18" /></button>
+    </div>
+    <button v-if="rows.length < 6" type="button" class="btn quiet add" @click="add">
+      <PhPlus :size="18" aria-hidden="true" />{{ rows.length ? 'Altro formato (Maxi, Bottiglia…)' : 'Aggiungi un prezzo' }}
+    </button>
+  </fieldset>
+</template>
+
+<style scoped>
+.row { display: flex; gap: 8px; }
+.row > .input { min-width: 0; }
+.euro { position: relative; flex: none; width: 116px; }
+.euro .input { padding-right: 32px; font-variant-numeric: tabular-nums; }
+.euro span { position: absolute; right: 12px; top: 50%; translate: 0 -50%; color: var(--muted); }
+.add { justify-self: start; margin-left: -16px; }
+</style>

@@ -1,14 +1,15 @@
 import { randomUUID } from 'node:crypto'
 import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { and, eq, lt, notExists, or, sql } from 'drizzle-orm'
+import { and, count, eq, lt, notExists, or, sql } from 'drizzle-orm'
 import sharp from 'sharp'
 import type { Photo } from '../../shared/types'
 import type { Db } from '../db/client'
 import { items, photos, restaurants } from '../db/schema'
 
 export const PHOTO_WIDTHS = [480, 960, 1600] as const
-const MAX_PIXELS = 80_000_000
+const MAX_PIXELS = 50_000_000
+const MAX_PHOTOS = 1500
 
 export class InvalidPhoto extends Error {}
 
@@ -19,6 +20,8 @@ const photoFile = (dataDir: string, id: string, width: number) => join(dataDir, 
  * i dati nascosti del telefono, compresa la posizione GPS.
  */
 export async function savePhoto(db: Db, dataDir: string, restaurantId: string, source: Buffer): Promise<Photo> {
+  const [stats] = await db.select({ count: count() }).from(photos).where(eq(photos.restaurantId, restaurantId))
+  if (stats!.count >= MAX_PHOTOS) throw new InvalidPhoto(`Massimo ${MAX_PHOTOS} foto`)
   const id = randomUUID()
   let files: { width: number, data: Buffer }[]
   let size: { width: number, height: number }

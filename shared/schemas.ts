@@ -33,6 +33,15 @@ export const sectionSchema = z.strictObject({
 })
 export type SectionInput = z.infer<typeof sectionSchema>
 
+/** Molti piatti in una volta, letti da un testo incollato. */
+export const importSchema = z.strictObject({
+  sections: z.array(z.strictObject({
+    name: required(80),
+    items: z.array(z.strictObject({ name: required(120), description: text(600), cents: cents.nullable() })).max(500),
+  })).min(1).max(60),
+})
+export type ImportInput = z.infer<typeof importSchema>
+
 export const restaurantSchema = z.strictObject({
   name: required(80),
   tagline: text(120),

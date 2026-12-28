@@ -1,0 +1,17 @@
+# Decisioni
+
+| Scelta | Perché |
+| --- | --- |
+| Una sola app per tutti i clienti | Una correzione vale per tutti; un cliente nuovo è una scheda, non un sito |
+| Nuxt con il backend nello stesso progetto | Un solo linguaggio e una sola cosa da pubblicare |
+| CSS semplice, senza Tailwind | Ogni template ha un carattere suo; colori e font del cliente sono variabili CSS |
+| PostgreSQL e foto sulla VPS | Nessun servizio esterno da pagare; copie semplici |
+| La scheda in `clienti/` serve solo alla creazione | Poi il menu è del ristoratore: un aggiornamento non può sovrascriverlo |
+| Allergeni "non indicati" diversi da "nessuno" | Non dichiariamo sicuro un piatto che nessuno ha controllato |
+| Sessioni nel database, un cookie per sottodominio | Si possono chiudere subito, e l'accesso di un locale non vale per un altro |
+| Accesso operatore unico, creato solo da riga di comando | Prepariamo noi il primo menu di ogni cliente; dal sito nessuno può diventare operatore |
+| Limite ai tentativi di accesso in memoria | Conta per connessione e per email, e verifica poche password insieme. L'app gira in un solo processo. Con più processi va spostato nel database |
+| Foto in WebP a 480, 960 e 1600 px | Leggere su telefoni economici; la ricodifica toglie la posizione GPS |
+| Font serviti da noi | Più veloci, e nessun dato dei visitatori va a Google |
+| Immagine Docker costruita da GitHub | La VPS la scarica soltanto: non usa le sue risorse per costruirla |
+| Un indirizzo jolly nel tunnel | Un cliente nuovo è online senza toccare Cloudflare |

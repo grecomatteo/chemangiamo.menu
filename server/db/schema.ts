@@ -83,11 +83,12 @@ export const items = pgTable('items', {
 
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
-  restaurantId: uuid('restaurant_id').notNull().references(() => restaurants.id, { onDelete: 'cascade' }),
+  /** null = operatore di Che Mangiamo: entra nell'admin di ogni ristorante. */
+  restaurantId: uuid('restaurant_id').references(() => restaurants.id, { onDelete: 'cascade' }),
   email: text('email').notNull(),
   passwordHash: text('password_hash').notNull(),
   createdAt: createdAt(),
-}, t => [unique('users_restaurant_email').on(t.restaurantId, t.email)])
+}, t => [unique('users_restaurant_email').on(t.restaurantId, t.email).nullsNotDistinct()])
 
 export const sessions = pgTable('sessions', {
   /** SHA-256 del token: chi legge il database non può entrare. */

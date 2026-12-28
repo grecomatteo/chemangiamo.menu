@@ -39,9 +39,10 @@
     "migrazione": "drizzle-kit generate",
     "lint": "eslint .",
     "types": "vue-tsc -b --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --exclude tests/http.test.ts",
     "build": "nuxt build && esbuild scripts/cliente.ts --bundle --platform=node --format=esm --external:sharp --external:pg-native --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\" --outfile=.output/server/cliente.mjs",
-    "verify": "npm run lint && npm run types && npm run test && npm run build",
-    "postinstall": "nuxt prepare"
+    "verify": "npm run lint && npm run types && npm run test && npm run build && npm run test:http",
+    "postinstall": "nuxt prepare",
+    "test:http": "vitest run tests/http.test.ts"
   }
 }
