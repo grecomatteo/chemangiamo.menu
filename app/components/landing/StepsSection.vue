@@ -4,7 +4,7 @@ import { steps } from '~/landing/content'
 
 <template>
   <section id="come-si-parte">
-    <h2><LandingBlockText :lines="['SI PARTE COSÌ']" :height=".105" play /></h2>
+    <h2><LandingBlockText :lines="['SI PARTE COSÌ']" :height=".105" scroll /></h2>
     <ol>
       <li v-for="step in steps" :key="step.title">
         <h3>{{ step.title }}</h3>

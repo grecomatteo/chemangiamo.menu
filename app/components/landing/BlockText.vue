@@ -4,61 +4,79 @@ import { fitLine } from '~/landing/letters'
 /**
  * Parole composte come il logo: ogni riga riempie la larghezza, allargando o stringendo le lettere.
  * `height` è l'altezza di una riga rispetto alla larghezza del blocco.
- * Passando sopra una lettera questa si allarga e le vicine le fanno posto.
+ * Con il mouse la lettera sotto il puntatore si allarga e le vicine le fanno posto.
+ * `play`: le lettere trovano posto quando il blocco compare. `scroll`: un'onda le allarga mentre si scorre.
  */
-const { lines, height = 130 / 548, play = false } = defineProps<{ lines: string[], height?: number, play?: boolean }>()
+const { lines, height = 130 / 548, play = false, scroll = false } = defineProps<{ lines: string[], height?: number, play?: boolean, scroll?: boolean }>()
 
-const wide = ref<string | null>(null)
+const wide = ref('')
 const squeezed = ref(false)
+const wave = ref<number | null>(null)
 
-const rows = computed(() => lines.map((line, row) => {
-  const weights = [...line].map((_, i) => {
-    if (squeezed.value) return (row + i) % 2 ? 2.1 : 0.6
-    return wide.value === `${row}-${i}` ? 1.7 : 1
-  })
-  return { ...fitLine(line, height, weights), row }
-}))
+function weight(row: number, i: number, count: number): number {
+  if (squeezed.value) return (row + i) % 2 ? 2.6 : 0.5
+  if (wide.value) return wide.value === `${row}-${i}` ? 1.9 : 1
+  if (wave.value !== null) return 1 + 1.8 * Math.exp(-(((i + 0.5) / count - wave.value) ** 2) * 14)
+  return 1
+}
+const rows = computed(() => lines.map((line, row) =>
+  fitLine(line, height, [...line].map((_, i) => weight(row, i, line.length)))))
 
-// Le lettere partono sproporzionate e trovano posto la prima volta che si vedono.
 const root = useTemplateRef('root')
 let observer: IntersectionObserver | undefined
-onMounted(() => {
-  if (!play || !root.value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  squeezed.value = true
-  observer = new IntersectionObserver(([entry]) => {
-    if (!entry?.isIntersecting) return
-    observer?.disconnect()
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      squeezed.value = false
-    }))
-  }, { threshold: 0.35 })
-  observer.observe(root.value)
+let stop: (() => void) | undefined
+onMounted(async () => {
+  if (!root.value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (play) {
+    squeezed.value = true
+    observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return
+      observer?.disconnect()
+      setTimeout(() => {
+        squeezed.value = false
+      }, 60)
+    }, { threshold: 0.4 })
+    observer.observe(root.value)
+  }
+  if (scroll) {
+    const trigger = root.value
+    stop = await onScroll({ trigger, start: 'top bottom', end: 'bottom top', onUpdate: ({ progress }) => {
+      wave.value = progress * 1.6 - 0.3
+    } })
+  }
 })
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  stop?.()
+})
 
 function onMove(event: PointerEvent) {
-  if (event.pointerType !== 'mouse') return
-  wide.value = (event.target as HTMLElement).dataset.at ?? wide.value
+  if (event.pointerType === 'mouse') wide.value = (event.target as HTMLElement).dataset.at ?? wide.value
 }
 </script>
 
 <template>
   <span ref="root" class="block-text">
     <span class="sr-only">{{ lines.join(' ') }}</span>
-    <span class="rows" aria-hidden="true" @pointermove="onMove" @pointerleave="wide = null">
-      <span v-for="{ size, letters, row } in rows" :key="row" class="row" :style="{ fontSize: `${size}cqw`, height: `${height * 100}cqw` }">
-        <span v-for="(letter, i) in letters" :key="i" :data-at="`${row}-${i}`" :style="{ fontStretch: `${letter.stretch}%`, transitionDelay: squeezed ? '0s' : undefined }">{{ letter.char }}</span>
-      </span>
+    <span class="rows" aria-hidden="true" @pointermove="onMove" @pointerleave="wide = ''">
+      <span
+        v-for="(line, row) in rows" :key="row" class="row" :class="{ accent: row > 0 && /[ÀÈÉÌÒÙ]/.test(lines[row]!), instant: wave !== null && !wide }"
+        :style="{ fontSize: `${line.size.toFixed(3)}cqw`, height: `${line.height.toFixed(3)}cqw` }"
+      ><span v-for="(letter, i) in line.letters" :key="i" :data-at="`${row}-${i}`" :style="{ fontStretch: `${letter.stretch}%` }">{{ letter.char }}</span></span>
     </span>
   </span>
 </template>
 
 <style scoped>
 .block-text { position: relative; display: block; container-type: inline-size; }
-.rows { display: grid; gap: calc(v-bind(height) * 6.9cqw); }
-.row { display: flex; justify-content: space-between; align-items: flex-end; font-family: var(--font-block); font-weight: 400; letter-spacing: 0; line-height: 1; white-space: pre; user-select: none; }
-.row span { display: block; height: 100%; }
+.rows { display: block; }
+.row { display: flex; margin-inline: -.024em; font-family: var(--font-block); font-weight: 400; line-height: .7; letter-spacing: 0; white-space: pre; user-select: none; }
+.row + .row { margin-top: .048em; }
+.row.accent { margin-top: .26em; }
+/* Il font lascia un po' di spazio sopra: così la lettera riempie la riga dal bordo alto alla base. */
+.row span { position: relative; top: -.05em; flex: none; }
 @media (prefers-reduced-motion: no-preference) {
   .row span { transition: font-stretch .7s cubic-bezier(.16, 1, .3, 1); }
+  .row.instant span { transition-duration: .12s; }
 }
 </style>

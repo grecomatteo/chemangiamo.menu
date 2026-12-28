@@ -31,7 +31,7 @@ section { padding-top: var(--gap); }
 ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 li { position: relative; flex: none; width: 84vw; overflow: hidden; scroll-snap-align: center; }
 button { position: relative; z-index: 1; display: block; width: 100%; padding: 22px 20px 0; border: 0; background: none; text-align: left; }
-button strong { display: block; font-family: var(--font-block); font-size: 2rem; font-stretch: 100%; font-weight: 400; line-height: 1; text-transform: uppercase; }
+button strong { display: block; font-family: var(--font-block); font-size: 2rem; font-stretch: 130%; font-weight: 400; line-height: 1; text-transform: uppercase; }
 button span { display: block; margin-top: 8px; font-weight: 600; }
 .screens { display: flex; justify-content: center; gap: 12px; height: 320px; margin-top: 24px; }
 .screens img { flex: none; width: 37vw; height: auto; align-self: flex-start; border-radius: 9%/4.2%; box-shadow: 0 12px 32px -10px rgb(0 0 0 / .45); }

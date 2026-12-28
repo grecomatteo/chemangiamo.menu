@@ -1,5 +1,5 @@
 /* Identità di Che Mangiamo: giallo, nero e le lettere del logo. I menu dei clienti non la usano. */
-@font-face { font-family: "CM Blocco"; src: url("/fonts/che-mangiamo.woff2") format("woff2"); font-stretch: 50% 200%; font-display: swap; }
+@font-face { font-family: "Che Mangiamo"; src: url("/fonts/che-mangiamo.woff2") format("woff2"); font-stretch: 100% 300%; font-display: swap; }
 @font-face { font-family: "CM Testi"; src: url("/fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 .landing {
@@ -9,7 +9,7 @@
   --paper: #ffffff;
   --line: #d8d4cb;
   --error: #b3170b;
-  --font-block: "CM Blocco", "Arial Black", sans-serif;
+  --font-block: "Che Mangiamo", "Arial Black", sans-serif;
   --font-body: "CM Testi", sans-serif;
   --radius: 12px;
 
@@ -20,7 +20,7 @@
   font-family: var(--font-body);
   font-size: 1.0625rem;
 }
-.landing h2 { font-family: var(--font-block); font-size: clamp(2rem, 4.6vw, 3.75rem); font-weight: 400; line-height: 1.04; text-transform: uppercase; }
+.landing h2 { font-family: var(--font-block); font-size: clamp(2rem, 4.6vw, 3.75rem); font-stretch: 130%; font-weight: 400; line-height: 1.04; text-transform: uppercase; }
 .landing h3 { font-weight: 750; line-height: 1.2; }
 .landing .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .landing .button {

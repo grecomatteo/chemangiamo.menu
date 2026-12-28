@@ -5,12 +5,10 @@ const fonts = ['che-mangiamo', 'hanken-grotesk']
 const place = ref('')
 const plan = ref('Non so ancora')
 
+useBrandHead()
 useHead({
   title: 'Che Mangiamo: menu digitali per ristoranti',
-  link: [
-    ...fonts.map(font => ({ rel: 'preload' as const, as: 'font' as const, type: 'font/woff2', href: `/fonts/${font}.woff2`, crossorigin: 'anonymous' as const })),
-    { rel: 'icon', type: 'image/svg+xml', href: '/marchio/icona-piccola.svg' },
-  ],
+  link: fonts.map(font => ({ rel: 'preload', as: 'font', type: 'font/woff2', href: `/fonts/${font}.woff2`, crossorigin: 'anonymous' as const })),
   meta: [{ name: 'theme-color', content: '#ffcd12' }],
 })
 // noindex finché i prezzi sono di esempio e il modulo non spedisce: vedi docs/piano.md
@@ -42,7 +40,7 @@ useSeoMeta({
       <LandingContactSection v-model:place="place" v-model:plan="plan" />
     </main>
     <footer>
-      <LandingBlockText :lines="['CHEMANGIAMO']" :height=".119" />
+      <LandingBlockText :lines="['CHEMANGIAMO']" :height=".119" scroll />
       <p>Menu digitali per ristoranti</p>
     </footer>
   </div>
