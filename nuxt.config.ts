@@ -1,6 +1,8 @@
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint'],
   devtools: { enabled: false },
+  // Senza questo, al primo avvio Nuxt fa una domanda nel terminale e resta fermo.
+  telemetry: false,
   app: {
     head: {
       htmlAttrs: { lang: 'it' },
