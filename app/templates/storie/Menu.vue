@@ -20,6 +20,8 @@ const current = ref(0)
 const moved = ref(false)
 let ready = false
 const paused = ref(false)
+/** Sul telefono, sopra una foto, i testi sono sempre bianchi: il colore del locale non la copre. */
+const overPhoto = computed(() => slides.value[current.value]?.kind === 'dish')
 const section = computed(() => slides.value[current.value]?.section.id)
 const lastSection = useState('storie-section', () => '')
 /** Solo le foto vicine a quella visibile restano nella pagina: un menu lungo non riempie la memoria. */
@@ -114,7 +116,7 @@ async function share(item: MenuItem) {
 <template>
   <div class="storie page">
     <h1 class="hidden">Menu di {{ menu.restaurant.name }}</h1>
-    <header>
+    <header :class="{ over: overPhoto }">
       <NuxtLink to="/" class="round" aria-label="Torna alle categorie"><PhCaretLeft :size="24" weight="bold" aria-hidden="true" /></NuxtLink>
       <nav ref="tabs" aria-label="Categorie del menu">
         <a
@@ -132,14 +134,13 @@ async function share(item: MenuItem) {
           v-if="slide.kind === 'dish'" :id="slide.id" :data-slide="place" class="slide dish"
           :class="{ playing: place === current, paused, sold: slide.item.soldOut, story: isStory(slide.item.photo!) }"
         >
-          <div v-if="near(place) && !isStory(slide.item.photo!)" class="ambient" aria-hidden="true"><MenuPhoto :photo="slide.item.photo!" sizes="(min-width: 900px) 620px, 100vw" /></div>
-          <div class="media" @click="paused = !paused">
+          <div v-if="near(place)" class="ambient" aria-hidden="true"><MenuPhoto :photo="slide.item.photo!" sizes="(min-width: 900px) 620px, 100vw" /></div>
+          <div class="media" :style="{ '--ratio': slide.item.photo!.width / slide.item.photo!.height }" @click="paused = !paused">
             <LivePhoto v-if="near(place)" :photo="slide.item.photo!" :alt="slide.item.name" sizes="(min-width: 900px) 620px, 100vw" :eager="place - current < 2" />
             <PhPlay v-if="paused && place === current" class="play" :size="64" weight="fill" aria-hidden="true" />
           </div>
           <div class="info">
             <div class="text">
-              <p class="place">{{ slide.section.name }}, {{ slide.position }} di {{ slide.total }}</p>
               <h2>{{ slide.item.name }}</h2>
               <p v-if="slide.item.description" class="description" @click="openDetail(slide.item)">{{ slide.item.description }}</p>
               <PriceList class="price" :item="slide.item" />
@@ -242,17 +243,19 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
 /* Dietro al testo si intravede la stessa foto, sfocata. È disegnata piccola e poi ingrandita: la sfocatura costa poco. */
 .ambient { position: absolute; top: 50%; left: 50%; width: 12.5%; height: 12.5%; overflow: hidden; transform: translate(-50%, -50%) scale(8.8); }
 .ambient img { width: 100%; height: 100%; object-fit: cover; filter: blur(5px); }
-.ambient::after { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 74%, transparent); }
-/* Foto in formato storia: a tutto schermo, con il testo sopra. */
-.story .media { position: absolute; inset: 0; border-radius: 0; }
+.ambient::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / .74); }
+/* Foto in formato storia: a tutto schermo. Si ferma prima del testo, che così non copre il piatto, e sfuma nella sua copia sfocata. */
+/* Sotto continua il bordo basso della foto, di solito il tavolo: così il passaggio si nota poco. */
+.story .ambient img { transform: scale(2.4); transform-origin: 50% 100%; }
+.story .ambient::after { background: rgb(0 0 0 / .3); }
+.story .media { position: absolute; inset: 0 0 auto; height: min(100% - 170px, 130vw / var(--ratio)); border-radius: 0; background: none; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
 .playing .media { view-transition-name: storia; }
 .play { position: absolute; top: 45%; left: 50%; z-index: 1; translate: -50% -50%; color: #fff; filter: drop-shadow(0 2px 12px rgb(0 0 0 / .5)); opacity: .9; }
 .info { position: relative; display: flex; flex: 1 0 auto; flex-direction: column; justify-content: space-between; gap: 16px; padding: 20px 20px max(32px, calc(env(safe-area-inset-bottom) + 16px)); }
-.story .info { position: absolute; inset: auto 0 0; padding-top: 80px; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 74%, transparent) 90px, color-mix(in srgb, var(--bg) 84%, transparent)); pointer-events: none; }
+.story .info { position: absolute; inset: auto 0 0; padding-top: 56px; background: linear-gradient(transparent, rgb(0 0 0 / .42)); text-shadow: 0 1px 14px rgb(0 0 0 / .55); pointer-events: none; }
 .info > * { pointer-events: auto; }
 .text { min-width: 0; }
-.place { font-size: .875rem; font-weight: 600; }
-.dish h2 { margin-top: 6px; font-family: var(--font-heading); font-size: clamp(2rem, 10.5vw, 2.75rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; overflow-wrap: break-word; }
+.dish h2 { font-family: var(--font-heading); font-size: clamp(2rem, 10.5vw, 2.75rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; overflow-wrap: break-word; }
 .description { font-size: 1rem; line-height: 1.4; color: var(--muted); }
 .dish .description { display: -webkit-box; color: color-mix(in srgb, var(--text) 86%, var(--bg)); overflow: hidden; margin-top: 10px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .price { margin-top: 14px; }
@@ -299,6 +302,10 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
 .result { flex: 1; min-width: 0; font-weight: 600; line-height: 1.3; overflow-wrap: break-word; }
 .from { flex: none; font-variant-numeric: tabular-nums; color: var(--muted); }
 
+@media (max-width: 899.98px) {
+  .dish, header.over, .hint { --bg: #000; --text: #fff; --muted: rgb(255 255 255 / .84); color: var(--text); }
+  header.over { background: linear-gradient(rgb(0 0 0 / .5), transparent); }
+}
 @media (min-width: 900px) {
   .page { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
   header { position: static; flex-direction: column; align-items: stretch; gap: 8px; min-height: 0; padding: 28px 12px 28px 28px; background: none; }
@@ -310,8 +317,8 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
   .dish { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 48px; max-width: 1180px; padding: 32px 96px 32px 24px; }
   .media { height: auto; min-height: 0; max-height: 100%; aspect-ratio: 1; border-radius: 28px; }
   .ambient { display: none; }
-  .story .media { position: relative; inset: auto; height: min(100%, 760px); aspect-ratio: auto; border-radius: 28px; }
-  .info, .story .info { position: static; justify-content: flex-start; gap: 32px; padding: 0; background: none; }
+  .story .media { position: relative; inset: auto; height: min(100%, 760px); aspect-ratio: auto; border-radius: 28px; -webkit-mask-image: none; mask-image: none; }
+  .info, .story .info { position: static; justify-content: flex-start; gap: 32px; padding: 0; background: none; text-shadow: none; }
   .dish h2 { font-size: clamp(2.5rem, 4.2vw, 3.75rem); }
   .dish .description { font-size: 1.125rem; }
   .price { margin-top: 22px; }

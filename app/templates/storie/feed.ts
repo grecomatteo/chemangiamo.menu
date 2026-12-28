@@ -1,6 +1,6 @@
 import type { MenuItem, MenuSection, Photo } from '../../../shared/types'
 
-export interface DishSlide { kind: 'dish', id: string, section: MenuSection, item: MenuItem, position: number, total: number }
+export interface DishSlide { kind: 'dish', id: string, section: MenuSection, item: MenuItem }
 export interface ListSlide { kind: 'list', id: string, section: MenuSection, items: MenuItem[] }
 export type Slide = DishSlide | ListSlide
 
@@ -12,8 +12,7 @@ export function buildSlides(sections: MenuSection[]): Slide[] {
   return sections.flatMap((section) => {
     const dishes = section.items.filter(item => item.photo)
     const rest = section.items.filter(item => !item.photo)
-    const slides: Slide[] = dishes.map((item, index) =>
-      ({ kind: 'dish', id: item.id, section, item, position: index + 1, total: dishes.length }))
+    const slides: Slide[] = dishes.map(item => ({ kind: 'dish', id: item.id, section, item }))
     if (rest.length) slides.push({ kind: 'list', id: `elenco-${section.id}`, section, items: rest })
     return slides
   })

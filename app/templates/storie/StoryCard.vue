@@ -30,7 +30,6 @@ const next = () => { shown.value = (shown.value + 1) % photos.value.length }
     </span>
     <span class="label">
       <span class="name">{{ section.name }}</span>
-      <span class="count">{{ section.items.length }} {{ section.items.length === 1 ? 'prodotto' : 'prodotti' }}</span>
     </span>
   </NuxtLink>
 </template>
@@ -39,20 +38,18 @@ const next = () => { shown.value = (shown.value + 1) % photos.value.length }
 .card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; overflow: hidden; border-radius: 28px; background: var(--surface); text-decoration: none; transform: scale(.94); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
 .card.playing { transform: none; }
 .card:active { transform: scale(.97); }
-.photo { bottom: 25%; opacity: 0; transition: opacity .5s; }
+.photo { bottom: 20%; opacity: 0; transition: opacity .5s; }
 .photo.story { bottom: 0; }
 .photo.on { opacity: 1; }
 .bars { position: absolute; inset: 0 0 auto; display: flex; gap: 5px; padding: 14px 20px 44px; background: linear-gradient(rgb(0 0 0 / .45), transparent); }
 .bars > span { flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: rgb(255 255 255 / .45); }
 .bars i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
 .bars .done i { transform: none; }
-.label { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 25%; padding: 14px 20px; background: var(--surface); }
-.over .label { padding: 96px 20px 24px; background: linear-gradient(transparent, color-mix(in srgb, var(--surface) 78%, transparent) 52%, var(--surface)); }
+.label { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 20%; padding: 14px 20px; background: var(--surface); }
+.over .label { padding: 64px 20px 22px; background: linear-gradient(transparent, rgb(0 0 0 / .5)); color: #fff; text-shadow: 0 1px 14px rgb(0 0 0 / .5); }
 .name { display: block; font-family: var(--font-heading); font-size: 1.75rem; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; overflow-wrap: break-word; text-wrap: balance; }
-.count { display: block; margin-top: 6px; font-size: .9375rem; color: var(--muted); }
 .plain { justify-content: space-between; background: var(--accent); color: var(--on-accent); }
 .plain .label { background: none; }
-.plain .count { color: inherit; }
 .names { display: grid; gap: 10px; padding: 24px 20px 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.25; }
 .names span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

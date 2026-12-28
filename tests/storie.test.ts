@@ -14,7 +14,6 @@ const slides = buildSlides(sections)
 describe('schermate del template storie', () => {
   it('una per piatto con foto, poi un solo elenco per quelli senza', () => {
     expect(slides.map(({ id }) => id)).toEqual(['a', 'c', 'd', 'e', 'elenco-pizze', 'elenco-bibite'])
-    expect(slides[1]).toMatchObject({ position: 2, total: 4 })
   })
   it('ogni piatto del menu si trova in una schermata', () => {
     expect(sections.flatMap(({ items }) => items).every(({ id }) => findSlide(slides, id) >= 0)).toBe(true)
