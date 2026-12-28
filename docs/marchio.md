@@ -99,6 +99,6 @@ Il font ha solo maiuscole (le minuscole diventano maiuscole), numeri, `À È É 
 }
 ```
 
-`font-stretch` allarga le lettere da 100% a 300% senza deformare i tagli, e si può animare. Per un blocco come il logo, ogni riga sta su un elemento a parte con `line-height: .749` e una larghezza diversa, scelta perché le righe finiscano insieme: nel logo CHE 205.5%, MAN 177%, GIA 221.6%, MO 259.4%. Con `line-height: .749` gli accenti toccano la riga sopra: in quel caso serve almeno `.95`.
+`font-stretch` allarga le lettere da 100% a 300% senza deformare i tagli, e si può animare. Per un blocco come il logo, ogni riga sta su un elemento a parte con `line-height: .749` e una larghezza diversa, scelta perché le righe finiscano insieme: nel logo CHE 205.5%, MAN 177%, GIA 230.3%, MO 259.4%. Con `line-height: .749` gli accenti toccano la riga sopra: in quel caso serve almeno `.95`.
 
 Per cambiare il disegno si modifica `marchio/font.py`, poi `node marchio/immagini.mjs` rifà i PNG.
