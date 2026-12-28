@@ -47,8 +47,8 @@ h1 { max-width: 100%; font-family: var(--font-heading); font-size: clamp(2.25rem
 
 @media (min-width: 768px) {
   .cover { flex-direction: row-reverse; }
-  .photo { flex: 1.15; height: 100dvh; position: sticky; top: 0; border-radius: 28px 0 0 28px; }
-  .content { flex: 1; align-items: flex-start; justify-content: center; padding: 48px clamp(40px, 7vw, 120px); text-align: left; }
+  .photo { flex: 1.15; min-width: 0; height: 100dvh; position: sticky; top: 0; border-radius: 28px 0 0 28px; }
+  .content { flex: 1; min-width: 0; align-items: flex-start; justify-content: center; padding: 48px clamp(40px, 7vw, 120px); text-align: left; }
   h1 { font-size: clamp(3rem, 5vw, 4.5rem); }
   .logo { max-width: 340px; max-height: 180px; }
   .tagline { font-size: 1.1875rem; }
