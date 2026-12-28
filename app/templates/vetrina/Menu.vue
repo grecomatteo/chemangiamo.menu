@@ -170,7 +170,8 @@ nav a { flex: none; padding: 0 20px; border: 1px solid var(--line); border-radiu
 nav a[aria-current] { border-color: var(--text); background: var(--text); color: var(--bg); }
 main { padding: 0 var(--edge); }
 section { padding-bottom: 20px; scroll-margin-top: calc(var(--top) - 1px); }
-h2 { position: sticky; top: calc(var(--top) - 1px); z-index: 1; padding: 10px 0; background: var(--bg); font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 700; line-height: 24px; letter-spacing: -.3px; }
+/* Copre anche l'ombra ai lati delle schede, che sotto il titolo sfumano invece di essere tagliate a metà. */
+h2 { position: sticky; top: calc(var(--top) - 1px); z-index: 1; margin: 0 -4px; padding: 10px 4px; background: linear-gradient(var(--bg) calc(100% - 10px), transparent); font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 700; line-height: 24px; letter-spacing: -.3px; }
 .section-text { margin: -4px 0 12px; color: var(--muted); }
 section ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
 .empty { padding: 48px 0; font-size: .9375rem; text-align: center; color: var(--muted); }

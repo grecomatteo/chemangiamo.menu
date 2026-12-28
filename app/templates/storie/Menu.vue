@@ -165,7 +165,8 @@ async function share(item: MenuItem) {
         </section>
       </template>
 
-      <footer v-if="slides.length" class="slide end">
+      <!-- Vale come l'ultima schermata: la categoria attiva resta quella giusta anche arrivando qui con un salto. -->
+      <footer v-if="slides.length" class="slide end" :data-slide="slides.length - 1">
         <p v-if="menu.restaurant.coverChargeCents">Coperto {{ formatPrice(menu.restaurant.coverChargeCents) }}</p>
         <p v-if="menu.restaurant.note" class="note">{{ menu.restaurant.note }}</p>
         <p>Per allergie o intolleranze rivolgiti al personale prima di ordinare.</p>
