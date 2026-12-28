@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildSlides, findSlide, isStory, storyPhotos } from '../app/templates/storie/feed'
+import { buildSlides, findSlide, storyPhotos } from '../app/templates/storie/feed'
 import type { MenuItem, MenuSection } from '../shared/types'
 
 const item = (id: string, photo = true): MenuItem =>
@@ -25,9 +25,5 @@ describe('schermate del template storie', () => {
   })
   it('nella scheda della sezione mostra al massimo tre foto', () => {
     expect(storyPhotos(sections[0]!).map(({ id }) => id)).toEqual(['foto-a', 'foto-c', 'foto-d'])
-  })
-  it('a tutto schermo vanno solo le foto in formato storia', () => {
-    const shapes = [[9, 16], [3, 4], [1, 1], [4, 3]].map(([width, height]) => isStory({ id: 'f', width: width!, height: height! }))
-    expect(shapes).toEqual([true, true, false, false])
   })
 })

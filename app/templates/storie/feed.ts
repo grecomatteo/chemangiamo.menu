@@ -28,6 +28,3 @@ export function findSlide(slides: Slide[], id: string): number {
 export function storyPhotos(section: MenuSection): Photo[] {
   return section.items.flatMap(({ photo }) => photo ?? []).slice(0, 3)
 }
-
-/** Una foto in formato storia riempie lo schermo. Le altre stanno in alto, con il testo sotto. */
-export const isStory = (photo: Photo) => photo.width / photo.height <= .8

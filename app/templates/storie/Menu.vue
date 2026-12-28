@@ -3,7 +3,7 @@ import { PhCaretDown, PhCaretLeft, PhCaretUp, PhGrains, PhMagnifyingGlass, PhPla
 import { ALLERGENS, TAGS } from '#shared/allergens'
 import { formatPrice } from '#shared/price'
 import type { MenuItem, PublicMenu } from '#shared/types'
-import { buildSlides, findSlide, isStory } from './feed'
+import { buildSlides, findSlide } from './feed'
 import LivePhoto from './LivePhoto.vue'
 import PriceList from './PriceList.vue'
 import SheetDialog from './SheetDialog.vue'
@@ -94,6 +94,8 @@ const searching = ref(false)
 const query = ref('')
 const index = useTemplateRef('index')
 const found = computed(() => searchSections(filled.value, query.value))
+/** Miniature solo dove le hanno quasi tutti, così i nomi restano allineati. */
+const mostlyPhotos = (items: MenuItem[]) => items.filter(({ photo }) => photo).length * 2 > items.length
 function pick(id: string) {
   index.value?.requestClose()
   goToId(id)
@@ -132,16 +134,15 @@ async function share(item: MenuItem) {
       <template v-for="(slide, place) in slides" :key="slide.id">
         <article
           v-if="slide.kind === 'dish'" :id="slide.id" :data-slide="place" class="slide dish"
-          :class="{ playing: place === current, paused, sold: slide.item.soldOut, story: isStory(slide.item.photo!) }"
+          :class="{ playing: place === current, paused, sold: slide.item.soldOut }"
         >
-          <div v-if="near(place)" class="ambient" aria-hidden="true"><MenuPhoto :photo="slide.item.photo!" sizes="(min-width: 900px) 620px, 100vw" /></div>
-          <div class="media" :style="{ '--ratio': slide.item.photo!.width / slide.item.photo!.height }" @click="paused = !paused">
-            <LivePhoto v-if="near(place)" :photo="slide.item.photo!" :alt="slide.item.name" sizes="(min-width: 900px) 620px, 100vw" :eager="place - current < 2" />
+          <div class="media" @click="paused = !paused">
+            <LivePhoto v-if="near(place)" extend :photo="slide.item.photo!" :alt="slide.item.name" sizes="(min-width: 900px) 620px, 100vw" :eager="place - current < 2" />
             <PhPlay v-if="paused && place === current" class="play" :size="64" weight="fill" aria-hidden="true" />
           </div>
           <div class="info">
             <div class="text">
-              <h2>{{ slide.item.name }}</h2>
+              <h2 :class="{ long: slide.item.name.length > 28 }">{{ slide.item.name }}</h2>
               <p v-if="slide.item.description" class="description" @click="openDetail(slide.item)">{{ slide.item.description }}</p>
               <PriceList class="price" :item="slide.item" />
             </div>
@@ -172,12 +173,12 @@ async function share(item: MenuItem) {
         <p v-if="menu.restaurant.coverChargeCents">Coperto {{ formatPrice(menu.restaurant.coverChargeCents) }}</p>
         <p v-if="menu.restaurant.note" class="note">{{ menu.restaurant.note }}</p>
         <p>Per allergie o intolleranze rivolgiti al personale prima di ordinare.</p>
-        <NuxtLink to="/" class="back">Torna alle categorie</NuxtLink>
+        <NuxtLink to="/" class="again">Torna alle categorie</NuxtLink>
         <MenuSignature :menu="menu" />
       </footer>
     </main>
 
-    <p v-if="!moved && slides.length > 1 && slides[current]?.kind === 'dish'" class="hint" aria-hidden="true"><PhCaretUp :size="18" weight="bold" />Scorri</p>
+    <p v-if="!moved && slides.length > 1 && slides[current]?.kind === 'dish'" class="swipe" aria-hidden="true"><PhCaretUp :size="18" weight="bold" />Scorri</p>
     <div class="arrows">
       <button type="button" class="round" aria-label="Precedente" :disabled="current === 0" @click="goTo(current - 1, true)"><PhCaretUp :size="24" weight="bold" aria-hidden="true" /></button>
       <button type="button" class="round" aria-label="Successivo" :disabled="current >= slides.length - 1" @click="goTo(current + 1, true)"><PhCaretDown :size="24" weight="bold" aria-hidden="true" /></button>
@@ -210,7 +211,7 @@ async function share(item: MenuItem) {
           <ul>
             <li v-for="item in group.items" :key="item.id">
               <button type="button" @click="pick(item.id)">
-                <MenuPhoto v-if="item.photo" :photo="item.photo" sizes="48px" />
+                <span v-if="mostlyPhotos(group.items)" class="thumb"><MenuPhoto v-if="item.photo" :photo="item.photo" sizes="48px" /></span>
                 <span class="result">{{ item.name }}</span>
                 <span v-if="item.prices.length" class="from">{{ item.prices.length > 1 ? 'da ' : '' }}{{ formatPrice(Math.min(...item.prices.map(({ cents }) => cents))) }}</span>
               </button>
@@ -237,25 +238,16 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
 .feed { height: 100%; overflow-y: auto; outline: none; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; }
 .feed::-webkit-scrollbar { display: none; }
 .slide { position: relative; min-height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
-.dish { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
-/* Foto orizzontale o quadrata: in alto e quasi intera. Se il testo è lungo, cede lei lo spazio. */
-.media { position: relative; flex: 0 1 max(114vw, 57%); min-height: 40%; overflow: hidden; border-radius: 0 0 32px 32px; background: var(--surface); }
-/* Dietro al testo si intravede la stessa foto, sfocata. È disegnata piccola e poi ingrandita: la sfocatura costa poco. */
-.ambient { position: absolute; top: 50%; left: 50%; width: 12.5%; height: 12.5%; overflow: hidden; transform: translate(-50%, -50%) scale(8.8); }
-.ambient img { width: 100%; height: 100%; object-fit: cover; filter: blur(5px); }
-.ambient::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / .74); }
-/* Foto in formato storia: a tutto schermo. Si ferma prima del testo, che così non copre il piatto, e sfuma nella sua copia sfocata. */
-/* Sotto continua il bordo basso della foto, di solito il tavolo: così il passaggio si nota poco. */
-.story .ambient img { transform: scale(2.4); transform-origin: 50% 100%; }
-.story .ambient::after { background: rgb(0 0 0 / .3); }
-.story .media { position: absolute; inset: 0 0 auto; height: min(100% - 170px, 130vw / var(--ratio)); border-radius: 0; background: none; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.dish { height: 100%; overflow: hidden; }
+.media { --room: 170px; position: absolute; inset: 0; overflow: hidden; }
 .playing .media { view-transition-name: storia; }
 .play { position: absolute; top: 45%; left: 50%; z-index: 1; translate: -50% -50%; color: #fff; filter: drop-shadow(0 2px 12px rgb(0 0 0 / .5)); opacity: .9; }
-.info { position: relative; display: flex; flex: 1 0 auto; flex-direction: column; justify-content: space-between; gap: 16px; padding: 20px 20px max(32px, calc(env(safe-area-inset-bottom) + 16px)); }
-.story .info { position: absolute; inset: auto 0 0; padding-top: 56px; background: linear-gradient(transparent, rgb(0 0 0 / .42)); text-shadow: 0 1px 14px rgb(0 0 0 / .55); pointer-events: none; }
+/* Scurisce appena, e solo dietro alle parole. */
+.info { position: absolute; inset: auto 0 0; display: grid; gap: 16px; padding: 56px 20px max(32px, calc(env(safe-area-inset-bottom) + 16px)); background: linear-gradient(transparent, rgb(0 0 0 / .4) 72px, rgb(0 0 0 / .6)); text-shadow: 0 1px 14px rgb(0 0 0 / .5); pointer-events: none; }
 .info > * { pointer-events: auto; }
 .text { min-width: 0; }
-.dish h2 { font-family: var(--font-heading); font-size: clamp(2rem, 10.5vw, 2.75rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; overflow-wrap: break-word; }
+.dish h2 { font-family: var(--font-heading); font-size: clamp(2rem, 10.5vw, 2.75rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; overflow-wrap: break-word; text-wrap: balance; }
+.dish h2.long { font-size: clamp(1.625rem, 7.5vw, 2rem); line-height: 1.08; letter-spacing: -.025em; }
 .description { font-size: 1rem; line-height: 1.4; color: var(--muted); }
 .dish .description { display: -webkit-box; color: color-mix(in srgb, var(--text) 86%, var(--bg)); overflow: hidden; margin-top: 10px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .price { margin-top: 14px; }
@@ -275,12 +267,12 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
 .list .price :deep(b) { font-size: 1.125rem; }
 .list .sold .dish-name { color: var(--muted); }
 
-.end { --edge: 24px; display: grid; align-content: center; justify-items: start; gap: 14px; min-height: 100%; padding: 84px 24px 88px; color: var(--muted); }
+.end { --edge: 20px; display: grid; align-content: end; justify-items: start; gap: 14px; min-height: 100%; padding: 84px 20px 96px; color: var(--muted); }
 .end > .signature { position: absolute; inset: auto 0 0; }
 .note { white-space: pre-line; }
-.back { display: grid; place-items: center; min-height: 54px; margin-top: 12px; padding: 0 28px; border-radius: 27px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; }
+.again { display: grid; place-items: center; min-height: 54px; margin-top: 12px; padding: 0 28px; border-radius: 27px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; }
 .empty { display: grid; place-items: center; height: 100%; color: var(--muted); }
-.hint { position: absolute; bottom: 8px; left: 50%; display: flex; align-items: center; gap: 4px; translate: -50% 0; font-size: .8125rem; font-weight: 600; pointer-events: none; }
+.swipe { position: absolute; bottom: 8px; left: 50%; display: flex; align-items: center; gap: 4px; translate: -50% 0; font-size: .8125rem; font-weight: 600; pointer-events: none; }
 .arrows { display: none; }
 
 .sheet { display: grid; gap: 14px; overflow-y: auto; padding: 0 20px max(28px, env(safe-area-inset-bottom)); }
@@ -298,13 +290,14 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
 .results { height: 88dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px max(24px, env(safe-area-inset-bottom)); }
 .results h3 { position: sticky; top: 0; z-index: 1; padding: 12px 0 8px; background: color-mix(in srgb, var(--text) 6%, var(--bg)); font-size: 1.0625rem; font-weight: 800; }
 .results button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; text-align: left; }
-.results img { flex: none; width: 48px; height: 48px; border-radius: 12px; object-fit: cover; }
+.thumb { flex: none; width: 48px; height: 48px; overflow: hidden; border-radius: 12px; background: color-mix(in srgb, var(--text) 12%, var(--bg)); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
 .result { flex: 1; min-width: 0; font-weight: 600; line-height: 1.3; overflow-wrap: break-word; }
 .from { flex: none; font-variant-numeric: tabular-nums; color: var(--muted); }
 
 @media (max-width: 899.98px) {
-  .dish, header.over, .hint { --bg: #000; --text: #fff; --muted: rgb(255 255 255 / .84); color: var(--text); }
-  header.over { background: linear-gradient(rgb(0 0 0 / .5), transparent); }
+  .dish, header.over, .swipe { --bg: #000; --text: #fff; --muted: rgb(255 255 255 / .84); color: var(--text); }
+  header.over { background: linear-gradient(rgb(0 0 0 / .42), transparent); }
 }
 @media (min-width: 900px) {
   .page { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
@@ -315,23 +308,21 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
   header nav a[aria-current]::after { display: none; }
   header nav a:hover { color: var(--text); }
   .dish { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 48px; max-width: 1180px; padding: 32px 96px 32px 24px; }
-  .media { height: auto; min-height: 0; max-height: 100%; aspect-ratio: 1; border-radius: 28px; }
-  .ambient { display: none; }
-  .story .media { position: relative; inset: auto; height: min(100%, 760px); aspect-ratio: auto; border-radius: 28px; -webkit-mask-image: none; mask-image: none; }
-  .info, .story .info { position: static; justify-content: flex-start; gap: 32px; padding: 0; background: none; text-shadow: none; }
-  .dish h2 { font-size: clamp(2.5rem, 4.2vw, 3.75rem); }
+  .media { --room: 0px; --fade-in: 0%; --fade-out: 100%; position: relative; inset: auto; max-height: 100%; aspect-ratio: 1; border-radius: 28px; }
+  .info { position: static; gap: 32px; padding: 0; background: none; text-shadow: none; }
+  .dish h2, .dish h2.long { font-size: clamp(2.25rem, 4vw, 3.5rem); }
   .dish .description { font-size: 1.125rem; }
   .price { margin-top: 22px; }
   .price :deep(b) { font-size: 1.75rem; }
   .list { max-width: 820px; padding: 64px 96px 64px 24px; }
   .end > p { max-width: 592px; }
-  .hint { display: none; }
+  .swipe { display: none; }
   .arrows { position: absolute; right: 28px; bottom: 50%; display: grid; gap: 12px; translate: 0 50%; }
   .arrows button { background: var(--surface); }
   .arrows button:disabled { opacity: .35; cursor: default; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hint svg { animation: nudge 1.4s ease-in-out infinite; }
+  .swipe svg { animation: nudge 1.4s ease-in-out infinite; }
   .playing .text > * { animation: enter .5s cubic-bezier(.2, .8, .2, 1) backwards; }
   .playing .text > :nth-child(2) { animation-delay: .05s; }
   .playing .text > :nth-child(3) { animation-delay: .1s; }
