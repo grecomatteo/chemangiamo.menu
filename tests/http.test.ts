@@ -54,6 +54,8 @@ beforeAll(async () => {
   const db = drizzle(client, { schema })
   await migrate(db, { migrationsFolder: 'server/db/migrations' })
   for (const slug of ['mio', 'altro', 'spento']) await createClient(db as unknown as Db, dataDir, slug, 'clienti/demo-pizzeria')
+  await createClient(db as unknown as Db, dataDir, 'demo-uno', 'clienti/demo-pizzeria')
+  for (const slug of ['altro', 'demo-uno']) await setStatus(db as unknown as Db, slug, 'pubblicato')
   await setStatus(db as unknown as Db, 'spento', 'sospeso')
   password = await grantAccess(db as unknown as Db, 'mio', 'gino@example.com')
   socket = new PGLiteSocketServer({ db: client, port: DB_PORT, host: '127.0.0.1', maxConnections: 20 })
@@ -91,6 +93,30 @@ describe('siti', () => {
     expect((await call('/', { host: 'nessuno.menu.test' })).status).toBe(404)
     expect((await call('/', { host: 'spento.menu.test' })).status).toBe(410)
     expect((await call('/api/menu', { host: 'spento.menu.test' })).status).toBe(404)
+  })
+
+  it('i motori di ricerca trovano solo i menu pubblicati', async () => {
+    const host = 'altro.menu.test'
+    const menu = (await call('/menu', { host })).text
+    expect(menu).not.toContain('noindex')
+    expect(menu).toContain(`rel="canonical" href="http://${host}/menu"`)
+    const data = JSON.parse(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/.exec(menu)![1]!)
+    expect(data).toMatchObject({ '@type': 'Menu', 'url': `http://${host}/menu` })
+    expect(JSON.stringify(data)).toContain('Margherita')
+    expect((await call('/robots.txt', { host })).text).toContain(`Sitemap: http://${host}/sitemap.xml`)
+    expect((await call('/sitemap.xml', { host })).text).toContain(`<loc>http://${host}/menu</loc>`)
+    // Bozza, demo anche se pubblicata, e sito generale prima del lancio.
+    for (const [hidden, page] of [[HOST, '/menu'], ['demo-uno.menu.test', '/menu'], ['menu.test', '/'], ['menu.test', '/clienti']] as const) {
+      expect((await call(page, { host: hidden })).text, hidden + page).toContain('content="noindex"')
+      expect((await call('/robots.txt', { host: hidden })).text).not.toContain('Sitemap')
+      expect((await call('/sitemap.xml', { host: hidden })).status).toBe(404)
+    }
+  })
+
+  it('www porta all’indirizzo senza www', async () => {
+    const response = await call('/clienti?da=qr', { host: 'www.menu.test' })
+    expect(response.status).toBe(301)
+    expect(response.headers.location).toBe('http://menu.test/clienti?da=qr')
   })
 
   it('serve solo foto e font', async () => {

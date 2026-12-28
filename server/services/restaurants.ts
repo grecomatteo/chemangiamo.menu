@@ -11,6 +11,11 @@ export async function findRestaurant(db: Db, slug: string): Promise<Restaurant |
   return row
 }
 
+/** Se i motori di ricerca possono mostrarlo: solo i menu pubblicati, mai le demo. */
+export function isListed({ slug, status }: Pick<Restaurant, 'slug' | 'status'>): boolean {
+  return status === 'pubblicato' && !slug.startsWith('demo-')
+}
+
 async function photosById(db: Db, restaurantId: string): Promise<Map<string, Photo>> {
   const rows = await db.select({ id: photos.id, width: photos.width, height: photos.height })
     .from(photos).where(eq(photos.restaurantId, restaurantId))
@@ -65,7 +70,7 @@ export async function publicMenu(db: Db, restaurant: Restaurant): Promise<Public
     template: restaurant.template,
     theme: restaurant.theme,
     signature: PLANS[restaurant.plan].signature,
-    draft: restaurant.status === 'bozza',
+    draft: !isListed(restaurant),
     sections: all.filter(section => section.visible).map(section => ({
       id: section.id,
       name: section.name,

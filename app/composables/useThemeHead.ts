@@ -6,11 +6,14 @@ export function useThemeHead(menu: PublicMenu, page?: string) {
   const { restaurant, theme } = menu
   const title = page ? `${page} · ${restaurant.name}` : restaurant.name
   const description = restaurant.tagline || `Il menu di ${restaurant.name}`
+  // Chi cerca un locale scrive il nome e "menu": titolo e descrizione per Google li hanno entrambi.
+  const searchTitle = page ? title : `${restaurant.name} · Menu`
+  const searchDescription = [`Il menu di ${restaurant.name}, con piatti e prezzi`, restaurant.address, restaurant.tagline.replace(/\.$/, '')].filter(Boolean).join('. ') + '.'
   const image = restaurant.cover ?? restaurant.logo
   const origin = useRequestURL().origin
   const fonts = [...new Set([theme.fonts.heading, theme.fonts.body].flatMap(font => fontFiles(font).map(({ url }) => url)))]
   useHead({
-    title,
+    title: searchTitle,
     style: [{ key: 'theme', innerHTML: themeCss(theme) }],
     link: [
       { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/icona/48.png' },
@@ -20,7 +23,7 @@ export function useThemeHead(menu: PublicMenu, page?: string) {
     meta: [{ name: 'theme-color', content: theme.colors.background }],
   })
   useSeoMeta({
-    description,
+    description: searchDescription,
     ogTitle: title,
     ogDescription: description,
     ogSiteName: restaurant.name,

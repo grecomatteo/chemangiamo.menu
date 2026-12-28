@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import '~/landing/brand.css'
+import { siteData } from '~/landing/siteData'
 
 const place = ref('')
 const plan = ref('Non so ancora')
-useLandingHead('Che Mangiamo: menu digitali per ristoranti', 'Menu digitali per ristoranti, pizzerie e bar, con i colori del locale. Si aprono dal QR code e i prezzi li cambi tu.')
+useLandingHead('Menu digitale per ristoranti con QR code | Che Mangiamo', 'Il menu digitale del tuo ristorante, con le tue foto e i tuoi colori. Si apre dal QR code senza app e i prezzi li cambi dal telefono. Consulenza gratuita.')
+useSearchData(siteData)
 </script>
 
 <template>
