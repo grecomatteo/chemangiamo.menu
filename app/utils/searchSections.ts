@@ -1,4 +1,4 @@
-import type { MenuSection } from '../../../shared/types'
+import type { MenuSection } from '../../shared/types'
 
 const normalize = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 

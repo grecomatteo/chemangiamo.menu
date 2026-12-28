@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { FONTS, FONT_KEYS } from './fonts'
 
 /** Nomi dei template. Ogni nome ha una cartella in app/templates e una voce nel registro. */
-export const TEMPLATE_KEYS = ['base', 'vetrina'] as const
+export const TEMPLATE_KEYS = ['base', 'vetrina', 'storie'] as const
 export type TemplateKey = (typeof TEMPLATE_KEYS)[number]
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Usa un colore esadecimale, per esempio #1f3a2d')

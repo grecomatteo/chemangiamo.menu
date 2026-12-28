@@ -19,6 +19,16 @@ I due file ricevono solo `menu: PublicMenu` (`shared/types.ts`). Un template non
 
 Altre sfumature si ricavano con `color-mix()`, senza colori fissi.
 
-**Pezzi pronti:** `<MenuPhoto>` per le foto, `useActiveSection` per la sezione in lettura, `formatPrice`, `ALLERGENS`, `TAGS`.
+**Pezzi pronti:** `<MenuPhoto>` per le foto, `searchSections` per la ricerca, `useActiveSection` per la sezione in lettura, `formatPrice`, `ALLERGENS`, `TAGS`.
 
 **Deve reggere anche:** nessuna foto, nessun logo, nomi lunghi, 30 sezioni, piatto senza prezzo o con sei, piatto esaurito, allergeni non indicati (`null`: "chiedi al personale"), menu vuoto, sfondo scuro. Provalo con i colori di almeno due clienti, a 320, 390 e 1440 px.
+
+## I template pronti
+
+| Nome | Com'è | Adatto a | Demo |
+| --- | --- | --- | --- |
+| `base` | Elenco semplice | Punto di partenza per i nuovi | `demo-osteria` |
+| `vetrina` | Griglia di schede con foto, barra delle categorie | Menu lunghi, anche con poche foto | `demo-hamburgeria` |
+| `storie` | Categorie come storie, poi un piatto per schermata da scorrere come i reel | Locali con foto di quasi tutti i piatti | `demo-due-fratelli` |
+
+In `storie` i piatti senza foto stanno insieme in un elenco, in fondo alla loro categoria. Una categoria tutta senza foto, per esempio le bibite, è solo un elenco. Vanno bene foto verticali e orizzontali, meglio con il lato corto da almeno 1000 px: occupano tutta la larghezza del telefono.
