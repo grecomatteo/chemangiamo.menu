@@ -5,6 +5,7 @@
 .dati
 .env*
 node_modules
-deploy
+deploy/.env
+deploy/backup
 docs
 tests

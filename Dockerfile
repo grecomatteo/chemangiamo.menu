@@ -12,6 +12,8 @@ ENV NODE_ENV=production PORT=3000 NUXT_DATA_DIR=/dati MIGRATIONS_DIR=/app/migrat
 COPY --from=build /app/.output ./.output
 COPY --from=build /app/server/db/migrations ./migrations
 COPY clienti ./clienti
+# La VPS prende da qui i file di configurazione, sempre allineati alla versione dell'app.
+COPY deploy ./deploy
 # "docker compose exec app cliente crea pizzeria"
 RUN printf '#!/bin/sh\nexec node /app/.output/server/cliente.mjs "$@"\n' > /usr/local/bin/cliente \
   && chmod +x /usr/local/bin/cliente && mkdir /dati && chown node:node /dati
