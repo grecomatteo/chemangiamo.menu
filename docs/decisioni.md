@@ -7,6 +7,7 @@
 | CSS semplice, senza Tailwind | Ogni template ha un carattere suo; colori e font del cliente sono variabili CSS |
 | PostgreSQL e foto sulla VPS | Nessun servizio esterno da pagare; copie semplici |
 | La scheda in `clienti/` serve solo alla creazione | Poi il menu è del ristoratore: un aggiornamento non può sovrascriverlo |
+| La firma in fondo al menu dipende dal pacchetto | Fascia gialla con Assaggio, firma discreta con gli altri. Un solo componente, `MenuSignature.vue`, per tutti i template |
 | Allergeni "non indicati" diversi da "nessuno" | Non dichiariamo sicuro un piatto che nessuno ha controllato |
 | Sessioni nel database, un cookie per sottodominio | Si possono chiudere subito, e l'accesso di un locale non vale per un altro |
 | Accesso operatore unico, creato solo da riga di comando | Prepariamo noi il primo menu di ogni cliente; dal sito nessuno può diventare operatore |

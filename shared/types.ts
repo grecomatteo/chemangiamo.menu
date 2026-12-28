@@ -1,5 +1,6 @@
 import type { Allergen, Tag } from './allergens'
 import type { Price } from './schemas'
+import type { Signature } from './plans'
 import type { TemplateKey, Theme } from './theme'
 
 export interface Photo { id: string, width: number, height: number }
@@ -38,6 +39,7 @@ export interface PublicMenu {
   }
   template: TemplateKey
   theme: Theme
+  signature: Signature
   draft: boolean
   sections: MenuSection[]
 }

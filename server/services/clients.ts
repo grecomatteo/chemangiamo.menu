@@ -3,6 +3,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join, resolve, sep } from 'node:path'
 import { eq } from 'drizzle-orm'
 import { z } from 'zod'
+import type { Plan } from '../../shared/plans'
+import { PLAN_KEYS } from '../../shared/plans'
 import { parsePrice } from '../../shared/price'
 import { itemSchema, passwordSchema, restaurantSchema, sectionSchema } from '../../shared/schemas'
 import { isValidSlug } from '../../shared/tenant'
@@ -53,6 +55,7 @@ export const clientSchema = z.strictObject({
   note: profile.note.default(''),
   logo: file.optional(),
   cover: file.optional(),
+  plan: z.enum(PLAN_KEYS, `Pacchetto: ${PLAN_KEYS.join(', ')}`),
   template: z.enum(TEMPLATE_KEYS),
   theme: z.strictObject({ colors: colorsSchema, fonts: z.strictObject({ heading: clientFont, body: clientFont }) }),
   sections: z.array(z.strictObject({
@@ -119,6 +122,7 @@ export async function createClient(db: Db, dataDir: string, slug: string, dir: s
   await db.transaction(async (tx) => {
     const [restaurant] = await tx.insert(restaurants).values({
       slug,
+      plan: client.plan,
       template: client.template,
       theme,
       name: client.name,
@@ -166,6 +170,14 @@ export async function updateLook(db: Db, dataDir: string, slug: string, dir: str
   const client = await readClient(dir)
   const theme = await storeTheme(dataDir, dir, client.theme)
   const rows = await db.update(restaurants).set({ template: client.template, theme })
+    .where(eq(restaurants.slug, slug)).returning({ id: restaurants.id })
+  if (!rows.length) throw new ClientError(`Il cliente "${slug}" non esiste`)
+}
+
+/** Cambia pacchetto, e con lui la firma in fondo al menu. */
+export async function setPlan(db: Db, slug: string, plan: string): Promise<void> {
+  if (!PLAN_KEYS.includes(plan as Plan)) throw new ClientError(`Pacchetti: ${PLAN_KEYS.join(', ')}`)
+  const rows = await db.update(restaurants).set({ plan: plan as Plan })
     .where(eq(restaurants.slug, slug)).returning({ id: restaurants.id })
   if (!rows.length) throw new ClientError(`Il cliente "${slug}" non esiste`)
 }

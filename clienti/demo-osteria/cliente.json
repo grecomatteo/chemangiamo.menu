@@ -5,6 +5,7 @@
   "phone": "+39 0832 000 000",
   "hours": "Pranzo 12:30 – 14:30\nCena 19:30 – 22:30\nChiuso il lunedì",
   "coverCharge": "2,50",
+  "plan": "assaggio",
   "template": "base",
   "theme": {
     "colors": { "background": "#16281f", "text": "#f3f5ee", "accent": "#e3b34a" },
