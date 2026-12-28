@@ -1,24 +1,15 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
+import type { PublicMenu } from '#shared/types'
 
 const { error } = defineProps<{ error: NuxtError }>()
 
-const message = computed(() => {
-  if (error.statusCode === 410) return { title: 'Menu non disponibile', text: 'Al momento questo menu non è attivo. Chiedi al personale del locale.' }
-  if (error.statusCode === 404) return { title: 'Pagina non trovata', text: 'Controlla l’indirizzo o inquadra di nuovo il QR code.' }
-  return { title: 'Qualcosa non ha funzionato', text: 'Riprova tra qualche istante.' }
-})
-useHead({ title: () => message.value.title, meta: [{ name: 'robots', content: 'noindex' }] })
+// Un indirizzo sbagliato dentro il sito di un locale resta nello stile del locale. Tutto il resto è di Che Mangiamo.
+const inside = useSite().value === 'restaurant' && error.statusCode === 404
+const { data: menu } = await useAsyncData('error-menu', async () => inside ? await useRequestFetch()<PublicMenu>('/api/menu').catch(() => null) : null)
 </script>
 
 <template>
-  <main class="error">
-    <h1>{{ message.title }}</h1>
-    <p>{{ message.text }}</p>
-  </main>
+  <LazyErrorClient v-if="menu" :menu="menu" />
+  <LazyErrorBrand v-else :status="error.statusCode ?? 500" />
 </template>
-
-<style scoped>
-.error { min-height: 100dvh; display: grid; align-content: center; gap: 8px; padding: 24px; max-width: 32rem; margin-inline: auto; font-family: system-ui, sans-serif; }
-h1 { font-size: 1.75rem; font-weight: 700; }
-</style>

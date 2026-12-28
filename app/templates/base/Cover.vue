@@ -21,7 +21,7 @@ const info = computed(() => menu.restaurant)
           <PhMapPin :size="20" aria-hidden="true" />
           <a :href="`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${info.name}, ${info.address}`)}`">{{ info.address }}</a>
         </li>
-        <li v-if="info.hours"><PhClock :size="20" aria-hidden="true" /><span class="hours">{{ info.hours }}</span></li>
+        <li v-if="info.hours"><PhClock :size="20" aria-hidden="true" /><span class="hours">{{ keepHours(info.hours) }}</span></li>
         <li v-if="info.phone"><PhPhone :size="20" aria-hidden="true" /><a :href="`tel:${info.phone.replace(/[^+\d]/g, '')}`">{{ info.phone }}</a></li>
         <li v-if="info.instagram"><PhInstagramLogo :size="20" aria-hidden="true" /><a :href="`https://www.instagram.com/${info.instagram}/`">{{ info.instagram }}</a></li>
       </ul>
@@ -43,13 +43,14 @@ h1 { font-family: var(--font-heading); font-size: clamp(2.75rem, 13vw, 5.5rem); 
 .info li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
 .info svg { flex: none; margin-top: 1px; }
 .hours { white-space: pre-line; }
-.info a { text-underline-offset: 3px; text-decoration-color: var(--line); }
+.info a { margin: -8px 0; padding: 8px 0; text-underline-offset: 3px; text-decoration-color: var(--line); }
 
 @media (min-width: 900px) {
   .cover { grid-template-rows: none; grid-template-columns: 3fr 2fr; }
-  .cover:not(:has(.photo)) { grid-template-columns: 1fr; }
+  .cover:not(:has(.photo)) { grid-template-columns: min(100%, 640px); justify-content: center; }
   .photo { height: 100dvh; }
   .content { grid-row: auto; align-self: center; padding: 48px; max-width: 640px; }
+  .open { max-width: 400px; }
   h1 { font-size: clamp(3rem, 5.5vw, 5.5rem); }
 }
 </style>

@@ -65,8 +65,13 @@ export function themeCss(theme: Theme): string {
   // Un accento troppo chiaro va bene come fondo, ma non per scrivere.
   const accentText = contrast(accent, background) >= 4.5 ? accent : text
 
+  // Fondo di schede e pulsanti: poco più chiaro dello sfondo, con la stessa tinta.
+  const surface = `color-mix(in srgb,#ffffff ${luminance(background) < 0.18 ? 7 : 65}%,${background})`
+
   return face('Titoli', theme.fonts.heading) + face('Testi', theme.fonts.body)
     + `:root{--bg:${background};--text:${text};--accent:${accent};--on-accent:${onAccent};--accent-text:${accentText};`
-    + `--muted:color-mix(in srgb,${text} 74%,${background});--line:color-mix(in srgb,${text} 16%,${background});`
-    + `--font-heading:"Titoli",${fallback(theme.fonts.heading)};--font-body:"Testi",${fallback(theme.fonts.body)}}`
+    + `--muted:color-mix(in srgb,${text} 74%,${background});--line:color-mix(in srgb,${text} 16%,${background});--surface:${surface};`
+    + `--font-heading:"Titoli",${fallback(theme.fonts.heading)};--font-body:"Testi",${fallback(theme.fonts.body)};`
+    // Un font con un solo peso resta com'è disegnato: il browser non lo ingrossa.
+    + 'font-synthesis-weight:none}'
 }

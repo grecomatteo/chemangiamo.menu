@@ -5,6 +5,8 @@ import type { PublicMenu } from '#shared/types'
 export function useThemeHead(menu: PublicMenu, page?: string) {
   const { restaurant, theme } = menu
   const title = page ? `${page} · ${restaurant.name}` : restaurant.name
+  const description = restaurant.tagline || `Il menu di ${restaurant.name}`
+  const image = restaurant.cover ?? restaurant.logo
   const origin = useRequestURL().origin
   const fonts = [...new Set([theme.fonts.heading, theme.fonts.body].flatMap(font => fontFiles(font).map(({ url }) => url)))]
   useHead({
@@ -14,9 +16,17 @@ export function useThemeHead(menu: PublicMenu, page?: string) {
     meta: [{ name: 'theme-color', content: theme.colors.background }],
   })
   useSeoMeta({
-    description: restaurant.tagline || `Il menu di ${restaurant.name}`,
+    description,
     ogTitle: title,
-    ogImage: restaurant.cover ? `${origin}${photoUrl(restaurant.cover, 960)}` : undefined,
+    ogDescription: description,
+    ogSiteName: restaurant.name,
+    ogType: 'website',
+    ogLocale: 'it_IT',
+    // Il numero in fondo cambia con la foto: chi l'ha già vista scarica quella nuova.
+    ogImage: image ? `${origin}/anteprima.jpg?v=${image.id}` : undefined,
+    ogImageWidth: image ? 1200 : undefined,
+    ogImageHeight: image ? 630 : undefined,
+    twitterCard: image ? 'summary_large_image' : 'summary',
     robots: menu.draft ? 'noindex' : undefined,
   })
 }

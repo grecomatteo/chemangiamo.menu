@@ -43,7 +43,7 @@ watch(active, (id) => {
               <dl v-if="item.prices.length > 1 || item.prices[0]?.label" class="prices">
                 <div v-for="price in item.prices" :key="price.label"><dt>{{ price.label }}</dt><dd>{{ formatPrice(price.cents) }}</dd></div>
               </dl>
-              <p v-if="item.tags.length" class="small">{{ item.tags.map(tag => TAGS[tag]).join(', ') }}</p>
+              <p v-if="item.tags.length" class="small">{{ item.tags.map((tag, i) => i ? TAGS[tag].toLowerCase() : TAGS[tag]).join(', ') }}</p>
               <p v-if="item.allergens === null" class="small">Allergeni: chiedi al personale</p>
               <p v-else-if="item.allergens.length" class="small">Allergeni: {{ item.allergens.map(key => ALLERGENS[key].toLowerCase()).join(', ') }}</p>
             </div>

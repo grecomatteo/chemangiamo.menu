@@ -20,7 +20,7 @@ const mapUrl = computed(() => `https://www.google.com/maps/search/?api=1&query=$
       <NuxtLink to="/menu" class="open">Apri il menu</NuxtLink>
       <ul class="info">
         <li v-if="info.address"><PhMapPin :size="18" aria-hidden="true" /><a :href="mapUrl">{{ info.address }}</a></li>
-        <li v-if="info.hours"><PhClock :size="18" aria-hidden="true" /><span class="hours">{{ info.hours }}</span></li>
+        <li v-if="info.hours"><PhClock :size="18" aria-hidden="true" /><span class="hours">{{ keepHours(info.hours) }}</span></li>
         <li v-if="info.phone"><PhPhone :size="18" aria-hidden="true" /><a :href="`tel:${info.phone.replace(/[^+\d]/g, '')}`">{{ info.phone }}</a></li>
         <li v-if="info.instagram"><PhInstagramLogo :size="18" aria-hidden="true" /><a :href="`https://www.instagram.com/${info.instagram}/`">{{ info.instagram }}</a></li>
       </ul>

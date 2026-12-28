@@ -23,7 +23,7 @@ Sono in `public/marchio`. Scritta, blocco e C esistono in nero, `-giallo` e `-bi
 | `icona-browser.svg` | Scheda del browser. La mette `useBrandHead()` |
 | `icona-app.svg` | Icona sul telefono |
 | `profilo-social.png` | Foto profilo, già centrata per il ritaglio tondo |
-| `anteprima.png` | Immagine dei link condivisi, 1200 × 630 |
+| `anteprima.png` | Immagine dei link condivisi, 1200 × 630. Per i menu dei clienti la crea `/anteprima.jpg`, dalla loro copertina |
 
 ## Regole
 
