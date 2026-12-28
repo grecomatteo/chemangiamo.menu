@@ -1,40 +1,40 @@
 <script setup lang="ts">
-import { fitLine } from '~/landing/letters'
+import { ACCENTS, fitLine } from '~/landing/letters'
 
 /**
  * Parole composte come il logo: ogni riga riempie la larghezza, allargando o stringendo le lettere.
  * `height` è l'altezza di una riga rispetto alla larghezza del blocco.
  * Con il mouse la lettera sotto il puntatore si allarga e le vicine le fanno posto.
- * `play`: le lettere trovano posto quando il blocco compare. `scroll`: un'onda le allarga mentre si scorre.
+ * `play`: le lettere partono sproporzionate e trovano posto, all'apertura della pagina o quando il blocco si vede.
+ * `scroll`: un'onda le allarga mentre si scorre.
  */
-const { lines, height = 130 / 548, play = false, scroll = false } = defineProps<{ lines: string[], height?: number, play?: boolean, scroll?: boolean }>()
+const { lines, height = 130 / 548, play = undefined, scroll = false } = defineProps<{ lines: string[], height?: number, play?: 'load' | 'view', scroll?: boolean }>()
 
 const wide = ref('')
-const squeezed = ref(false)
+const waiting = ref(false)
 const wave = ref<number | null>(null)
 
 function weight(row: number, i: number, count: number): number {
-  if (squeezed.value) return (row + i) % 2 ? 2.6 : 0.5
   if (wide.value) return wide.value === `${row}-${i}` ? 1.9 : 1
   if (wave.value !== null) return 1 + 1.8 * Math.exp(-(((i + 0.5) / count - wave.value) ** 2) * 14)
   return 1
 }
 const rows = computed(() => lines.map((line, row) =>
   fitLine(line, height, [...line].map((_, i) => weight(row, i, line.length)))))
+const starts = computed(() => play && lines.map((line, row) =>
+  fitLine(line, height, [...line].map((_, i) => (row + i) % 2 ? 2.6 : 0.5)).letters))
 
 const root = useTemplateRef('root')
 let observer: IntersectionObserver | undefined
 let stop: (() => void) | undefined
 onMounted(async () => {
   if (!root.value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  if (play) {
-    squeezed.value = true
+  if (play === 'view') {
+    waiting.value = true
     observer = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) return
       observer?.disconnect()
-      setTimeout(() => {
-        squeezed.value = false
-      }, 60)
+      waiting.value = false
     }, { threshold: 0.4 })
     observer.observe(root.value)
   }
@@ -56,13 +56,13 @@ function onMove(event: PointerEvent) {
 </script>
 
 <template>
-  <span ref="root" class="block-text">
+  <span ref="root" class="block-text" :class="{ load: play === 'load', waiting }">
     <span class="sr-only">{{ lines.join(' ') }}</span>
     <span class="rows" aria-hidden="true" @pointermove="onMove" @pointerleave="wide = ''">
       <span
-        v-for="(line, row) in rows" :key="row" class="row" :class="{ accent: row > 0 && /[ÀÈÉÌÒÙ]/.test(lines[row]!), instant: wave !== null && !wide }"
+        v-for="(line, row) in rows" :key="row" class="row" :class="{ accent: row > 0 && ACCENTS.test(lines[row]!), instant: wave !== null && !wide }"
         :style="{ fontSize: `${line.size.toFixed(3)}cqw`, height: `${line.height.toFixed(3)}cqw` }"
-      ><span v-for="(letter, i) in line.letters" :key="i" :data-at="`${row}-${i}`" :style="{ fontStretch: `${letter.stretch}%` }">{{ letter.char }}</span></span>
+      ><span v-for="(letter, i) in line.letters" :key="i" :data-at="`${row}-${i}`" :style="{ 'fontStretch': `${letter.stretch}%`, '--from': starts ? `${starts[row]?.[i]?.stretch}%` : undefined }">{{ letter.char }}</span></span>
     </span>
   </span>
 </template>
@@ -78,5 +78,8 @@ function onMove(event: PointerEvent) {
 @media (prefers-reduced-motion: no-preference) {
   .row span { transition: font-stretch .7s cubic-bezier(.16, 1, .3, 1); }
   .row.instant span { transition-duration: .12s; }
+  .waiting .row span { font-stretch: var(--from) !important; transition: none; }
+  .load .row span { animation: settle 1s .15s cubic-bezier(.16, 1, .3, 1) backwards; }
+  @keyframes settle { from { font-stretch: var(--from); } }
 }
 </style>

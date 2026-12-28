@@ -1,0 +1,89 @@
+{
+  "name": "Grano Storto",
+  "tagline": "Pane a lievito madre, dalle sei di mattina.",
+  "address": "Vicolo del Mulino 2, Matera",
+  "hours": "Da lunedì a sabato, 6:00 – 14:00",
+  "cover": "foto/copertina.webp",
+  "template": "vetrina",
+  "theme": {
+    "colors": {
+      "background": "#f2e4d0",
+      "text": "#2c1a0c",
+      "accent": "#8a4b16"
+    },
+    "fonts": {
+      "heading": "newsreader",
+      "body": "hanken-grotesk"
+    }
+  },
+  "sections": [
+    {
+      "name": "Pane",
+      "items": [
+        {
+          "name": "Pagnotta di semola",
+          "description": "Lievito madre, un chilo.",
+          "price": "5,00",
+          "allergens": [
+            "glutine"
+          ],
+          "tags": [
+            "vegano"
+          ],
+          "photo": "foto/pagnotta.webp"
+        },
+        {
+          "name": "Integrale",
+          "description": "Farina macinata a pietra, 700 g.",
+          "price": "4,50",
+          "allergens": [
+            "glutine"
+          ],
+          "tags": [
+            "vegano"
+          ],
+          "photo": "foto/integrale.webp"
+        },
+        {
+          "name": "Pane ai semi",
+          "description": "Girasole, lino e sesamo.",
+          "price": "5,50",
+          "allergens": [
+            "glutine",
+            "sesamo"
+          ],
+          "tags": [
+            "vegano"
+          ],
+          "photo": "foto/semi.webp"
+        }
+      ]
+    },
+    {
+      "name": "Colazione",
+      "items": [
+        {
+          "name": "Cornetto",
+          "description": "Sfogliato a mano, zucchero a velo.",
+          "price": "1,60",
+          "allergens": [
+            "glutine",
+            "latte",
+            "uova"
+          ],
+          "photo": "foto/cornetto.webp"
+        },
+        {
+          "name": "Cesto misto",
+          "description": "Pane e panini per la tavola.",
+          "price": "12,00",
+          "allergens": [
+            "glutine",
+            "latte"
+          ],
+          "photo": "foto/cesto.webp"
+        }
+      ]
+    }
+  ]
+}

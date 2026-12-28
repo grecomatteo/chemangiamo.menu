@@ -27,6 +27,10 @@ describe('insegna', () => {
       expect(signLines(name).join('').replace(/ /g, '')).toBe(name.toUpperCase().replace('’', '\'').replace('&', 'E').replace(/[^A-Z0-9È'À]/g, ''))
     }
   })
+  it('tiene insieme i nomi comuni', () => {
+    expect(signLines('Pizzeria da Gino')).toEqual(['PIZZE', 'RIA', 'DA', 'GINO'])
+    expect(signLines('Che Mangiamo')).toEqual(['CHE', 'MAN', 'GIA', 'MO'])
+  })
   it('scrive l’indirizzo', () => {
     expect(addressName('Trattoria dell\'Università')).toBe('trattoria-dell-universita')
   })

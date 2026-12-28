@@ -19,3 +19,10 @@
 - Dominio comprato e collegato a Cloudflare.
 - Informativa privacy e contratto con il ristoratore (trattiamo la sua email).
 - Copie di sicurezza anche fuori dalla VPS.
+
+**Prima di mettere online la landing**
+
+- Prezzi veri in `app/landing/content.ts` (oggi sono inventati), poi `samplePrices` a `false`.
+- Modulo di contatto collegato: oggi controlla i campi ma non spedisce nulla. Servono il recapito di chi riceve le richieste e l'informativa privacy.
+- Togliere `noindex` da `app/components/LandingPage.vue` e aggiungere i dati legali in fondo alla pagina.
+- I locali mostrati sono inventati. Le schermate in `public/landing` sono fatte a 390 × 844 dai template veri; le foto vengono da Unsplash.

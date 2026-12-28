@@ -1,0 +1,119 @@
+{
+  "name": "Cornicetto",
+  "tagline": "Pizza al forno a legna, impasto di due giorni.",
+  "address": "Via dei Mugnai 8, Bari",
+  "hours": "Da martedì a domenica, 19:00 – 23:30",
+  "cover": "foto/copertina.webp",
+  "template": "vetrina",
+  "theme": {
+    "colors": {
+      "background": "#1c1512",
+      "text": "#fff6ee",
+      "accent": "#ff6a3d"
+    },
+    "fonts": {
+      "heading": "oswald",
+      "body": "archivo"
+    }
+  },
+  "sections": [
+    {
+      "name": "Pizze rosse",
+      "items": [
+        {
+          "name": "Margherita",
+          "description": "Pomodoro, fior di latte, basilico.",
+          "price": "7,00",
+          "allergens": [
+            "glutine",
+            "latte"
+          ],
+          "photo": "foto/margherita.webp"
+        },
+        {
+          "name": "Salame piccante",
+          "description": "Pomodoro, fior di latte, ventricina.",
+          "price": "9,00",
+          "allergens": [
+            "glutine",
+            "latte"
+          ],
+          "photo": "foto/salame.webp"
+        },
+        {
+          "name": "Bufala e datterini",
+          "description": "Mozzarella di bufala, datterini freschi.",
+          "price": "10,00",
+          "allergens": [
+            "glutine",
+            "latte"
+          ],
+          "photo": "foto/bufala.webp"
+        },
+        {
+          "name": "Salsiccia e olive",
+          "description": "Pomodoro, salsiccia, olive nere.",
+          "price": "9,50",
+          "allergens": [
+            "glutine",
+            "latte"
+          ],
+          "photo": "foto/salsiccia.webp"
+        }
+      ]
+    },
+    {
+      "name": "Pizze bianche",
+      "items": [
+        {
+          "name": "Quattro formaggi",
+          "description": "Fior di latte, gorgonzola, fontina, grana.",
+          "price": "9,50",
+          "allergens": [
+            "glutine",
+            "latte"
+          ],
+          "photo": "foto/formaggi.webp"
+        },
+        {
+          "name": "Pollo e cipolla",
+          "description": "Pollo arrosto, cipolla rossa, coriandolo.",
+          "price": "10,00",
+          "allergens": [
+            "glutine",
+            "latte"
+          ],
+          "photo": "foto/pollo.webp"
+        }
+      ]
+    },
+    {
+      "name": "Bevande",
+      "items": [
+        {
+          "name": "Birra alla spina",
+          "description": "",
+          "price": "5,00",
+          "allergens": [
+            "glutine"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dolci",
+      "items": [
+        {
+          "name": "Tiramisù",
+          "description": "",
+          "price": "5,00",
+          "allergens": [
+            "uova",
+            "latte",
+            "glutine"
+          ]
+        }
+      ]
+    }
+  ]
+}

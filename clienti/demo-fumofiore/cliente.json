@@ -1,0 +1,69 @@
+{
+  "name": "Fumofiore",
+  "tagline": "Carne alla brace, legna di quercia.",
+  "address": "Strada della Cava 9, Perugia",
+  "hours": "Da mercoledì a lunedì, 19:00 – 23:30",
+  "cover": "foto/copertina.webp",
+  "template": "vetrina",
+  "theme": {
+    "colors": {
+      "background": "#191210",
+      "text": "#fbeee6",
+      "accent": "#f2a33a"
+    },
+    "fonts": {
+      "heading": "bebas-neue",
+      "body": "archivo"
+    }
+  },
+  "sections": [
+    {
+      "name": "Dalla brace",
+      "items": [
+        {
+          "name": "Tagliata di manzo",
+          "description": "300 g, sale grosso, rosmarino.",
+          "price": "22,00",
+          "allergens": [],
+          "photo": "foto/tagliata.webp"
+        },
+        {
+          "name": "Costine",
+          "description": "Cotte sei ore, salsa affumicata.",
+          "price": "16,00",
+          "allergens": [
+            "senape",
+            "solfiti"
+          ],
+          "photo": "foto/costine.webp"
+        },
+        {
+          "name": "Diaframma e patate",
+          "description": "200 g, patatine fritte in casa.",
+          "price": "17,00",
+          "allergens": [],
+          "photo": "foto/diaframma.webp"
+        },
+        {
+          "name": "Punta di petto",
+          "description": "Affettata al momento.",
+          "price": "18,00",
+          "allergens": [],
+          "photo": "foto/punta.webp"
+        }
+      ]
+    },
+    {
+      "name": "Vini",
+      "items": [
+        {
+          "name": "Rosso della casa, calice",
+          "price": "4,00",
+          "allergens": [
+            "solfiti"
+          ]
+        }
+      ]
+    }
+  ]
+}

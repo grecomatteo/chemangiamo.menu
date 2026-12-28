@@ -31,21 +31,23 @@ export function signLines(name: string): string[] {
   const words = signText(name).split(' ').filter(Boolean)
   const letters = words.join('').length
   // Righe da 3 lettere per i nomi corti, un po' più lunghe per gli altri: il blocco resta quasi quadrato.
-  const target = Math.max(3, Math.ceil(Math.sqrt(letters * 1.1)))
+  const target = Math.max(3, Math.ceil(Math.sqrt(letters * 1.1) + 0.5))
   const lines: string[] = []
+  let previous = ''
   for (const word of words) {
-    let line = ''
-    for (const part of word.length > target + 2 ? syllables(word) : [word]) {
-      if (line && line.length + part.length > target) {
-        lines.push(line)
-        line = ''
-      }
-      line += part
+    const parts = word.length > target + 2 ? syllables(word) : [word]
+    const chunks = [parts[0]!]
+    for (const part of parts.slice(1)) {
+      const last = chunks.at(-1)!
+      // Una riga di una o due lettere in mezzo a un nome si legge male: meglio una riga un po' più lunga.
+      if (last.length + part.length <= target || last.length < 2) chunks[chunks.length - 1] = last + part
+      else chunks.push(part)
     }
-    const last = lines.at(-1)
-    // Parole piccole come "DA" o "IL" stanno con quella vicina.
-    if (last && (line.length < 3 || last.length < 3) && last.length + line.length <= target + 1) lines[lines.length - 1] = `${last} ${line}`
-    else lines.push(line)
+    const before = lines.at(-1)
+    // Parole piccole come "DA" o "IL" stanno con quella vicina, se c'è posto.
+    if (before && before === previous && chunks.length === 1 && (word.length < 3 || before.length < 3) && before.length + word.length <= target) lines[lines.length - 1] = `${before} ${chunks.shift()}`
+    lines.push(...chunks)
+    previous = word
   }
   return lines
 }

@@ -29,8 +29,8 @@ async function submit() {
 <template>
   <section id="contatto">
     <div>
-      <h2><LandingBlockText :lines="['FACCIAMO', 'IL TUO']" :height=".21" play /></h2>
-      <p class="lead">Lasciaci un recapito. Ci sentiamo, guardiamo il menu che usi adesso e ti diciamo come verrebbe.</p>
+      <h2><LandingBlockText :lines="['CONSULENZA', 'GRATIS']" :height=".19" play="view" /></h2>
+      <p class="lead">Lasciaci un recapito e ti ricontattiamo noi. Guardiamo insieme il menu che usi oggi e ti diciamo cosa cambieremmo.</p>
     </div>
     <form ref="form" novalidate @submit.prevent="submit">
       <p v-if="done" class="done" role="status" tabindex="-1">I dati sono a posto, ma questa è un’anteprima: il modulo non è ancora collegato e non abbiamo ricevuto nulla.</p>
@@ -50,10 +50,10 @@ async function submit() {
           <label v-for="option in [...plans.map(({ name }) => name), 'Non so ancora']" :key="option" class="option"><input v-model="plan" type="radio" name="plan" :value="option"><span>{{ option }}</span></label>
         </fieldset>
         <div class="field">
-          <label for="contact-message">Vuoi dirci altro? (facoltativo)</label>
+          <label for="contact-message">Altro da dirci? (facoltativo)</label>
           <textarea id="contact-message" v-model="message" rows="3" maxlength="1000" />
         </div>
-        <button type="submit" class="button">Invia la richiesta</button>
+        <button type="submit" class="button">Fatti ricontattare</button>
       </template>
     </form>
   </section>
@@ -61,10 +61,10 @@ async function submit() {
 
 <style scoped>
 section { display: grid; gap: 40px; padding: var(--gap) var(--edge); background: var(--brand); }
-.lead { max-width: 40ch; margin-top: 28px; font-size: 1.1875rem; font-weight: 500; }
+.lead { max-width: 32ch; margin-top: 28px; }
 form { display: grid; gap: 20px; align-content: start; }
 .field { display: grid; gap: 8px; }
-.field label, legend { padding: 0; font-weight: 700; }
+.field label, legend { padding: 0; font-size: 1.0625rem; font-weight: 600; }
 .field input, textarea { width: 100%; min-height: 56px; padding: 14px 16px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); }
 textarea { resize: vertical; }
 [aria-invalid="true"] { border-color: var(--error) !important; }
@@ -73,7 +73,7 @@ fieldset { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; padding: 0; 
 legend { margin-bottom: 8px; }
 .option { position: relative; cursor: pointer; }
 .option input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.option span { display: grid; place-items: center; min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); border-radius: var(--radius); font-weight: 650; }
+.option span { display: grid; place-items: center; min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); border-radius: var(--radius); font-weight: 600; }
 .option input:checked + span { background: var(--ink); color: var(--brand); }
 .option input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
 .button { justify-self: start; }

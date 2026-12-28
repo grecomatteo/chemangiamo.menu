@@ -17,8 +17,8 @@ function update(dish: Dish) {
 <template>
   <section id="prova">
     <div>
-      <h2><LandingBlockText :lines="['IL PREZZO', 'LO CAMBI', 'TU']" :height=".19" play /></h2>
-      <p class="lead">Prova: scrivi una cifra o segna un piatto come esaurito. Il menu si aggiorna subito, come sul telefono di chi è al tavolo.</p>
+      <h2><LandingBlockText :lines="['IL PREZZO', 'LO CAMBI', 'TU']" :height=".19" play="view" /></h2>
+      <p class="lead">Finite le alette? Segnale qui. È aumentato l’olio? Ritocca le patatine.</p>
       <ul class="fields">
         <li v-for="dish in dishes" :key="dish.slug">
           <label class="price">
@@ -49,10 +49,10 @@ function update(dish: Dish) {
 
 <style scoped>
 section { display: grid; gap: 40px; padding: var(--gap) var(--edge); }
-.lead { max-width: 46ch; margin-top: 28px; }
+.lead { max-width: 30ch; margin-top: 28px; }
 .fields { margin-top: 24px; }
 .fields li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 12px 0; border-top: 2px solid var(--ink); }
-.price { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; font-weight: 650; }
+.price { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; font-weight: 600; }
 .box { display: flex; flex: none; align-items: center; gap: 8px; }
 .box input { width: 84px; height: 48px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .box input:focus-visible { outline-offset: 0; }
@@ -65,7 +65,7 @@ section { display: grid; gap: 40px; padding: var(--gap) var(--edge); }
 .result { justify-self: center; width: 100%; max-width: 420px; padding: 28px 18px 22px; border: 8px solid var(--ink); border-radius: 44px; background: #f4f4f4; color: #212121; }
 .place { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
 .result ul { display: grid; gap: 12px; margin-top: 16px; }
-.result li { display: grid; grid-template-columns: 112px 1fr; min-height: 112px; overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+.result li { display: grid; grid-template-columns: clamp(76px, 28%, 112px) minmax(0, 1fr); min-height: 112px; overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
 .result img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s, filter .2s; }
 .result li div { padding: 12px 14px; }
 .result h3 { font-size: 1rem; font-weight: 700; line-height: 1.25; }

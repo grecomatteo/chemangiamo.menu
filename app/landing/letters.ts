@@ -37,7 +37,7 @@ export function fitLine(line: string, height: number, weights: number[] = []): F
   let size = height * 1000 / CAP_HEIGHT
   // La scelta tra stretto e largo non dipende dai pesi: così la riga non cambia altezza mentre si anima.
   size = Math.min(size, 1000 / total(() => 120))
-  size = Math.max(size, 1000 / total(() => 280))
+  size = Math.max(size, 1000 / total(() => 300))
 
   const target = 1000 / size
   let low = 10
@@ -54,3 +54,12 @@ export function fitLine(line: string, height: number, weights: number[] = []): F
 export function lineWidth({ size, letters }: FittedLine): number {
   return (letters.reduce((sum, { char, stretch }) => sum + width(char, stretch), -2 * SIDE)) * size / 1000
 }
+
+/** Altezza di un blocco di più righe, in centesimi della sua larghezza. Le righe con un accento chiedono più spazio sopra. */
+export function blockHeight(lines: string[], height: number): number {
+  return lines.reduce((sum, line, row) => {
+    const { size, height: own } = fitLine(line, height)
+    return sum + own + (row === 0 ? 0 : size * (ACCENTS.test(line) ? 0.26 : 0.048))
+  }, 0)
+}
+export const ACCENTS = /[ÀÈÉÌÒÙ]/

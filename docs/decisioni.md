@@ -16,3 +16,5 @@
 | Immagine Docker costruita da GitHub | La VPS la scarica soltanto: non usa le sue risorse per costruirla |
 | Un indirizzo jolly nel tunnel | Un cliente nuovo è online senza toccare Cloudflare |
 | Logo a blocchi giallo e nero, con un font nostro | Le lettere sono disegnate da zero: nessuna licenza, 3 KB, e ogni titolo parla come il logo |
+| Titoli della landing composti lettera per lettera (`BlockText.vue`) | Ogni riga riempie la larghezza come nel logo, già dal server e senza salti |
+| GSAP solo nella landing, scaricato dopo la pagina | Serve per le animazioni legate allo scorrimento, anche su Safari e Firefox meno recenti; i menu restano leggeri |
