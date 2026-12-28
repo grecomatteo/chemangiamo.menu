@@ -4,8 +4,8 @@
 export const samplePrices = true
 export const plans = [
   { name: 'Assaggio', price: '15', text: 'Copertina, menu e QR code. I piatti li carichi tu.' },
-  { name: 'Completo', price: '29', text: 'I piatti li carichiamo noi. Colori e caratteri sono quelli del tuo locale.' },
-  { name: 'Su misura', price: '49', text: 'Un aspetto disegnato da zero, partendo dal tuo logo e dalle tue foto.' },
+  { name: 'Degustazione', price: '29', text: 'I piatti li carichiamo noi. Colori e caratteri sono quelli del tuo locale.' },
+  { name: 'Alla carta', price: '49', text: 'Un aspetto disegnato da zero, partendo dal tuo logo e dalle tue foto.' },
 ]
 
 /**

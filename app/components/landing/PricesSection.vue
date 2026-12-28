@@ -31,6 +31,8 @@ h3 { font-family: var(--font-block); font-stretch: 130%; font-size: clamp(1.625r
 .amount span { font: 600 1rem/1 var(--font-body); }
 .text { grid-column: 1 / -1; max-width: 40ch; }
 .button { justify-self: start; margin-top: 10px; }
+/* I nomi lunghi devono stare accanto al prezzo anche sui telefoni più piccoli. */
+@media (max-width: 374px) { li { column-gap: 12px; } h3, .amount { font-stretch: 100%; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { li:hover h3 { font-stretch: 180%; } }
 @media (min-width: 900px) {
   section { grid-template-columns: 4fr 7fr; column-gap: clamp(48px, 7vw, 104px); }
