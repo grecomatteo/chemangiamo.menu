@@ -46,7 +46,7 @@ Crea `clienti/<nome>/cliente.json`. L'esempio più semplice è `clienti/demo-ost
 - **Piatto:** `name`, e se servono `description`, `price` oppure `prices`, `allergens`, `tags`, `photo`. I valori ammessi sono in `shared/allergens.ts`. `[]` significa "nessun allergene".
 - **Foto:** JPG, PNG o WebP dentro la cartella del cliente, meglio sotto i 2000 px. Formato ideale: [foto da chiedere o da scattare](#foto-da-chiedere-o-da-scattare).
 
-**Scorciatoia:** lascia `"sections": []`, crea il cliente ed entra in `/admin`. Con **Incolla un menu intero** si inseriscono categorie, piatti e prezzi copiandoli da un PDF o da Word. Le foto si aggiungono dopo, da noi o dal ristoratore.
+**Scorciatoia:** lascia `"sections": []`, crea il cliente ed entra in `/admin`. Con **Incolla un menu intero** si inseriscono categorie, piatti e prezzi copiandoli da un PDF o da Word, anche con più prezzi sulla stessa riga (`Birra 33 cl 3,00 - 66 cl 5,00`). Le foto si aggiungono dopo, da noi o dal ristoratore.
 
 ### Foto da chiedere o da scattare
 

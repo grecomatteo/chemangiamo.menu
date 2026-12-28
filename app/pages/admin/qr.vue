@@ -25,7 +25,7 @@ const print = () => window.print()
 <template>
   <div class="page">
     <h1>QR code</h1>
-    <p class="intro">Stampalo e mettilo sui tavoli. Porta sempre al menu aggiornato: se cambi piatti o prezzi non serve ristamparlo.</p>
+    <p class="intro">Mettilo sui tavoli. Porta sempre al menu aggiornato: se cambi piatti o prezzi non serve ristamparlo.</p>
     <div class="sheet">
       <p class="name">{{ data?.restaurant.name }}</p>
       <!-- eslint-disable-next-line vue/no-v-html -- SVG generato qui dalla libreria, senza dati dell'utente -->
@@ -35,18 +35,18 @@ const print = () => window.print()
     <div v-if="png" class="actions">
       <button type="button" class="btn primary" @click="print">Stampa</button>
       <button v-if="shareable" type="button" class="btn" @click="share">Condividi</button>
-      <a class="btn" :href="png" download="qr-menu.png">Scarica PNG</a>
-      <a class="btn" :href="svgUrl" download="qr-menu.svg">Scarica SVG</a>
+      <a class="btn" :href="png" download="qr-menu.png">Scarica immagine</a>
+      <a class="btn" :href="svgUrl" download="qr-menu.svg">Scarica per il tipografo</a>
     </div>
-    <p class="hint">Per il tipografo scegli SVG: resta nitido a ogni misura.</p>
+    <p class="hint">Il file per il tipografo resta nitido anche in grande.</p>
   </div>
 </template>
 
 <style scoped>
-.page { display: grid; gap: 18px; justify-items: start; }
+.page { display: grid; gap: 16px; justify-items: start; }
 .intro { max-width: 52ch; }
-.sheet { width: 100%; max-width: 320px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 10px; text-align: center; overflow-wrap: anywhere; }
-.name { font-size: 1.25rem; font-weight: 700; }
+.sheet { width: 100%; max-width: 320px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-m); text-align: center; overflow-wrap: anywhere; }
+.name { font-size: var(--text-l); font-weight: 700; }
 .code { aspect-ratio: 1; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media print {

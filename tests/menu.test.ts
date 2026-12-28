@@ -93,7 +93,7 @@ describe('importazione', () => {
   it('completa le sezioni esistenti e non indica allergeni', async () => {
     const { db } = ctx
     const before = await loadSections(db, mine.id)
-    const dish = { name: 'Nuovo', description: '', cents: 500 }
+    const dish = { name: 'Nuovo', description: '', prices: [{ label: '', cents: 500 }] }
     expect(await importMenu(db, mine.id, { sections: [{ name: 'fritti', items: [dish] }, { name: 'Dolci', items: [dish, dish] }] })).toBe(3)
     const after = await loadSections(db, mine.id)
     expect(after).toHaveLength(before.length + 1)
