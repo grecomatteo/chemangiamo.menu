@@ -1,0 +1,51 @@
+{
+  "name": "Pizzeria Demo",
+  "tagline": "Impasto a lunga lievitazione, cotto nel forno a legna.",
+  "address": "Via Roma 1, Bari",
+  "phone": "+39 080 000 0000",
+  "hours": "Da martedì a domenica, 19:00 – 23:30",
+  "coverCharge": "2,00",
+  "template": "base",
+  "theme": {
+    "colors": { "background": "#ffffff", "text": "#1c1a19", "accent": "#c4281c" },
+    "fonts": { "heading": "bricolage-grotesque", "body": "hanken-grotesk" }
+  },
+  "sections": [
+    {
+      "name": "Fritti",
+      "items": [
+        { "name": "Panzerotto fritto", "description": "Mozzarella e pomodoro.", "price": "3,50", "allergens": ["glutine", "latte"], "tags": ["vegetariano"] },
+        { "name": "Patatine fritte", "price": "4,00", "allergens": [], "tags": ["vegano", "surgelato"] }
+      ]
+    },
+    {
+      "name": "Pizze classiche",
+      "description": "Ogni pizza si può avere anche maxi, per due persone.",
+      "items": [
+        { "name": "Marinara", "description": "Pomodoro, aglio, origano, olio extravergine.", "prices": [{ "label": "Normale", "price": "6,00" }, { "label": "Maxi", "price": "11,00" }], "allergens": ["glutine"], "tags": ["vegano"] },
+        { "name": "Margherita", "description": "Pomodoro, fior di latte, basilico.", "prices": [{ "label": "Normale", "price": "7,00" }, { "label": "Maxi", "price": "13,00" }], "allergens": ["glutine", "latte"], "tags": ["vegetariano"] },
+        { "name": "Diavola", "description": "Pomodoro, fior di latte, salame piccante.", "prices": [{ "label": "Normale", "price": "8,50" }, { "label": "Maxi", "price": "15,00" }], "allergens": ["glutine", "latte"], "tags": ["piccante"] }
+      ]
+    },
+    {
+      "name": "Pizze speciali",
+      "items": [
+        { "name": "Cime di rapa e salsiccia", "description": "Fior di latte, cime di rapa saltate, salsiccia, peperoncino.", "price": "10,50", "allergens": ["glutine", "latte"], "tags": ["piccante"] },
+        { "name": "Pizza della settimana", "description": "Cambia ogni martedì: chiedi al tavolo.", "price": "11,00" }
+      ]
+    },
+    {
+      "name": "Bevande",
+      "items": [
+        { "name": "Acqua", "description": "Naturale o frizzante, 75 cl.", "price": "2,50", "allergens": [] },
+        { "name": "Birra alla spina", "prices": [{ "label": "20 cl", "price": "3,00" }, { "label": "40 cl", "price": "5,00" }], "allergens": ["glutine"] }
+      ]
+    },
+    {
+      "name": "Caffetteria",
+      "items": [
+        { "name": "Caffè", "description": "Miscela arabica.", "price": "1,30", "allergens": [], "photo": "foto/caffe.png" }
+      ]
+    }
+  ]
+}
