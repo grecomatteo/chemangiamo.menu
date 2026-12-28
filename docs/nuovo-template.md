@@ -1,9 +1,25 @@
 # Aggiungere un template
 
-1. Copia `app/templates/base` in `app/templates/<nome>`, con i due file `Cover.vue` e `Menu.vue`.
+## Solo un cliente o tutti?
+
+Il codice di un template è condiviso: una modifica in `app/templates/<nome>` arriva a **tutti** i clienti che lo usano.
+
+| Cosa cambia | Dove si fa | Chi lo vede |
+| --- | --- | --- |
+| Colori, font, logo, foto, testi | Scheda del cliente o suo admin | Solo quel cliente |
+| Struttura, per un solo cliente | Copia del template con un nome proprio, per esempio `vetrina-da-gino`, seguendo i passi qui sotto. Il template di partenza non si tocca | Solo quel cliente |
+| Struttura, per tutti | Il template di base | Tutti quelli che lo usano |
+
+**Se una modifica può valere per un cliente solo o per il template di base, chiedi a Matteo quale delle due**, a meno che l'abbia già detto lui. Mai condizioni sul nome del cliente dentro un template.
+
+Una copia vive per conto suo: le migliorie fatte dopo al template di partenza non le arrivano. Per questo si copia solo quando colori, font e foto non bastano. I pezzi in comune (`app/components/MenuPhoto.vue`, `app/composables`, `app/utils`, `shared/`) restano condivisi anche con le copie.
+
+## I passi
+
+1. Copia `app/templates/base`, o il template da cui parti, in `app/templates/<nome>`, con `Cover.vue`, `Menu.vue` e i file che usano.
 2. Aggiungi il nome a `TEMPLATE_KEYS` in `shared/theme.ts`.
 3. Aggiungi la voce in `app/templates/index.ts`.
-4. Crea un cliente di prova `clienti/demo-<nome>` che lo usa.
+4. Crea un cliente di prova `clienti/demo-<nome>` che lo usa. Per una copia dedicata basta scrivere il nuovo nome in `template` nella scheda del cliente; se è già online, `cliente aspetto <cliente>`.
 
 I due file ricevono solo `menu: PublicMenu` (`shared/types.ts`). Un template non chiama API e non conosce nessun cliente per nome.
 
@@ -15,6 +31,7 @@ I due file ricevono solo `menu: PublicMenu` (`shared/types.ts`). Un template non
 | `--accent`, `--on-accent` | Fondo colorato e testo sopra |
 | `--accent-text` | Accento usato per scrivere, sempre leggibile |
 | `--muted`, `--line` | Testo secondario e linee |
+| `--surface` | Fondo di schede e pulsanti, poco più chiaro dello sfondo |
 | `--font-heading`, `--font-body` | Titoli e testi |
 
 Altre sfumature si ricavano con `color-mix()`, senza colori fissi.

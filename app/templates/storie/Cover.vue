@@ -95,7 +95,7 @@ function open(event: MouseEvent, id: string) {
       <p v-if="info.tagline" class="tagline">{{ info.tagline }}</p>
       <ul>
         <li v-if="info.address"><PhMapPin :size="20" aria-hidden="true" /><a :href="mapUrl">{{ info.address }}</a></li>
-        <li v-if="info.hours"><PhClock :size="20" aria-hidden="true" /><span>{{ info.hours }}</span></li>
+        <li v-if="info.hours"><PhClock :size="20" aria-hidden="true" /><span>{{ keepHours(info.hours) }}</span></li>
         <li v-if="info.phone"><PhPhone :size="20" aria-hidden="true" /><a :href="`tel:${info.phone.replace(/[^+\d]/g, '')}`">{{ info.phone }}</a></li>
         <li v-if="info.instagram"><PhInstagramLogo :size="20" aria-hidden="true" /><a :href="`https://www.instagram.com/${info.instagram}/`">{{ info.instagram }}</a></li>
       </ul>

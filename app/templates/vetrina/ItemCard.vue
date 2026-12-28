@@ -32,7 +32,7 @@ const price = computed(() => {
 .card:active { transform: scale(.98); }
 .card:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
 .body { display: flex; flex: 1; flex-direction: column; min-height: 108px; padding: 10px 12px; }
-h3 { font-family: var(--font-heading); font-size: .9375rem; font-weight: 700; line-height: 1.3; letter-spacing: -.2px; text-transform: uppercase; overflow-wrap: anywhere; }
+h3 { font-family: var(--font-heading); font-size: .9375rem; font-weight: 700; line-height: 1.3; letter-spacing: -.2px; text-transform: uppercase; hyphens: auto; overflow-wrap: anywhere; }
 h3 button { text-align: left; text-transform: inherit; outline: none; }
 /* Tutta la scheda è toccabile, ma per i lettori di schermo il titolo resta un titolo. */
 h3 button::after { content: ''; position: absolute; inset: 0; }
@@ -43,6 +43,8 @@ h3 button::after { content: ''; position: absolute; inset: 0; }
 .sold-out :deep(img) { filter: grayscale(1); opacity: .55; }
 .sold-out h3, .sold-out .price { color: var(--muted); }
 
+/* Nelle schede più strette le parole lunghe, come "orecchiette", devono stare su una riga. */
+@media (max-width: 374px) { h3 { font-size: .8125rem; } }
 @media (min-width: 768px) {
   .body { min-height: 132px; padding: 12px 14px; }
   .compact .body { min-height: 84px; }

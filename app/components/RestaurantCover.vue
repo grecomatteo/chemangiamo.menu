@@ -3,6 +3,7 @@ import { templates } from '~/templates'
 
 const menu = await useMenu()
 useThemeHead(menu)
+onNuxtReady(() => templates[menu.template].loadMenu().catch(() => {}))
 </script>
 
 <template>

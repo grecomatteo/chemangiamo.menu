@@ -96,10 +96,10 @@ onBeforeUnmount(() => {
     <div ref="top" class="top">
       <header>
         <div class="title">
-          <p aria-live="polite">{{ count }} {{ count === 1 ? 'prodotto' : 'prodotti' }}</p>
+          <p v-if="menu.sections.length" aria-live="polite">{{ count }} {{ count === 1 ? 'prodotto' : 'prodotti' }}</p>
           <h1><NuxtLink to="/">{{ menu.restaurant.name }}</NuxtLink></h1>
         </div>
-        <button type="button" class="toggle" :aria-label="searching ? 'Chiudi la ricerca' : 'Cerca nel menu'" :aria-expanded="searching" @click="toggleSearch">
+        <button v-if="menu.sections.length" type="button" class="toggle" :aria-label="searching ? 'Chiudi la ricerca' : 'Cerca nel menu'" :aria-expanded="searching" @click="toggleSearch">
           <span><component :is="searching ? PhX : PhMagnifyingGlass" :size="20" weight="bold" aria-hidden="true" /></span>
         </button>
         <label v-if="searching" class="search">

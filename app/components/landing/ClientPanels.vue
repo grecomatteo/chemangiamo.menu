@@ -37,7 +37,8 @@ img + img { margin-top: 32px; }
   .strip li { flex: none; width: 84vw; scroll-snap-align: center; }
   .strip img { width: 37vw; }
   ul:not(.strip) { display: grid; grid-template-columns: 1fr 1fr; }
-  ul:not(.strip) .screens { height: 220px; }
+  /* Si vede solo la foto: il nome è già sopra. */
+  ul:not(.strip) .screens { height: auto; min-height: 0; aspect-ratio: 520 / 580; }
   ul:not(.strip) img + img { display: none; }
   ul:not(.strip) a { padding-inline: 16px; }
 }

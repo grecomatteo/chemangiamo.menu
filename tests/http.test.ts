@@ -80,6 +80,10 @@ describe('siti', () => {
     expect((await call('/', { host: 'menu.test' })).status).toBe(200)
     expect((await call('/clienti', { host: 'menu.test' })).text).toContain('http://demo-cornicetto.menu.test')
     expect((await call('/clienti')).status).toBe(404)
+    // Un indirizzo sbagliato resta nello stile del locale, tutto il resto è di Che Mangiamo.
+    expect((await call('/prova')).text).toContain('href="/menu"')
+    expect((await call('/', { host: 'nessuno.menu.test' })).text).toContain('Menu non trovato')
+    expect((await call('/', { host: 'spento.menu.test' })).text).toContain('Menu in pausa')
     expect((await call('/menu', { host: 'menu.test' })).status).toBe(404)
     expect((await call('/admin/accesso', { host: 'menu.test' })).status).toBe(404)
     expect((await call('/', { host: 'nessuno.menu.test' })).status).toBe(404)
