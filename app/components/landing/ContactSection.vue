@@ -65,18 +65,18 @@ section { display: grid; gap: 40px; padding: var(--gap) var(--edge); background:
 form { display: grid; gap: 20px; align-content: start; }
 .field { display: grid; gap: 8px; }
 .field label, legend { padding: 0; font-size: 1.0625rem; font-weight: 600; }
-.field input, textarea { width: 100%; min-height: 56px; padding: 14px 16px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); }
+.field input, textarea { width: 100%; min-height: 56px; padding: 14px 16px; border: 2px solid var(--ink); border-radius: var(--radius-m); background: var(--paper); }
 textarea { resize: vertical; }
-[aria-invalid="true"] { border-color: var(--error) !important; }
-.error { color: #8f1108; font-weight: 600; }
+[aria-invalid="true"] { border-color: var(--danger) !important; }
+.error { color: var(--danger-on-brand); font-weight: 600; }
 fieldset { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; padding: 0; border: 0; }
 legend { margin-bottom: 8px; }
 .option { position: relative; cursor: pointer; }
 .option input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.option span { display: grid; place-items: center; min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); border-radius: var(--radius); font-weight: 600; }
+.option span { display: grid; place-items: center; min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); border-radius: var(--radius-m); font-weight: 600; }
 .option input:checked + span { background: var(--ink); color: var(--brand); }
 .option input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
 .button { justify-self: start; }
-.done { padding: 24px; border: 2px solid var(--ink); border-radius: var(--radius); font-size: 1.1875rem; font-weight: 600; }
-@media (min-width: 900px) { section { grid-template-columns: 1fr 1fr; column-gap: clamp(48px, 7vw, 104px); } }
+.done { padding: 24px; border: 2px solid var(--ink); border-radius: var(--radius-m); font-size: 1.1875rem; font-weight: 600; }
+@media (min-width: 900px) { section { grid-template-columns: 1fr 1fr; column-gap: var(--column-gap); } }
 </style>

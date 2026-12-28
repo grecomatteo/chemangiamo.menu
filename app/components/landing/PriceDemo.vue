@@ -56,10 +56,10 @@ section { display: grid; gap: 40px; padding: var(--gap) var(--edge); }
 .box { display: flex; flex: none; align-items: center; gap: 8px; }
 .box input { width: 84px; height: 48px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .box input:focus-visible { outline-offset: 0; }
-.box input[aria-invalid="true"] { border-color: var(--error); }
+.box input[aria-invalid="true"] { border-color: var(--danger); }
 .sold { display: flex; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; }
 .sold input { width: 22px; height: 22px; accent-color: var(--ink); }
-.error { flex-basis: 100%; color: var(--error); font-size: .9375rem; }
+.error { flex-basis: 100%; color: var(--danger); font-size: .9375rem; }
 
 /* L'anteprima ha lo stile del locale di esempio, non quello di Che Mangiamo. */
 .result { justify-self: center; width: 100%; max-width: 420px; padding: 28px 18px 22px; border: 8px solid var(--ink); border-radius: 44px; background: #f4f4f4; color: #212121; }
@@ -80,7 +80,7 @@ section { display: grid; gap: 40px; padding: var(--gap) var(--edge); }
   section { grid-template-columns: 6fr 5fr; align-items: center; column-gap: clamp(48px, 8vw, 120px); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .value { animation: pop .35s cubic-bezier(.16, 1, .3, 1); transform-origin: left; }
+  .value { animation: pop .35s var(--ease); transform-origin: left; }
   @keyframes pop { from { scale: 1.3 1; } }
 }
 </style>

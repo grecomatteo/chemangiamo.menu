@@ -1,0 +1,43 @@
+/*
+ * Colori, font e misure di Che Mangiamo, per landing e admin. Regole d'uso in docs/design-system.md.
+ * I menu dei clienti non usano questo file: i loro colori e font arrivano dalla scheda del locale.
+ */
+@font-face { font-family: "Che Mangiamo"; src: url("/fonts/che-mangiamo.woff2") format("woff2"); font-stretch: 100% 300%; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* Con :where chi importa il file può sempre cambiare un valore. */
+:where(.landing, .admin) {
+  /* Marchio */
+  --brand: #ffcd12;
+  --ink: #15120e;
+  --paper: #ffffff;
+  --on-ink: #ffffff;
+  --on-ink-muted: #d9d4ca;
+
+  /* Fondi, testo secondario e linee */
+  --page: #f5f4f1;
+  --surface: #ffffff;
+  --muted: #625d54;
+  --line: #d8d4cb;
+  --field-line: #8a8479;
+
+  /* Stati */
+  --ok: #1a7446;
+  --danger: #b3170b;
+  --danger-on-brand: #8f1108;
+  --warn-bg: #fdf0cf;
+  --warn-ink: #5e4300;
+
+  /* Testi. I titoli grandi della landing crescono con lo schermo e stanno in app/landing/brand.css. */
+  --font-block: "Che Mangiamo", "Arial Black", sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --text-s: .875rem;
+  --text-m: 1rem;
+  --text-l: 1.1875rem;
+  --text-xl: 1.625rem;
+
+  /* Angoli e movimento */
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}

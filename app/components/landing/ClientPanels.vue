@@ -54,7 +54,7 @@ img + img { margin-top: 32px; }
   .open img + img { opacity: 1; }
 }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  li { transition: flex-grow .7s cubic-bezier(.16, 1, .3, 1); }
+  li { transition: flex-grow .7s var(--ease); }
   img + img { transition: opacity .35s; }
 }
 </style>
