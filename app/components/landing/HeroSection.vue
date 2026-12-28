@@ -1,50 +1,52 @@
-<script setup lang="ts">
-import { contact } from '~/landing/content'
-
-const hasContact = Boolean(contact.whatsapp || contact.email)
-</script>
-
 <template>
   <div class="hero">
-    <h1>Il menu del tuo locale, sul telefono di chi è a tavola.</h1>
+    <h1>
+      <span class="sr-only">Il tuo menu, sul loro telefono</span>
+      <span class="wide" aria-hidden="true">
+        <LandingBlockText class="first" :lines="['IL TUO MENU']" :height=".118" play />
+        <LandingBlockText class="rest" :lines="['SUL LORO', 'TELEFONO']" :height=".118 / .735" play />
+      </span>
+      <LandingBlockText class="narrow" :lines="['IL TUO', 'MENU', 'SUL LORO', 'TELEFONO']" :height=".205" play aria-hidden="true" />
+    </h1>
     <div class="intro">
-      <p>Un menu digitale con i tuoi colori e le tue foto. Lo prepariamo noi, poi piatti e prezzi li aggiorni tu quando vuoi.</p>
+      <p>Menu digitali per ristoranti, pizzerie e bar. Hanno i colori del tuo locale, si aprono dal QR code sul tavolo e i prezzi li cambi tu.</p>
       <div class="actions">
-        <LandingContactLinks main-only />
-        <a href="#prova" class="button" :class="{ light: hasContact }">Prova a cambiare un prezzo</a>
+        <a href="#contatto" class="button">Chiedi il tuo menu</a>
+        <a href="#esempi" class="button light">Guarda gli esempi</a>
       </div>
     </div>
-    <div class="phones">
-      <img src="/landing/panmatto-cover.webp" width="640" height="1385" class="screen" alt="Copertina del menu di Panmatto: foto di un hamburger, logo e pulsante Apri il menu" fetchpriority="high">
-      <img src="/landing/panmatto-menu.webp" width="640" height="1385" class="screen" alt="Il menu di Panmatto, con le sezioni in alto e i piatti con foto e prezzo">
-      <img src="/landing/panmatto-piatto.webp" width="640" height="1385" class="screen" alt="La scheda di un piatto, con foto, prezzo e allergeni">
+    <div class="phone" role="img" aria-label="Il menu di Panmatto, un’hamburgeria di esempio, aperto sul telefono">
+      <img src="/landing/scorri-testata.webp" width="600" height="218" alt="" fetchpriority="high">
+      <div class="view"><img src="/landing/scorri-piatti.webp" width="600" height="2692" alt=""></div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.hero { display: grid; overflow: hidden; padding: 24px var(--edge) 0; background: var(--brand); color: var(--on-brand); }
-h1 { max-width: 17ch; font-size: clamp(2.625rem, 7.1vw, 6rem); }
-.intro { margin-top: 24px; }
-.intro p { max-width: 38ch; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); font-weight: 500; line-height: 1.4; }
+.hero { display: grid; overflow: hidden; padding: 12px var(--edge) 0; background: var(--brand); }
+.wide { display: none; }
+.intro p { max-width: 40ch; margin-top: 24px; font-size: 1.1875rem; font-weight: 500; line-height: 1.4; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-/* Le schermate escono dal fondo: si vede la parte alta, quella che conta. */
-.phones { display: flex; gap: 14px; height: 400px; margin-top: 40px; }
-.phones img { flex: none; align-self: flex-start; width: min(62vw, 270px); }
+.phone { justify-self: center; width: min(78%, 300px); height: 400px; margin-top: 36px; overflow: hidden; border: solid var(--ink); border-width: 8px 8px 0; border-radius: 44px 44px 0 0; background: #fafafa; }
+.phone img { width: 100%; height: auto; }
+.phone > img { position: relative; z-index: 1; }
+/* Scorrendo la pagina scorre anche il menu nel telefono. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .view img { animation: menu linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+    @keyframes menu { to { transform: translateY(-62%); } }
+  }
+}
 
 @media (min-width: 900px) {
-  .hero { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 48px; padding-top: 40px; }
-  h1 { grid-column: 1 / -1; }
-  .intro { margin-top: 48px; }
-  .phones { height: clamp(400px, 38vw, 560px); gap: 20px; margin-top: 48px; }
-  .phones img { flex: 1; width: 0; }
-  .phones img:nth-child(2) { margin-top: 44px; }
-  .phones img:nth-child(3) { margin-top: 88px; }
+  .hero { grid-template-columns: 73.5% 24%; grid-template-rows: auto auto 1fr; column-gap: 2.5%; min-height: min(820px, calc(100svh - 76px)); }
+  .narrow { display: none; }
+  h1, .wide { display: contents; }
+  .first { grid-column: 1 / -1; }
+  .rest { grid-column: 1; margin-top: calc(min(1240px, 100vw - 40px) * .118 * .069); }
+  .intro { display: flex; grid-column: 1; align-items: center; justify-content: space-between; gap: 40px; align-self: center; padding: 32px 0; }
+  .intro p { margin: 0; font-size: 1.3125rem; }
+  .actions { flex: none; flex-direction: column; margin: 0; }
+  .phone { grid-column: 2; grid-row: 2 / 4; width: 100%; height: auto; min-height: 480px; max-height: 640px; margin-top: calc(min(1240px, 100vw - 40px) * .118 * .069); contain: size; }
 }
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .phones img { animation: rise .8s cubic-bezier(.16, 1, .3, 1) backwards; }
-  .phones img:nth-child(2) { animation-delay: .08s; }
-  .phones img:nth-child(3) { animation-delay: .16s; }
-}
-@keyframes rise { from { transform: translateY(120px); } }
 </style>
