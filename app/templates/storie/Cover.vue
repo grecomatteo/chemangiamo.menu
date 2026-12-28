@@ -69,7 +69,7 @@ function open(event: MouseEvent, id: string) {
 
 <template>
   <main class="storie home">
-    <div v-if="info.cover" class="hero playing"><LivePhoto :photo="info.cover" sizes="100vw" eager fill /></div>
+    <div v-if="info.cover" class="hero playing"><LivePhoto :photo="info.cover" sizes="100vw" eager /></div>
     <header>
       <MenuPhoto v-if="info.logo" class="logo" :class="{ square: squareLogo }" :photo="info.logo" sizes="96px" eager />
       <div class="title">

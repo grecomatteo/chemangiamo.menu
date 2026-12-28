@@ -44,9 +44,19 @@ Crea `clienti/<nome>/cliente.json`. L'esempio più semplice è `clienti/demo-ost
 - **Colori:** testo e sfondo devono avere contrasto almeno 7:1. L'accento può essere qualsiasi colore del marchio.
 - **Font:** si parte da quelli del template (guarda la sua demo) e si cambiano solo quando lo dice Matteo. Un nome da `shared/fonts.ts`, oppure il font del cliente: metti il `.woff2` in `clienti/<nome>/font/` e scrivi `{ "name": "Nome Font", "file": "font/nome.woff2" }`. Solo con licenza web; se manca, scegli il più simile in elenco.
 - **Piatto:** `name`, e se servono `description`, `price` oppure `prices`, `allergens`, `tags`, `photo`. I valori ammessi sono in `shared/allergens.ts`. `[]` significa "nessun allergene".
-- **Foto:** JPG, PNG o WebP dentro la cartella del cliente, meglio sotto i 2000 px.
+- **Foto:** JPG, PNG o WebP dentro la cartella del cliente, meglio sotto i 2000 px. Formato ideale: [foto da chiedere o da scattare](#foto-da-chiedere-o-da-scattare).
 
 **Scorciatoia:** lascia `"sections": []`, crea il cliente ed entra in `/admin`. Con **Incolla un menu intero** si inseriscono categorie, piatti e prezzi copiandoli da un PDF o da Word. Le foto si aggiungono dopo, da noi o dal ristoratore.
+
+### Foto da chiedere o da scattare
+
+- **Verticali, 9:16 o 3:4**, almeno 1080 px di larghezza. Con il telefono dritto e la fotocamera normale va già bene.
+- **Piatto intero al centro**, con un po' di tavolo intorno: i bordi possono finire tagliati.
+- **Luce naturale**, vicino a una finestra, senza flash. Stesso tavolo e stessa angolazione per tutti i piatti.
+- **Niente scritte, loghi o cornici** sopra la foto.
+- **File originali**, non quelli ricevuti in chat su WhatsApp, che sono compressi. Si possono mandare come documento.
+
+Le foto orizzontali che il locale ha già vanno bene lo stesso. Non si allungano e non si completano con parti inventate: il cliente deve vedere il piatto vero.
 
 ## 3. Prova sul computer
 

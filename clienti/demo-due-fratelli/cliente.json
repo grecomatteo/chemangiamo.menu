@@ -12,9 +12,9 @@
   "template": "storie",
   "theme": {
     "colors": {
-      "background": "#1b0f0d",
-      "text": "#fff7f2",
-      "accent": "#d8322c"
+      "background": "#96141c",
+      "text": "#fffaf3",
+      "accent": "#ffe3c2"
     },
     "fonts": {
       "heading": "archivo",
