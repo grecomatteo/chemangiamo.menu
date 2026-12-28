@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { FONTS, FONT_KEYS } from './fonts'
 
 /** Nomi dei template. Ogni nome ha una cartella in app/templates e una voce nel registro. */
-export const TEMPLATE_KEYS = ['base'] as const
+export const TEMPLATE_KEYS = ['base', 'vetrina'] as const
 export type TemplateKey = (typeof TEMPLATE_KEYS)[number]
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Usa un colore esadecimale, per esempio #1f3a2d')
@@ -45,16 +45,21 @@ export const themeSchema = z.strictObject({
 export type Theme = z.infer<typeof themeSchema>
 export type ThemeFont = z.infer<typeof fontSchema>
 
-export function fontUrl(font: ThemeFont): string {
-  return typeof font === 'string' ? `/fonts/${font}.woff2` : `/media/font/${font.file}`
+interface FontFile { url: string, weight: string }
+
+/** I file di un font: uno solo se è variabile o del cliente, altrimenti uno per peso. */
+export function fontFiles(font: ThemeFont): FontFile[] {
+  if (typeof font !== 'string') return [{ url: `/media/font/${font.file}`, weight: '100 900' }]
+  const info = FONTS[font]
+  if (!('files' in info)) return [{ url: `/fonts/${font}.woff2`, weight: info.weight }]
+  return info.files.map(weight => ({ url: `/fonts/${font}-${weight}.woff2`, weight: `${weight}` }))
 }
 
 /** CSS del cliente: font e variabili usate da tutti i template. */
 export function themeCss(theme: Theme): string {
   const { background, text, accent } = theme.colors
-  const face = (alias: string, font: ThemeFont) =>
-    `@font-face{font-family:"${alias}";src:url("${fontUrl(font)}") format("woff2");`
-    + `font-weight:${typeof font === 'string' ? FONTS[font].weight : '100 900'};font-display:swap}`
+  const face = (alias: string, font: ThemeFont) => fontFiles(font).map(({ url, weight }) =>
+    `@font-face{font-family:"${alias}";src:url("${url}") format("woff2");font-weight:${weight};font-display:swap}`).join('')
   const fallback = (font: ThemeFont) => typeof font === 'string' ? FONTS[font].fallback : 'sans-serif'
   const onAccent = ['#ffffff', '#000000'].sort((a, b) => contrast(b, accent) - contrast(a, accent))[0]
   // Un accento troppo chiaro va bene come fondo, ma non per scrivere.
