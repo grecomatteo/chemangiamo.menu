@@ -1,0 +1,82 @@
+/* Gestione dei clienti da riga di comando. Guida: docs/nuovo-cliente.md */
+import { join } from 'node:path'
+import { asc } from 'drizzle-orm'
+import { migrate } from 'drizzle-orm/node-postgres/migrator'
+import type { NodePgDatabase } from 'drizzle-orm/node-postgres'
+import type { Db } from '../server/db/client'
+import { connect } from '../server/db/client'
+import { restaurants } from '../server/db/schema'
+import { ClientError, createClient, grantAccess, readClient, setStatus, updateLook } from '../server/services/clients'
+
+const HELP = `Uso: npm run cliente -- <comando>
+
+  controlla <nome>          controlla clienti/<nome>/cliente.json senza salvare nulla
+  crea <nome>               crea il cliente in bozza
+  accesso <nome> <email>    crea le credenziali dell'admin, o cambia la password
+  pubblica <nome>           mette online il menu
+  sospendi <nome>           spegne menu e admin, senza cancellare nulla
+  aspetto <nome>            riporta sul sito template, colori e font della scheda
+  elenco                    mostra i clienti
+  migra                     aggiorna il database (in produzione parte da solo)`
+
+const MIGRATIONS = process.env.MIGRATIONS_DIR ?? 'server/db/migrations'
+const DATA_DIR = process.env.NUXT_DATA_DIR ?? '.dati'
+const clientDir = (slug: string) => join('clienti', slug)
+
+async function run(db: Db, command: string, slug: string, email?: string): Promise<string> {
+  switch (command) {
+    case 'crea':
+      await createClient(db, DATA_DIR, slug, clientDir(slug))
+      return `Creato "${slug}", in bozza.`
+    case 'accesso': {
+      if (!email) throw new ClientError(HELP)
+      const password = await grantAccess(db, slug, email)
+      return `Accesso pronto per ${email}\nPassword: ${password}\nNon verrà mostrata di nuovo.`
+    }
+    case 'pubblica':
+      await setStatus(db, slug, 'pubblicato')
+      return `"${slug}" è online.`
+    case 'sospendi':
+      await setStatus(db, slug, 'sospeso')
+      return `"${slug}" è sospeso.`
+    case 'aspetto':
+      await updateLook(db, DATA_DIR, slug, clientDir(slug))
+      return `Aspetto di "${slug}" aggiornato.`
+    default:
+      throw new ClientError(HELP)
+  }
+}
+
+async function main() {
+  const [command = '', slug = '', email] = process.argv.slice(2)
+  if (command === 'controlla' && slug) {
+    await readClient(clientDir(slug))
+    console.log(`La scheda di "${slug}" è a posto.`)
+    return
+  }
+  const withoutSlug = command === 'elenco' || command === 'migra'
+  if (!command || (!slug && !withoutSlug)) throw new ClientError(HELP)
+  const url = process.env.NUXT_DATABASE_URL ?? 'postgres://postgres:postgres@127.0.0.1:5433/postgres'
+  const { db, close } = connect(url)
+  try {
+    if (command === 'migra') {
+      await migrate(db as unknown as NodePgDatabase, { migrationsFolder: MIGRATIONS })
+      console.log('Database aggiornato.')
+    }
+    else if (command === 'elenco') {
+      const rows = await db.select().from(restaurants).orderBy(asc(restaurants.slug))
+      console.table(rows.map(({ slug, name, status, template }) => ({ slug, name, status, template })))
+    }
+    else {
+      console.log(await run(db, command, slug, email))
+    }
+  }
+  finally {
+    await close()
+  }
+}
+
+main().catch((error) => {
+  console.error(error instanceof ClientError ? error.message : error)
+  process.exitCode = 1
+})

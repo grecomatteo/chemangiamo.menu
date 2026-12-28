@@ -1,0 +1,46 @@
+import type { Allergen, Tag } from './allergens'
+import type { Price } from './schemas'
+import type { TemplateKey, Theme } from './theme'
+
+export interface Photo { id: string, width: number, height: number }
+
+export interface MenuItem {
+  id: string
+  name: string
+  description: string
+  prices: Price[]
+  allergens: Allergen[] | null
+  tags: Tag[]
+  soldOut: boolean
+  photo: Photo | null
+}
+
+export interface MenuSection {
+  id: string
+  name: string
+  description: string
+  items: MenuItem[]
+}
+
+/** Tutto ciò che un template riceve. Non contiene dati riservati. */
+export interface PublicMenu {
+  restaurant: {
+    name: string
+    tagline: string
+    address: string
+    phone: string
+    hours: string
+    instagram: string
+    coverChargeCents: number | null
+    note: string
+    logo: Photo | null
+    cover: Photo | null
+  }
+  template: TemplateKey
+  theme: Theme
+  draft: boolean
+  sections: MenuSection[]
+}
+
+export interface AdminItem extends MenuItem { sectionId: string, visible: boolean }
+export interface AdminSection extends Omit<MenuSection, 'items'> { visible: boolean, items: AdminItem[] }
