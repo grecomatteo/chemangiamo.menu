@@ -1,5 +1,5 @@
 /** L'admin nel browser e, per chi vuole, installato sul telefono con nome e icona del locale. */
-export function useAdminHead(title: MaybeRefOrGetter<string>) {
+export function useAdminHead(title: MaybeRefOrGetter<string>, color = '#f5f4f1') {
   useHead({
     title,
     link: [
@@ -7,7 +7,7 @@ export function useAdminHead(title: MaybeRefOrGetter<string>) {
       { rel: 'apple-touch-icon', href: '/icona/180.png' },
       { rel: 'manifest', href: '/admin/app.webmanifest' },
     ],
-    meta: [{ name: 'robots', content: 'noindex' }, { name: 'theme-color', content: '#f3f4f4' }],
+    meta: [{ name: 'robots', content: 'noindex' }, { name: 'theme-color', content: color }],
     // Android offre l'installazione una volta sola, a volte prima che la pagina sia pronta: la teniamo da parte.
     script: [{ key: 'install', innerHTML: 'addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.installPrompt=e})' }],
   })

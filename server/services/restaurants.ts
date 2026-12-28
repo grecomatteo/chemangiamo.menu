@@ -1,4 +1,5 @@
 import { asc, eq } from 'drizzle-orm'
+import { PLANS } from '../../shared/plans'
 import type { AdminItem, AdminSection, Photo, PublicMenu } from '../../shared/types'
 import type { Db } from '../db/client'
 import { previewVersion } from './preview'
@@ -64,6 +65,7 @@ export async function publicMenu(db: Db, restaurant: Restaurant): Promise<Public
     restaurant: profile,
     template: restaurant.template,
     theme: restaurant.theme,
+    signature: PLANS[restaurant.plan].signature,
     draft: restaurant.status === 'bozza',
     preview: previewVersion(restaurant),
     sections: all.filter(section => section.visible).map(section => ({

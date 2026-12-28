@@ -37,7 +37,7 @@ export type SectionInput = z.infer<typeof sectionSchema>
 export const importSchema = z.strictObject({
   sections: z.array(z.strictObject({
     name: required(80),
-    items: z.array(z.strictObject({ name: required(120), description: text(600), cents: cents.nullable() })).max(500),
+    items: z.array(z.strictObject({ name: required(120), description: text(600), prices: itemSchema.shape.prices })).max(500),
   })).min(1).max(60),
 })
 export type ImportInput = z.infer<typeof importSchema>

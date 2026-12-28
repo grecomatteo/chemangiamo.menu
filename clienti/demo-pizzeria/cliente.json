@@ -5,6 +5,7 @@
   "phone": "+39 080 000 0000",
   "hours": "Da martedì a domenica, 19:00 – 23:30",
   "coverCharge": "2,00",
+  "plan": "assaggio",
   "template": "base",
   "theme": {
     "colors": { "background": "#ffffff", "text": "#1c1a19", "accent": "#c4281c" },

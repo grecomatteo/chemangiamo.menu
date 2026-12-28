@@ -9,6 +9,7 @@
   "note": "Tutte le pizze sono condite con fior di latte di Agerola.\nBozza dimostrativa: prezzi, foto e allergeni sono da confermare con il locale.",
   "logo": "foto/logo.png",
   "cover": "foto/copertina.webp",
+  "plan": "degustazione",
   "template": "storie",
   "theme": {
     "colors": {

@@ -45,7 +45,7 @@ onBeforeUnmount(() => {
 <template>
   <main class="admin">
     <div class="page">
-      <header>
+      <header class="back">
         <NuxtLink to="/admin" class="icon-btn" aria-label="Torna alla gestione"><PhArrowLeft :size="22" /></NuxtLink>
         <h1>Installa sul telefono</h1>
       </header>
@@ -87,18 +87,17 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .page { display: grid; gap: 20px; max-width: 520px; margin: 0 auto; padding: 20px 16px calc(32px + env(safe-area-inset-bottom)); }
-header { display: flex; align-items: center; gap: 4px; margin: -4px 0 0 -10px; }
-.icon-btn { color: var(--ink); }
-.devices { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 10px; background: #e2e4e5; }
-.devices button { min-height: 44px; border: 0; border-radius: 8px; background: none; font-weight: 600; color: var(--muted); }
-.devices button[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
-ol { counter-reset: step; display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.back { margin-bottom: 0; }
+.devices { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: var(--radius-m); background: var(--line); }
+.devices button { min-height: 44px; border: 0; border-radius: var(--radius-s); background: none; font-weight: 600; color: var(--muted); }
+.devices button[aria-pressed="true"] { background: var(--brand); color: var(--ink); }
+ol { counter-reset: step; display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); }
 li { counter-increment: step; display: flex; gap: 14px; padding: 14px 16px; }
 li + li { border-top: 1px solid var(--line); }
 li::before { content: counter(step); flex: none; width: 1ch; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sign { display: inline-block; vertical-align: -.3em; }
 .computer { display: grid; justify-items: start; gap: 14px; }
-.computer img { border: 1px solid var(--line); border-radius: 10px; }
+.computer img { border: 1px solid var(--line); border-radius: var(--radius-m); }
 .done { display: flex; gap: 16px; align-items: center; }
 .done img { border-radius: 14px; }
 </style>

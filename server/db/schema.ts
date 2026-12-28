@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm'
 import type { AnyPgColumn } from 'drizzle-orm/pg-core'
 import { boolean, check, foreignKey, index, integer, jsonb, pgTable, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core'
 import type { Allergen, Tag } from '../../shared/allergens'
+import type { Plan } from '../../shared/plans'
 import type { Price } from '../../shared/schemas'
 import type { TemplateKey, Theme } from '../../shared/theme'
 
@@ -17,6 +18,8 @@ export const restaurants = pgTable('restaurants', {
   slug: text('slug').notNull().unique(),
   /** bozza: visibile ma non indicizzata; pubblicato; sospeso: menu e admin spenti. */
   status: text('status').$type<'bozza' | 'pubblicato' | 'sospeso'>().notNull().default('bozza'),
+  /** Il pacchetto venduto: decide la firma in fondo al menu. Lo scegliamo noi, l'admin non lo cambia. */
+  plan: text('plan').$type<Plan>().notNull().default('assaggio'),
   template: text('template').$type<TemplateKey>().notNull(),
   theme: jsonb('theme').$type<Theme>().notNull(),
   name: text('name').notNull(),
@@ -32,6 +35,7 @@ export const restaurants = pgTable('restaurants', {
   createdAt: createdAt(),
 }, t => [
   check('restaurants_status', sql`${t.status} in ('bozza', 'pubblicato', 'sospeso')`),
+  check('restaurants_plan', sql`${t.plan} in ('assaggio', 'degustazione', 'alla-carta')`),
   foreignKey({ name: 'restaurants_logo', columns: [t.logoId, t.id], foreignColumns: [photos.id as AnyPgColumn, photos.restaurantId as AnyPgColumn] }),
   foreignKey({ name: 'restaurants_cover', columns: [t.coverId, t.id], foreignColumns: [photos.id as AnyPgColumn, photos.restaurantId as AnyPgColumn] }),
 ])

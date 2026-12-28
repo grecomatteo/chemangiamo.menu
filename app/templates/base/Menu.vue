@@ -58,6 +58,7 @@ watch(active, (id) => {
       <p v-if="menu.restaurant.note" class="note">{{ menu.restaurant.note }}</p>
       <p>Per allergie o intolleranze rivolgiti al personale prima di ordinare.</p>
     </footer>
+    <MenuSignature :menu="menu" />
   </div>
 </template>
 
@@ -90,7 +91,7 @@ h3 { font-size: 1.0625rem; font-weight: 650; line-height: 1.35; overflow-wrap: a
 .sold-out .thumb { filter: grayscale(1); opacity: .6; }
 .badge { margin-top: 4px; font-size: .875rem; font-weight: 650; }
 .empty { padding: 64px 0; }
-footer { margin-top: 48px; padding: 24px var(--edge) max(32px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: .875rem; color: var(--muted); }
+footer { margin-top: 48px; padding: 24px var(--edge); border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: .875rem; color: var(--muted); }
 .note { white-space: pre-line; }
 a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) { :global(html:has(.menu)) { scroll-behavior: smooth; } }

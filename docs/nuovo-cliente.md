@@ -2,6 +2,19 @@
 
 Non serve scrivere codice. Il nome della cartella diventa il sottodominio: minuscole, numeri e trattini, per esempio `da-gino`.
 
+## I tre pacchetti
+
+L'elenco completo, quello che legge il cliente, è in `plans` dentro `app/landing/content.ts`. Va rispettato voce per voce: se una promessa cambia, si aggiorna anche lì.
+
+| | Assaggio | Degustazione | Alla carta |
+| --- | --- | --- | --- |
+| Piatti, allergeni e foto | Li carica il ristoratore, con **Incolla un menu intero** | Li carichiamo noi | Li carichiamo noi |
+| Template | `vetrina` | `vetrina` o `storie`, a scelta sua | Copia dedicata, disegnata per lui |
+| Colori e font | Una combinazione pronta | Quelli del locale | Quelli del locale, anche con il suo font |
+| Prova dell'admin insieme | No | Sì | Sì |
+
+Il template `base` non ha la ricerca, promessa in tutti i pacchetti: non si usa per i clienti.
+
 ## 1. Raccogli il materiale
 
 Logo, colori e font del marchio, una foto del locale, menu con prezzi, allergeni, orari, indirizzo, telefono, Instagram. Se manca qualcosa, lascialo fuori: foto e dettagli si aggiungono dopo dall'admin. **Gli allergeni non si deducono dagli ingredienti:** li indica il ristoratore. Se mancano, ometti il campo.
@@ -21,6 +34,7 @@ Crea `clienti/<nome>/cliente.json`. L'esempio più semplice è `clienti/demo-ost
   "coverCharge": "2,00",
   "logo": "foto/logo.png",
   "cover": "foto/sala.jpg",
+  "plan": "assaggio",
   "template": "base",
   "theme": {
     "colors": { "background": "#ffffff", "text": "#1c1a19", "accent": "#c4281c" },
@@ -38,7 +52,8 @@ Crea `clienti/<nome>/cliente.json`. L'esempio più semplice è `clienti/demo-ost
 }
 ```
 
-- **Obbligatori:** `name`, `template`, `theme`, `sections` (anche vuoto, `[]`).
+- **Obbligatori:** `name`, `plan`, `template`, `theme`, `sections` (anche vuoto, `[]`).
+- **Pacchetto** (`plan`): `assaggio`, `degustazione` o `alla-carta`. Decide la nostra firma in fondo al menu: **Assaggio ha la fascia gialla**, più visibile; **Degustazione e Alla carta hanno la firma**, una riga con il logo. Lo scegliamo noi: il ristoratore non lo vede e non lo cambia dall'admin. Se non sai quale ha comprato, chiedi a Matteo.
 - **Template:** i nomi in `TEMPLATE_KEYS`, in `shared/theme.ts`.
 - **Solo suoi:** colori, font, logo e foto valgono per questo cliente e non toccano gli altri. Se gli serve una struttura diversa, non si modifica il template: si fa una copia dedicata. Regola completa in [nuovo-template.md](nuovo-template.md#solo-un-cliente-o-tutti).
 - **Colori:** testo e sfondo devono avere contrasto almeno 7:1. L'accento può essere qualsiasi colore del marchio.
@@ -46,7 +61,7 @@ Crea `clienti/<nome>/cliente.json`. L'esempio più semplice è `clienti/demo-ost
 - **Piatto:** `name`, e se servono `description`, `price` oppure `prices`, `allergens`, `tags`, `photo`. I valori ammessi sono in `shared/allergens.ts`. `[]` significa "nessun allergene".
 - **Foto:** JPG, PNG o WebP dentro la cartella del cliente, meglio sotto i 2000 px. Formato ideale: [foto da chiedere o da scattare](#foto-da-chiedere-o-da-scattare).
 
-**Scorciatoia:** lascia `"sections": []`, crea il cliente ed entra in `/admin`. Con **Incolla un menu intero** si inseriscono categorie, piatti e prezzi copiandoli da un PDF o da Word. Le foto si aggiungono dopo, da noi o dal ristoratore.
+**Scorciatoia:** lascia `"sections": []`, crea il cliente ed entra in `/admin`. Con **Incolla un menu intero** si inseriscono categorie, piatti e prezzi copiandoli da un PDF o da Word, anche con più prezzi sulla stessa riga (`Birra 33 cl 3,00 - 66 cl 5,00`). Le foto si aggiungono dopo, da noi o dal ristoratore.
 
 ### Foto da chiedere o da scattare
 
@@ -122,4 +137,4 @@ Prepariamo il menu vero di un locale che non è ancora cliente, per mostrargliel
 
 ## Dopo la consegna
 
-Il menu è del ristoratore: la scheda non lo sovrascrive più. Per cambiare solo template, colori o font: modifica la scheda, aggiorna la VPS e lancia `cliente aspetto <nome>`. Per spegnere un cliente senza cancellare nulla: `cliente sospendi <nome>`.
+Il menu è del ristoratore: la scheda non lo sovrascrive più. Per cambiare solo template, colori o font: modifica la scheda, aggiorna la VPS e lancia `cliente aspetto <nome>`. Se cambia pacchetto: `cliente pacchetto <nome> degustazione`, e la firma si aggiorna subito. Per spegnere un cliente senza cancellare nulla: `cliente sospendi <nome>`.

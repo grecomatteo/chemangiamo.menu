@@ -5,6 +5,7 @@
   "hours": "Tutti i giorni, 12:00 – 15:00 e 19:00 – 24:00",
   "logo": "foto/logo.png",
   "cover": "foto/copertina.webp",
+  "plan": "assaggio",
   "template": "vetrina",
   "theme": {
     "colors": {

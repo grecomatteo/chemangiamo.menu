@@ -4,6 +4,7 @@
   "address": "Corte dei Fabbri 3, Lecce",
   "hours": "Pranzo 12:30 – 14:30\nCena 19:30 – 22:30\nChiuso il lunedì",
   "coverCharge": "2,50",
+  "plan": "degustazione",
   "template": "base",
   "theme": {
     "colors": {

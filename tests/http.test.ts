@@ -81,6 +81,7 @@ describe('siti', () => {
     const preview = /content="http:\/\/mio\.menu\.test(\/anteprima\.jpg\?v=\w+)"/.exec((await call('/menu')).text)?.[1]
     expect((await call(preview!)).headers['content-type']).toBe('image/jpeg')
     expect((await call('/anteprima.jpg', { host: 'menu.test' })).status).toBe(404)
+    expect((await call('/menu')).text).toContain('href="http://menu.test/"')
     expect((await call('/', { host: 'menu.test' })).status).toBe(200)
     expect((await call('/clienti', { host: 'menu.test' })).text).toContain('http://demo-cornicetto.menu.test')
     expect((await call('/clienti')).status).toBe(404)

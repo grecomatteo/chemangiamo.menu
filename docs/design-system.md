@@ -35,7 +35,7 @@ Landing e admin prendono i valori comuni da **`app/assets/tokens.css`**. Un colo
 
 | Ruolo | Landing | Admin |
 | --- | --- | --- |
-| Titoli grandi | `BlockText`, righe piene come il logo | Non si usano |
+| Titoli grandi | `BlockText`, righe piene come il logo | `--font-block` solo nell'accesso e nel menu ancora vuoto |
 | Titoli | `--font-block`, `font-stretch: 130%` | Hanken Grotesk 700: `--text-xl` per la pagina, `--text-l` per le sezioni |
 | Frase sotto il titolo | `.lead`, da 20 a 26 px, peso 350 | `--text-m` |
 | Testo | 17 px, peso 400 | `--text-m`, 16 px |
@@ -60,10 +60,11 @@ I campi hanno sempre testo da almeno 16 px: sotto, iPhone ingrandisce la pagina.
 | `.button`, `.button.light` | `brand.css` | Azione principale, piena; secondaria, solo bordo |
 | `signLines(nome)` | `app/landing/sign.ts` | Divide il nome di un locale in righe per `BlockText` |
 | `useLandingHead(titolo, descrizione)` | `app/composables` | Titolo, icone, anteprima dei link di una pagina nostra |
-| `.btn`, `.field`, `.input`, `.notice`, `.savebar` | `admin.css` | Pulsanti, campi, avvisi e barra Salva dell'admin |
-| `<AdminDialog>`, `<AdminSwitchField>` | `app/components/admin` | Finestre e interruttori |
+| `.btn`, `.field`, `.input`, `.chip`, `.card`, `.notice`, `.savebar` | `admin.css` | Pulsanti, campi, scelte, riquadri, avvisi e barra Salva dell'admin |
+| `<AdminDialog>`, `<AdminSwitchField>`, `<AdminPasswordInput>` | `app/components/admin` | Finestre, interruttori, password che si può mostrare |
+| `useUnsaved()` con `<AdminUnsavedDialog>` | `app/composables`, `app/components/admin` | Avviso prima di perdere modifiche non salvate |
 
-Una sola azione principale per schermata. Le icone sono di `@phosphor-icons/vue`, con un testo accanto o un `aria-label`.
+Nell'admin il giallo pieno indica la cosa scelta: voce del menu, sezione, filtro. Una sola azione principale per schermata. Le icone sono di `@phosphor-icons/vue`, con un testo accanto o un `aria-label`.
 
 Per una pagina nuova del sito: `<div class="landing">`, `import '~/landing/brand.css'`, `useLandingHead`, poi testata, sezioni e piede come in `ClientsPage.vue`.
 

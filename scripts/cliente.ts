@@ -7,7 +7,7 @@ import type { NodePgDatabase } from 'drizzle-orm/node-postgres'
 import type { Db } from '../server/db/client'
 import { connect } from '../server/db/client'
 import { restaurants } from '../server/db/schema'
-import { ClientError, createClient, grantAccess, readClient, setStatus, updateLook } from '../server/services/clients'
+import { ClientError, createClient, grantAccess, readClient, setPlan, setStatus, updateLook } from '../server/services/clients'
 
 const HELP = `Uso: npm run cliente -- <comando>
 
@@ -19,6 +19,7 @@ const HELP = `Uso: npm run cliente -- <comando>
   pubblica <nome>           mette online il menu
   sospendi <nome>           spegne menu e admin, senza cancellare nulla
   aspetto <nome>            riporta sul sito template, colori e font della scheda
+  pacchetto <nome> <pacchetto>      assaggio, degustazione o alla-carta: cambia la firma in fondo al menu
   elenco                    mostra i clienti
   migra                     aggiorna il database (in produzione parte da solo)`
 
@@ -64,6 +65,9 @@ async function run(db: Db, command: string, slug: string, email?: string, option
     case 'aspetto':
       await updateLook(db, DATA_DIR, slug, clientDir(slug))
       return `Aspetto di "${slug}" aggiornato.`
+    case 'pacchetto':
+      await setPlan(db, slug, email ?? '')
+      return `"${slug}" ora è nel pacchetto ${email}.`
     default:
       throw new ClientError(HELP)
   }
@@ -87,7 +91,7 @@ async function main() {
     }
     else if (command === 'elenco') {
       const rows = await db.select().from(restaurants).orderBy(asc(restaurants.slug))
-      console.table(rows.map(({ slug, name, status, template }) => ({ slug, name, status, template })))
+      console.table(rows.map(({ slug, name, status, plan, template }) => ({ slug, name, status, plan, template })))
     }
     else {
       console.log(await run(db, command, slug, email, option))

@@ -1,9 +1,7 @@
-import type { MenuSection } from '../../shared/types'
-
 const normalize = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 
 /** Tiene i piatti che contengono tutte le parole cercate, nel nome o nella descrizione. */
-export function searchSections(sections: MenuSection[], query: string): MenuSection[] {
+export function searchSections<I extends { name: string, description: string }, S extends { items: I[] }>(sections: S[], query: string): S[] {
   const words = normalize(query).split(/\s+/).filter(Boolean)
   if (!words.length) return sections
   return sections

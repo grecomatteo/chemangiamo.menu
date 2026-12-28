@@ -102,6 +102,7 @@ function open(event: MouseEvent, id: string) {
       <p v-if="info.coverChargeCents">Coperto {{ formatPrice(info.coverChargeCents) }}</p>
       <p v-if="info.note" class="note">{{ info.note }}</p>
     </footer>
+    <MenuSignature :menu="menu" />
   </main>
 </template>
 
@@ -122,7 +123,7 @@ nav ul { display: flex; gap: 4px; overflow-x: auto; padding: 0 calc((100% - var(
 nav ul::-webkit-scrollbar { display: none; }
 nav li { flex: none; width: var(--card); height: clamp(330px, 56dvh, 560px); scroll-snap-align: center; }
 .empty { position: relative; padding: 64px var(--edge); text-align: center; color: var(--muted); }
-footer { position: relative; display: grid; gap: 14px; padding: 28px var(--edge) max(32px, env(safe-area-inset-bottom)); font-size: .9375rem; color: var(--muted); }
+footer { position: relative; display: grid; gap: 14px; padding: 28px var(--edge); font-size: .9375rem; color: var(--muted); }
 .tagline { font-size: 1.125rem; font-weight: 600; line-height: 1.35; color: var(--text); }
 footer li { display: flex; gap: 10px; }
 footer svg { flex: none; margin-top: 10px; }

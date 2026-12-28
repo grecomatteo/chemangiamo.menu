@@ -36,6 +36,8 @@ I due file ricevono solo `menu: PublicMenu` (`shared/types.ts`). Un template non
 
 Altre sfumature si ricavano con `color-mix()`, senza colori fissi.
 
+**Firma:** ogni `Menu.vue` finisce con `<MenuSignature :menu="menu" />`, dopo tutto il resto. Sceglie da sola tra fascia e firma in base al pacchetto (`shared/plans.ts`): nel template non serve nessuna condizione.
+
 **Pezzi pronti:** `<MenuPhoto>` per le foto, `searchSections` per la ricerca, `useActiveSection` per la sezione in lettura, `formatPrice`, `ALLERGENS`, `TAGS`.
 
 **Deve reggere anche:** nessuna foto, nessun logo, nomi lunghi, 30 sezioni, piatto senza prezzo o con sei, piatto esaurito, allergeni non indicati (`null`: "chiedi al personale"), menu vuoto, sfondo scuro. Provalo con i colori di almeno due clienti, a 320, 390 e 1440 px.

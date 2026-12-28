@@ -29,13 +29,8 @@ async function save(photo: Photo) {
 
 <template>
   <AdminDialog v-model="open" :title="item.name" :locked="busy || saving">
-    <p class="hint">Aggiungi una foto del piatto. Si salva subito.</p>
-    <div class="row"><AdminPhotoButtons v-model:busy="busy" :label="item.name" @photo="save" @error="error = $event" /></div>
+    <p class="hint">Si salva da sola appena caricata.</p>
+    <div class="dialog-actions"><AdminPhotoButtons v-model:busy="busy" :label="item.name" @photo="save" @error="error = $event" /></div>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
-    <button type="button" class="btn quiet" :disabled="busy || saving" @click="open = false">Annulla</button>
   </AdminDialog>
 </template>
-
-<style scoped>
-.row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
-</style>

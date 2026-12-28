@@ -170,6 +170,7 @@ async function share(item: MenuItem) {
         <p v-if="menu.restaurant.note" class="note">{{ menu.restaurant.note }}</p>
         <p>Per allergie o intolleranze rivolgiti al personale prima di ordinare.</p>
         <NuxtLink to="/" class="back">Torna alle categorie</NuxtLink>
+        <MenuSignature :menu="menu" />
       </footer>
     </main>
 
@@ -266,7 +267,8 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
 .list .price :deep(b) { font-size: 1.125rem; }
 .list .sold .dish-name { color: var(--muted); }
 
-.end { display: grid; align-content: center; justify-items: start; gap: 14px; min-height: 100%; padding: 84px 24px 40px; color: var(--muted); }
+.end { --edge: 24px; display: grid; align-content: center; justify-items: start; gap: 14px; min-height: 100%; padding: 84px 24px 88px; color: var(--muted); }
+.end > .signature { position: absolute; inset: auto 0 0; }
 .note { white-space: pre-line; }
 .back { display: grid; place-items: center; min-height: 54px; margin-top: 12px; padding: 0 28px; border-radius: 27px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; }
 .empty { display: grid; place-items: center; height: 100%; color: var(--muted); }
@@ -310,7 +312,7 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
   .price { margin-top: 22px; }
   .price :deep(b) { font-size: 1.75rem; }
   .list { max-width: 820px; padding: 64px 96px 64px 24px; }
-  .end { max-width: 640px; }
+  .end > p { max-width: 592px; }
   .hint { display: none; }
   .arrows { position: absolute; right: 28px; bottom: 50%; display: grid; gap: 12px; translate: 0 50%; }
   .arrows button { background: var(--surface); }

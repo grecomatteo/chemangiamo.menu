@@ -1,0 +1,2 @@
+ALTER TABLE "restaurants" ADD COLUMN "plan" text DEFAULT 'assaggio' NOT NULL;--> statement-breakpoint
+ALTER TABLE "restaurants" ADD CONSTRAINT "restaurants_plan" CHECK ("restaurants"."plan" in ('assaggio', 'degustazione', 'alla-carta'));

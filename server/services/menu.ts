@@ -135,7 +135,7 @@ export async function importMenu(db: Db, restaurantId: string, input: ImportInpu
       if (section.items.length) {
         await tx.insert(items).values(section.items.map((item, i) => ({
           restaurantId, sectionId, position: start + i, name: item.name, description: item.description,
-          prices: item.cents === null ? [] : [{ label: '', cents: item.cents }], allergens: null, tags: [],
+          prices: item.prices, allergens: null, tags: [],
         })))
       }
     }
