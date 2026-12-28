@@ -78,6 +78,7 @@ describe('siti', () => {
   it('ogni sottodominio mostra il sito giusto', async () => {
     expect((await call('/menu')).text).toContain('Margherita')
     expect((await call('/menu')).text).toContain('href="/icona/48.png"')
+    expect((await call('/menu')).text).toContain('href="http://menu.test/"')
     expect((await call('/', { host: 'menu.test' })).status).toBe(200)
     expect((await call('/clienti', { host: 'menu.test' })).text).toContain('http://demo-cornicetto.menu.test')
     expect((await call('/clienti')).status).toBe(404)

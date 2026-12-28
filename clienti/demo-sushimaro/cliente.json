@@ -4,6 +4,7 @@
   "address": "Via del Faro 21, Livorno",
   "hours": "Da martedì a domenica, 19:00 – 23:30",
   "cover": "foto/copertina.webp",
+  "plan": "assaggio",
   "template": "vetrina",
   "theme": {
     "colors": {

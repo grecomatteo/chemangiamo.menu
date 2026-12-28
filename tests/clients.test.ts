@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { restaurants } from '../server/db/schema'
-import { createClient, readClient, setStatus } from '../server/services/clients'
+import { createClient, readClient, setPlan, setStatus } from '../server/services/clients'
 import { findRestaurant, publicMenu } from '../server/services/restaurants'
 import { testDb } from './db'
 
@@ -32,6 +32,14 @@ describe('creazione di un cliente', () => {
     for (const width of [480, 960, 1600]) expect(existsSync(join(ctx.dataDir, 'foto', `${photo.id}-${width}.webp`))).toBe(true)
     await setStatus(ctx.db, 'pizzeria', 'pubblicato')
     expect((await findRestaurant(ctx.db, 'pizzeria'))!.status).toBe('pubblicato')
+  })
+
+  it('la firma segue il pacchetto', async () => {
+    const signature = async () => (await publicMenu(ctx.db, (await findRestaurant(ctx.db, 'pizzeria'))!)).signature
+    expect(await signature()).toBe('fascia')
+    await setPlan(ctx.db, 'pizzeria', 'alla-carta')
+    expect(await signature()).toBe('firma')
+    await expect(setPlan(ctx.db, 'pizzeria', 'gratis')).rejects.toThrow('Pacchetti')
   })
 
   it('non sovrascrive un cliente esistente e non lascia dati a metà', async () => {

@@ -7,6 +7,7 @@
   "note": "Anche panini senza glutine.\nConsegna a domicilio: 2,00 € entro 2 km, poi 1,00 € per ogni km in più. Anche asporto.\nBozza dimostrativa: prezzi, foto e allergeni sono da confermare con il locale.",
   "logo": "foto/logo.png",
   "cover": "foto/copertina.webp",
+  "plan": "degustazione",
   "template": "vetrina",
   "theme": {
     "colors": {

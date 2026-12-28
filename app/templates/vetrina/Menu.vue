@@ -141,6 +141,7 @@ onBeforeUnmount(() => {
       <p v-if="menu.restaurant.note" class="note">{{ menu.restaurant.note }}</p>
       <p>Per allergie o intolleranze rivolgiti al personale prima di ordinare.</p>
     </footer>
+    <MenuSignature :menu="menu" />
 
     <ItemSheet :item="selected" @close="selected = null" />
   </div>
@@ -174,7 +175,7 @@ h2 { position: sticky; top: calc(var(--top) - 1px); z-index: 1; padding: 10px 0;
 section ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
 .empty { padding: 48px 0; font-size: .9375rem; text-align: center; color: var(--muted); }
 .empty button { display: block; min-height: 44px; margin: 8px auto 0; font-weight: 600; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-footer { display: grid; gap: 6px; padding: 20px var(--edge) max(32px, env(safe-area-inset-bottom)); font-size: .8125rem; color: var(--muted); }
+footer { display: grid; gap: 6px; padding: 20px var(--edge); font-size: .8125rem; color: var(--muted); }
 .note { white-space: pre-line; }
 
 @media (min-width: 640px) { header { padding-top: 28px; } }
