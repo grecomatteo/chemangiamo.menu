@@ -4,6 +4,7 @@ import type { Restaurant } from '../services/restaurants'
 import type { SessionUser } from '../services/auth'
 import { findSession } from '../services/auth'
 import { Conflict, LimitReached, NotFound } from '../services/menu'
+import { Busy } from '../services/limiter'
 import { InvalidPhoto } from '../services/photos'
 
 const MAX_JSON = 100_000
@@ -77,6 +78,7 @@ export function defineAdminHandler<T>(handler: (context: AdminContext) => Promis
       if (error instanceof NotFound) throw createError({ statusCode: 404, message: error.message })
       if (error instanceof Conflict) throw createError({ statusCode: 409, message: error.message })
       if (error instanceof LimitReached || error instanceof InvalidPhoto) throw createError({ statusCode: 422, message: error.message })
+      if (error instanceof Busy) throw createError({ statusCode: 503, message: error.message })
       throw error
     }
   })

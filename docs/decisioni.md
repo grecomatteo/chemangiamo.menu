@@ -10,7 +10,7 @@
 | Allergeni "non indicati" diversi da "nessuno" | Non dichiariamo sicuro un piatto che nessuno ha controllato |
 | Sessioni nel database, un cookie per sottodominio | Si possono chiudere subito, e l'accesso di un locale non vale per un altro |
 | Accesso operatore unico, creato solo da riga di comando | Prepariamo noi il primo menu di ogni cliente; dal sito nessuno può diventare operatore |
-| Limite ai tentativi di accesso in memoria | L'app gira in un solo processo. Con più processi va spostato nel database |
+| Limite ai tentativi di accesso in memoria | Conta per connessione e per email, e verifica poche password insieme. L'app gira in un solo processo. Con più processi va spostato nel database |
 | Foto in WebP a 480, 960 e 1600 px | Leggere su telefoni economici; la ricodifica toglie la posizione GPS |
 | Font serviti da noi | Più veloci, e nessun dato dei visitatori va a Google |
 | Immagine Docker costruita da GitHub | La VPS la scarica soltanto: non usa le sue risorse per costruirla |

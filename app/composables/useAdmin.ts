@@ -40,5 +40,5 @@ export function useAdmin() {
 export function errorText(error: unknown): string {
   const { statusCode, data } = error as FetchError<{ message?: string }>
   if (!statusCode) return 'Connessione assente. Riprova.'
-  return statusCode < 500 && data?.message ? data.message : 'Qualcosa non ha funzionato. Riprova.'
+  return (statusCode < 500 || statusCode === 503) && data?.message ? data.message : 'Qualcosa non ha funzionato. Riprova.'
 }

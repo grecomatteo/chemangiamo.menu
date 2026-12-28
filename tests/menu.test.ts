@@ -8,7 +8,7 @@ import type { ItemInput } from '../shared/schemas'
 import { items, photos, sessions, users } from '../server/db/schema'
 import { changePassword, findSession, logIn, logOut } from '../server/services/auth'
 import { createClient, grantAccess } from '../server/services/clients'
-import { Limiter } from '../server/services/limiter'
+import { Busy, Gate, Limiter, networkOf } from '../server/services/limiter'
 import { createItem, createSection, deleteItem, deleteSection, importMenu, orderItems, orderSections, setSoldOut, updateItem, updateRestaurant, updateSection } from '../server/services/menu'
 import { cleanPhotos, InvalidPhoto, savePhoto } from '../server/services/photos'
 import { findRestaurant, loadSections, publicMenu, restaurantProfile } from '../server/services/restaurants'
@@ -170,5 +170,20 @@ describe('accesso', () => {
     const key = randomUUID()
     expect([limiter.take(key, 0), limiter.take(key, 1), limiter.take(key, 2)]).toEqual([true, true, false])
     expect(limiter.take(key, 1001)).toBe(true)
+    expect(networkOf('2001:db8:1:2:aaaa::1')).toBe(networkOf('2001:0db8:1:2::ffff'))
+    expect(networkOf('2001:db8::1')).toBe('2001:db8:0:0')
+    expect(networkOf('::ffff:1.2.3.4')).toBe('1.2.3.4')
+  })
+
+  it('mette in fila il lavoro pesante e rifiuta l’eccesso', async () => {
+    const gate = new Gate(1, 1)
+    let open = () => {}
+    const first = gate.run(() => new Promise<void>(resolve => open = resolve))
+    const second = gate.run(async () => 'fatto')
+    await expect(gate.run(async () => {})).rejects.toThrow(Busy)
+    open()
+    await first
+    expect(await second).toBe('fatto')
+    expect(await gate.run(async () => 'libero')).toBe('libero')
   })
 })

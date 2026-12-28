@@ -6,6 +6,8 @@ services:
   app:
     image: ghcr.io/grecomatteo/chemangiamo.menu:latest
     restart: unless-stopped
+    # Se qualcosa va storto si riavvia l'app, senza togliere memoria agli altri servizi.
+    mem_limit: 1g
     depends_on:
       db: { condition: service_healthy }
     environment:
@@ -37,7 +39,7 @@ services:
       TUNNEL_TOKEN: ${TUNNEL_TOKEN:?manca TUNNEL_TOKEN in .env}
     depends_on: [app]
 
-  # Ogni notte salva database e foto nella cartella ./backup, e tiene gli ultimi 14 database.
+  # Ogni giorno salva database e foto nella cartella ./backup, e tiene gli ultimi 14 giorni.
   backup:
     image: postgres:18-alpine
     restart: unless-stopped
@@ -52,7 +54,7 @@ services:
       - ./backup:/backup
       - dati:/dati:ro
       - ./backup.sh:/backup.sh:ro
-    entrypoint: ["sh", "-c", "while true; do sh /backup.sh; sleep 86400; done"]
+    entrypoint: ["sh", "-c", "while true; do sh /backup.sh; sleep 21600; done"]
 
 volumes:
   database:

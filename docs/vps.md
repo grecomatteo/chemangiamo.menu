@@ -55,7 +55,7 @@ Per tornare a una versione precedente, in `compose.yaml` sostituisci `latest` co
 
 ## Copie di sicurezza
 
-Ogni giorno, in `~/chemangiamo/backup`: gli ultimi 14 database e tutte le foto. Sono sulla stessa VPS: prima del primo cliente vero vanno copiate anche altrove.
+Ogni giorno, in `~/chemangiamo/backup`: il database degli ultimi 14 giorni, quello di prima degli ultimi 5 aggiornamenti e tutte le foto. Sono sulla stessa VPS: prima del primo cliente vero vanno copiate anche altrove.
 
 Per ripristinare un database:
 
