@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { PhArrowLeft } from '@phosphor-icons/vue'
 import { TAG_KEYS, TAGS } from '#shared/allergens'
-import { parsePrice, priceToInput } from '#shared/price'
 import type { ItemInput } from '#shared/schemas'
 
 definePageMeta({ layout: 'admin', middleware: 'admin', focus: true })
@@ -19,7 +18,7 @@ const form = reactive({
     ?? data.value?.sections.find(section => section.id === route.query.sezione)?.id ?? data.value?.sections[0]?.id ?? '',
   name: current?.name ?? '',
   description: current?.description ?? '',
-  prices: isNew ? [{ label: '', price: '' }] : current!.prices.map(({ label, cents }) => ({ label, price: priceToInput(cents) })),
+  prices: toPriceRows(current?.prices ?? []),
   allergens: current?.allergens ?? null,
   tags: [...current?.tags ?? []],
   photo: current?.photo ?? null,
@@ -34,14 +33,8 @@ const saved = ref(JSON.stringify(form))
 const dirty = computed(() => JSON.stringify(form) !== saved.value)
 
 function toInput(): ItemInput {
-  const prices = form.prices.filter(row => row.price.trim() || row.label.trim()).map((row) => {
-    const cents = parsePrice(row.price)
-    if (cents === null) throw new Error(row.price.trim() ? `“${row.price}” non è un prezzo. Scrivi per esempio 8,50.` : `Manca il prezzo di “${row.label}”.`)
-    return { label: row.label.trim(), cents }
-  })
-  if (prices.length > 1 && prices.some(price => !price.label)) throw new Error('Con più prezzi, dai un nome a ognuno: per esempio Calice e Bottiglia.')
   return {
-    sectionId: form.sectionId, name: form.name, description: form.description, prices, allergens: form.allergens,
+    sectionId: form.sectionId, name: form.name, description: form.description, prices: readPriceRows(form.prices), allergens: form.allergens,
     tags: form.tags, photoId: form.photo?.id ?? null, visible: form.visible, soldOut: !form.available,
   }
 }

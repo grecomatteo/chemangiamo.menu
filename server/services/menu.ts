@@ -73,8 +73,12 @@ export async function updateItem(db: Db, restaurantId: string, id: string, input
   await db.update(items).set({ ...input, ...moved }).where(mine)
 }
 
-export async function setSoldOut(db: Db, restaurantId: string, id: string, soldOut: boolean): Promise<void> {
-  const rows = await db.update(items).set({ soldOut })
+/** Le modifiche veloci dall'elenco: cambiano un solo dato e lasciano stare il resto del piatto. */
+export async function patchItem(
+  db: Db, restaurantId: string, id: string, change: Pick<ItemInput, 'soldOut'> | Pick<ItemInput, 'prices'> | Pick<ItemInput, 'photoId'>,
+): Promise<void> {
+  if ('photoId' in change) await requirePhoto(db, restaurantId, change.photoId)
+  const rows = await db.update(items).set(change)
     .where(and(eq(items.id, id), eq(items.restaurantId, restaurantId))).returning({ id: items.id })
   if (!rows.length) throw new NotFound('Piatto non trovato')
 }

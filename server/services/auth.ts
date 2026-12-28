@@ -51,6 +51,20 @@ export async function logOut(db: Db, token: string): Promise<void> {
   await db.delete(sessions).where(eq(sessions.tokenHash, hashToken(token)))
 }
 
+/** Cambia l'email con cui si entra ed esce da tutti gli altri dispositivi. */
+export async function changeEmail(db: Db, userId: string, token: string, password: string, email: string): Promise<'ok' | 'wrong-password' | 'taken'> {
+  const [user] = await db.select().from(users).where(eq(users.id, userId))
+  if (!user || !await verifyPassword(password, user.passwordHash)) return 'wrong-password'
+  const sameSite = user.restaurantId === null ? isNull(users.restaurantId) : eq(users.restaurantId, user.restaurantId)
+  const [other] = await db.select({ id: users.id }).from(users).where(and(sameSite, eq(users.email, email), ne(users.id, userId)))
+  if (other) return 'taken'
+  await db.transaction(async (tx) => {
+    await tx.update(users).set({ email }).where(eq(users.id, userId))
+    await tx.delete(sessions).where(and(eq(sessions.userId, userId), ne(sessions.tokenHash, hashToken(token))))
+  })
+  return 'ok'
+}
+
 /** Cambia la password ed esce da tutti gli altri dispositivi. */
 export async function changePassword(db: Db, userId: string, token: string, current: string, next: string): Promise<boolean> {
   const [user] = await db.select().from(users).where(eq(users.id, userId))

@@ -1,13 +1,35 @@
 <script setup lang="ts">
+import { PhDeviceMobile } from '@phosphor-icons/vue'
 import { PASSWORD_MIN } from '#shared/schemas'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-const { data } = useAdmin()
+const { data, send } = useAdmin()
 const { show } = useToast()
 const current = ref('')
 const next = ref('')
 const error = ref('')
 const busy = ref(false)
+
+const email = ref('')
+const password = ref('')
+const emailError = ref('')
+const emailBusy = ref(false)
+
+async function saveEmail() {
+  emailBusy.value = true
+  emailError.value = ''
+  try {
+    await send('/api/admin/email', 'POST', { password: password.value, email: email.value })
+    email.value = password.value = ''
+    show('Email cambiata')
+  }
+  catch (e) {
+    emailError.value = errorText(e)
+  }
+  finally {
+    emailBusy.value = false
+  }
+}
 
 async function save() {
   busy.value = true
@@ -32,7 +54,7 @@ async function logOut() {
     await navigateTo('/admin/accesso')
   }
   catch (e) {
-    show(errorText(e))
+    show(errorText(e, 'La rete non ha risposto. Riprova.'), true)
   }
 }
 </script>
@@ -41,6 +63,18 @@ async function logOut() {
   <div class="page">
     <h1>Account</h1>
     <p>Hai effettuato l’accesso come <strong>{{ data?.email }}</strong>.</p>
+    <NuxtLink to="/admin/app" class="btn install"><PhDeviceMobile :size="20" aria-hidden="true" />Installa sul telefono</NuxtLink>
+    <form class="form" @submit.prevent="saveEmail">
+      <h2>Cambia email</h2>
+      <div class="field"><label for="email">Nuova email</label><input id="email" v-model="email" class="input" type="email" autocomplete="email" maxlength="200" required></div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" v-model="password" class="input" type="password" autocomplete="current-password" required>
+        <p class="hint">È l’email con cui accedi. Gli altri dispositivi collegati dovranno accedere di nuovo.</p>
+      </div>
+      <p v-if="emailError" class="error" role="alert">{{ emailError }}</p>
+      <button class="btn primary" :disabled="emailBusy">Cambia email</button>
+    </form>
     <form class="form" @submit.prevent="save">
       <h2>Cambia password</h2>
       <input type="text" class="sr-only" autocomplete="username" :value="data?.email" tabindex="-1" aria-hidden="true" readonly>
@@ -61,5 +95,7 @@ async function logOut() {
 .page { display: grid; gap: 20px; justify-items: start; }
 .form { width: min(100%, 420px); padding-block: 20px; border-block: 1px solid var(--line); }
 .form .btn { justify-self: start; }
+@media (display-mode: standalone) { .install { display: none; } }
+.form + .form { padding-top: 0; border-top: 0; }
 strong { overflow-wrap: anywhere; }
 </style>

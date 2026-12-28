@@ -4,7 +4,7 @@ import { join, resolve, sep } from 'node:path'
 import { eq } from 'drizzle-orm'
 import { z } from 'zod'
 import { parsePrice } from '../../shared/price'
-import { itemSchema, restaurantSchema, sectionSchema } from '../../shared/schemas'
+import { itemSchema, passwordSchema, restaurantSchema, sectionSchema } from '../../shared/schemas'
 import { isValidSlug } from '../../shared/tenant'
 import type { Theme } from '../../shared/theme'
 import { colorsSchema, TEMPLATE_KEYS } from '../../shared/theme'
@@ -178,16 +178,19 @@ export async function setStatus(db: Db, slug: string, status: 'bozza' | 'pubblic
 
 /**
  * Crea l'accesso all'admin di un ristorante, o a tutti se `slug` è null (operatore).
- * Se l'email c'è già ne cambia la password. Restituisce la password da consegnare.
+ * Se l'email c'è già ne cambia la password. Usa la password scelta con il proprietario,
+ * oppure ne crea una. Restituisce la password da consegnare.
  */
-export async function grantAccess(db: Db, slug: string | null, email: string): Promise<string> {
+export async function grantAccess(db: Db, slug: string | null, email: string, chosen?: string): Promise<string> {
   const address = z.email('Email non valida').safeParse(email.trim().toLowerCase())
   if (!address.success) throw new ClientError('Email non valida')
   const [restaurant] = slug === null
     ? []
     : await db.select({ id: restaurants.id }).from(restaurants).where(eq(restaurants.slug, slug))
   if (slug !== null && !restaurant) throw new ClientError(`Il cliente "${slug}" non esiste`)
-  const password = generatePassword()
+  const password = chosen ?? generatePassword()
+  const valid = passwordSchema.shape.next.safeParse(password)
+  if (!valid.success) throw new ClientError(`Password non valida: ${valid.error.issues[0]!.message.toLowerCase()}`)
   const passwordHash = await hashPassword(password)
   const [user] = await db.insert(users)
     .values({ restaurantId: restaurant?.id ?? null, email: address.data, passwordHash })

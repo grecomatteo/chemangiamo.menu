@@ -6,28 +6,7 @@ const photo = defineModel<Photo | null>({ required: true })
 const busy = defineModel<boolean>('busy', { default: false })
 const { label, hint = '', contain = false } = defineProps<{ label: string, hint?: string, contain?: boolean }>()
 
-const id = useId()
 const error = ref('')
-
-async function upload(event: Event) {
-  const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
-  if (!file) return
-  error.value = ''
-  busy.value = true
-  try {
-    photo.value = await $fetch<Photo>('/api/admin/foto', {
-      method: 'POST', body: await shrinkPhoto(file), headers: { 'Content-Type': 'application/octet-stream' },
-    })
-  }
-  catch (e) {
-    error.value = errorText(e)
-  }
-  finally {
-    input.value = ''
-    busy.value = false
-  }
-}
 </script>
 
 <template>
@@ -39,9 +18,7 @@ async function upload(event: Event) {
         <PhCamera v-else :size="28" aria-hidden="true" />
       </div>
       <div class="actions">
-        <!-- Senza HEIC nell'elenco, l'iPhone converte da solo la foto in JPEG. -->
-        <input :id="id" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" :disabled="busy" @change="upload">
-        <label :for="id" class="btn">{{ busy ? 'Caricamento…' : photo ? 'Cambia foto' : 'Aggiungi foto' }}<span class="sr-only">: {{ label }}</span></label>
+        <AdminPhotoButtons v-model:busy="busy" :label="label" @photo="photo = $event" @error="error = $event" />
         <button v-if="photo && !busy" type="button" class="btn quiet" @click="photo = null"><PhTrash :size="18" aria-hidden="true" />Togli</button>
       </div>
     </div>
@@ -57,6 +34,4 @@ async function upload(event: Event) {
 .preview.contain img { object-fit: contain; padding: 8px; background: #b9bdbf; }
 .preview.busy { opacity: .5; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-label.btn { cursor: pointer; }
-input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
 </style>

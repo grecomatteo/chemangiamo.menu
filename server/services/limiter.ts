@@ -25,6 +25,9 @@ export class Limiter {
   }
 }
 
+/** Prove della password attuale da dentro l'admin, contate insieme per cambio email e cambio password. */
+export const passwordChecks = new Limiter(10, 15 * 60 * 1000)
+
 export class Busy extends Error {}
 
 /** Lascia lavorare poche operazioni pesanti insieme, così un picco non blocca il sito degli altri ristoranti. */

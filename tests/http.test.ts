@@ -96,6 +96,28 @@ describe('siti', () => {
   })
 })
 
+describe('app dell’admin', () => {
+  it('nome e icona sono del locale, e vale solo per /admin', async () => {
+    const manifest = JSON.parse((await call('/admin/app.webmanifest')).text)
+    expect(manifest).toMatchObject({ start_url: '/admin', scope: '/admin', display: 'standalone' })
+    expect((await call('/menu')).text).toContain(manifest.name)
+    for (const { src } of manifest.icons) expect((await call(src)).headers['content-type']).toBe('image/png')
+    expect((await call('/icona/9999.png')).status).toBe(404)
+    for (const host of ['menu.test', 'spento.menu.test']) {
+      expect((await call('/admin/app.webmanifest', { host })).status).toBe(404)
+      expect((await call('/icona/192.png', { host })).status).toBe(404)
+    }
+    expect((await call('/menu')).text).not.toContain('app.webmanifest')
+    expect((await call('/admin/accesso')).text).toContain('app.webmanifest')
+  })
+
+  it('menu e admin non restano nella memoria del browser', async () => {
+    for (const path of ['/', '/menu', '/admin', '/admin/accesso']) {
+      expect((await call(path)).headers['cache-control'], path).toBe('no-store')
+    }
+  })
+})
+
 describe('admin', () => {
   /** Ogni file in server/api/admin, tranne accesso e uscita. Un'API nuova entra nel controllo da sola. */
   const routes = readdirSync('server/api/admin', { recursive: true, encoding: 'utf8' })
