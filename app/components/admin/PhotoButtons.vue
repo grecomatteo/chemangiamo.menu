@@ -4,7 +4,7 @@ import type { Photo } from '#shared/types'
 
 /** Scatta o scegli una foto e la carica. Il tasto "Scatta" serve: molti Android dalla scelta dei file non aprono più la fotocamera. */
 const busy = defineModel<boolean>('busy', { default: false })
-const { label } = defineProps<{ label: string }>()
+const { label, camera = true } = defineProps<{ label: string, camera?: boolean }>()
 const emit = defineEmits<{ photo: [photo: Photo], error: [message: string] }>()
 
 async function upload(event: Event) {
@@ -30,13 +30,13 @@ async function upload(event: Event) {
 
 <template>
   <!-- Senza HEIC nell'elenco, l'iPhone converte da solo la foto in JPEG. -->
-  <label class="btn camera" :class="{ off: busy }">
+  <label v-if="camera" class="btn camera" :class="{ off: busy }">
     <input class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" :disabled="busy" @change="upload">
     <PhCamera :size="20" aria-hidden="true" />Scatta<span class="sr-only"> una foto: {{ label }}</span>
   </label>
   <label class="btn" :class="{ off: busy }">
     <input class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" :disabled="busy" @change="upload">
-    <PhImage :size="20" aria-hidden="true" />{{ busy ? 'Caricamento…' : 'Scegli foto' }}<span class="sr-only">: {{ label }}</span>
+    <PhImage :size="20" aria-hidden="true" />{{ busy ? 'Caricamento…' : 'Scegli' }}<span class="sr-only"> una foto</span><span class="sr-only">: {{ label }}</span>
   </label>
 </template>
 

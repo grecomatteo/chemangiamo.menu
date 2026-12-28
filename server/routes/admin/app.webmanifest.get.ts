@@ -16,8 +16,8 @@ export default defineEventHandler((event) => {
     start_url: '/admin',
     scope: '/admin',
     display: 'standalone',
-    background_color: '#f3f4f4',
-    theme_color: '#f3f4f4',
+    background_color: '#f5f4f1',
+    theme_color: '#f5f4f1',
     icons: [icon(192, 'any'), icon(512, 'any'), icon(192, 'maskable'), icon(512, 'maskable')],
   }
 })
