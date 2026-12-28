@@ -1,0 +1,46 @@
+/*
+ * Identità di Che Mangiamo, provvisoria finché non c'è il logo.
+ * Per cambiarla bastano questi valori; se cambia un font, aggiorna anche `fonts` in LandingPage.vue.
+ */
+@font-face { font-family: "CM Titoli"; src: url("/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "CM Testi"; src: url("/fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+.landing {
+  --brand: #ff5a2b;
+  --on-brand: #1a0f0a;
+  --ink: #1a0f0a;
+  --on-ink: #ffffff;
+  --paper: #ffffff;
+  --tint: #f4f2f1;
+  --muted: #655c57;
+  --line: #dcd6d2;
+  --font-heading: "CM Titoli", sans-serif;
+  --font-body: "CM Testi", sans-serif;
+  --heading-weight: 850;
+  --heading-tracking: -.035em;
+  --radius: 14px;
+  --button-radius: 28px;
+
+  --edge: max(20px, calc((100vw - 1240px) / 2));
+  --gap: clamp(72px, 9vw, 128px);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+}
+.landing h1, .landing h2 { font-family: var(--font-heading); font-weight: var(--heading-weight); letter-spacing: var(--heading-tracking); line-height: .98; }
+.landing h2 { font-size: clamp(2.25rem, 5vw, 4rem); }
+.landing h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+.landing section { scroll-margin-top: 0; }
+.landing .button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 28px;
+  border: 2px solid var(--ink); border-radius: var(--button-radius); background: var(--ink); color: var(--on-ink);
+  font-size: 1.0625rem; font-weight: 700; text-align: center; text-decoration: none; transition: scale .15s ease-out;
+}
+.landing .button.light { background: transparent; color: inherit; border-color: currentcolor; }
+.landing .button:active { scale: .97; }
+.landing :focus-visible { outline: 3px solid currentcolor; outline-offset: 3px; }
+.landing ::selection { background: var(--ink); color: var(--on-ink); }
+/* Le schermate vere dei menu demo, senza cornici finte. */
+.landing .screen { width: 100%; height: auto; border-radius: 9.5% / 4.4%; box-shadow: 0 0 0 1px rgb(0 0 0 / .1), 0 18px 40px -12px rgb(0 0 0 / .35); }
+@media (prefers-reduced-motion: no-preference) { html:has(.landing) { scroll-behavior: smooth; } }
