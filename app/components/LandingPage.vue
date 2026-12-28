@@ -1,17 +1,25 @@
 <script setup lang="ts">
-/* Segnaposto: la landing vera, con prezzi e contatti, arriva dopo logo e identità. */
-useHead({ title: 'Che Mangiamo' })
-useSeoMeta({ robots: 'noindex' })
+import '~/landing/brand.css'
+
+const place = ref('')
+const plan = ref('Non so ancora')
+useLandingHead('Che Mangiamo: menu digitali per ristoranti', 'Menu digitali per ristoranti, pizzerie e bar, con i colori del locale. Si aprono dal QR code e i prezzi li cambi tu.')
 </script>
 
 <template>
-  <main class="landing">
-    <h1>Che Mangiamo</h1>
-    <p>Menu digitali per ristoranti. Il sito è in arrivo.</p>
-  </main>
+  <div class="landing">
+    <LandingSiteHeader />
+    <main>
+      <LandingHeroSection />
+      <LandingClientsBand />
+      <LandingExamplesSection />
+      <LandingPriceDemo />
+      <LandingSignSection v-model="place" />
+      <LandingStepsSection />
+      <LandingPricesSection @choose="plan = $event" />
+      <LandingFaqSection />
+      <LandingContactSection v-model:place="place" v-model:plan="plan" />
+    </main>
+    <LandingSiteFooter />
+  </div>
 </template>
-
-<style scoped>
-.landing { min-height: 100dvh; display: grid; align-content: center; gap: 8px; padding: 24px; font-family: system-ui, sans-serif; }
-h1 { font-size: 2.25rem; font-weight: 700; }
-</style>

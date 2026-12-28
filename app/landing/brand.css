@@ -1,0 +1,39 @@
+/* Identità di Che Mangiamo: giallo, nero e le lettere del logo. I menu dei clienti non la usano. */
+@font-face { font-family: "Che Mangiamo"; src: url("/fonts/che-mangiamo.woff2") format("woff2"); font-stretch: 100% 300%; font-display: swap; }
+@font-face { font-family: "CM Testi"; src: url("/fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+.landing {
+  --brand: #ffcd12;
+  --ink: #15120e;
+  --on-ink: #ffffff;
+  --paper: #ffffff;
+  --line: #d8d4cb;
+  --error: #b3170b;
+  --font-block: "Che Mangiamo", "Arial Black", sans-serif;
+  --font-body: "CM Testi", sans-serif;
+  --radius: 12px;
+
+  --edge: max(20px, calc((100vw - 1240px) / 2));
+  --gap: clamp(72px, 9vw, 128px);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 400;
+}
+.landing h2 { font-family: var(--font-block); font-size: clamp(2rem, 4.6vw, 3.75rem); font-stretch: 130%; font-weight: 400; line-height: 1.04; text-transform: uppercase; }
+/* Pesi: 350 per le frasi grandi, 400 per leggere, 600 per ciò che si tocca, 800 per i titoletti. */
+.landing h3 { font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.landing .lead { font-size: clamp(1.25rem, 1.9vw, 1.625rem); font-weight: 350; line-height: 1.35; letter-spacing: -.01em; text-wrap: pretty; }
+.landing .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.landing .button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px;
+  border: 2px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: var(--brand);
+  font-size: 1.0625rem; font-weight: 600; text-align: center; text-decoration: none; white-space: nowrap; transition: scale .15s ease-out, background-color .15s, color .15s;
+}
+.landing .button.light { background: transparent; color: var(--ink); }
+@media (hover: hover) { .landing .button.light:hover { background: var(--ink); color: var(--brand); } }
+.landing .button:active { scale: .97; }
+.landing :focus-visible { outline: 3px solid currentcolor; outline-offset: 3px; }
+.landing ::selection { background: var(--ink); color: var(--brand); }
+@media (prefers-reduced-motion: no-preference) { html:has(.landing) { scroll-behavior: smooth; } }

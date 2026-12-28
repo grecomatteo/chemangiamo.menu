@@ -1,0 +1,92 @@
+{
+  "name": "Zerbinotti",
+  "tagline": "Cucina di stagione, pochi piatti al giorno.",
+  "address": "Corte dei Fabbri 3, Lecce",
+  "hours": "Pranzo 12:30 – 14:30\nCena 19:30 – 22:30\nChiuso il lunedì",
+  "coverCharge": "2,50",
+  "template": "base",
+  "theme": {
+    "colors": {
+      "background": "#16281f",
+      "text": "#f3f5ee",
+      "accent": "#e3b34a"
+    },
+    "fonts": {
+      "heading": "newsreader",
+      "body": "archivo"
+    }
+  },
+  "sections": [
+    {
+      "name": "Antipasti",
+      "items": [
+        {
+          "name": "Purè di fave e cicorie",
+          "description": "Fave secche, cicorie selvatiche, crostini.",
+          "price": "9,00",
+          "allergens": [
+            "glutine"
+          ],
+          "tags": [
+            "vegano"
+          ]
+        },
+        {
+          "name": "Polpo alla brace",
+          "description": "Con crema di patate e olio al prezzemolo.",
+          "price": "14,00",
+          "allergens": [
+            "molluschi"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Primi",
+      "items": [
+        {
+          "name": "Orecchiette al ragù di braciole",
+          "price": "12,00",
+          "allergens": [
+            "glutine",
+            "sedano",
+            "latte"
+          ]
+        },
+        {
+          "name": "Ciceri e tria",
+          "description": "Pasta in parte fritta, ceci e alloro.",
+          "price": "11,00",
+          "allergens": [
+            "glutine"
+          ],
+          "tags": [
+            "vegano"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vini",
+      "items": [
+        {
+          "name": "Primitivo di Manduria",
+          "prices": [
+            {
+              "label": "Calice",
+              "price": "5,00"
+            },
+            {
+              "label": "Bottiglia",
+              "price": "24,00"
+            }
+          ],
+          "allergens": [
+            "solfiti"
+          ]
+        }
+      ]
+    }
+  ],
+  "cover": "foto/copertina.webp"
+}

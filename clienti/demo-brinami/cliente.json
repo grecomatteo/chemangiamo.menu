@@ -1,0 +1,104 @@
+{
+  "name": "Brinamì",
+  "tagline": "Gelato fatto ogni mattina, coppe e granite.",
+  "address": "Lungomare Est 40, Rimini",
+  "hours": "Tutti i giorni, 11:00 – 24:00",
+  "cover": "foto/copertina.webp",
+  "template": "vetrina",
+  "theme": {
+    "colors": {
+      "background": "#ffe4ec",
+      "text": "#3a0d20",
+      "accent": "#c2185b"
+    },
+    "fonts": {
+      "heading": "nunito",
+      "body": "nunito"
+    }
+  },
+  "sections": [
+    {
+      "name": "Coni e coppe",
+      "items": [
+        {
+          "name": "Cono due gusti",
+          "description": "Cialda croccante, due gusti a scelta.",
+          "price": "3,00",
+          "allergens": [
+            "latte",
+            "glutine"
+          ],
+          "photo": "foto/cono.webp"
+        },
+        {
+          "name": "Mini coni",
+          "description": "Sei assaggi con frutta fresca.",
+          "price": "8,00",
+          "allergens": [
+            "latte",
+            "glutine"
+          ],
+          "photo": "foto/mini.webp"
+        },
+        {
+          "name": "Vaschetta",
+          "description": "Mezzo chilo, fino a quattro gusti.",
+          "price": "12,00",
+          "allergens": [
+            "latte"
+          ],
+          "photo": "foto/vaschetta.webp"
+        },
+        {
+          "name": "Coppa biscotto",
+          "description": "Fiordilatte, cacao e biscotto.",
+          "price": "6,50",
+          "allergens": [
+            "latte",
+            "glutine"
+          ],
+          "photo": "foto/coppa.webp"
+        }
+      ]
+    },
+    {
+      "name": "Stecchi",
+      "items": [
+        {
+          "name": "Stecco alle more",
+          "description": "More, yogurt e cioccolato.",
+          "price": "3,50",
+          "allergens": [
+            "latte"
+          ],
+          "photo": "foto/stecco.webp"
+        }
+      ]
+    },
+    {
+      "name": "Caldi",
+      "items": [
+        {
+          "name": "Cioccolata con panna",
+          "description": "Fondente, panna montata.",
+          "price": "4,50",
+          "allergens": [
+            "latte"
+          ],
+          "photo": "foto/cioccolata.webp"
+        }
+      ]
+    },
+    {
+      "name": "Granite",
+      "items": [
+        {
+          "name": "Granita al limone",
+          "description": "",
+          "price": "3,00",
+          "allergens": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest'
+import { fitLine, lineWidth } from '../app/landing/letters'
+import { addressName, signLines, syllables } from '../app/landing/sign'
+
+describe('lettere del marchio', () => {
+  it('ogni riga riempie la larghezza, anche mentre si anima', () => {
+    for (const line of ['CHE', 'TU', 'I', 'IL TUO MENU', 'CHEMANGIAMO', 'PIZZERIA DA GINO E FIGLI']) {
+      for (const weights of [[], [...line].map((_, i) => i % 2 ? 2.6 : 0.5), [1.9]]) {
+        expect(lineWidth(fitLine(line, 0.2, weights))).toBeCloseTo(100, 0)
+      }
+    }
+  })
+  it('l’altezza della riga non cambia con i pesi', () => {
+    expect(fitLine('MENU', 0.2, [3, 1, 1, 1]).height).toBe(fitLine('MENU', 0.2).height)
+  })
+})
+
+describe('insegna', () => {
+  it('divide in sillabe', () => {
+    expect(syllables('MANGIAMO')).toEqual(['MAN', 'GIA', 'MO'])
+    expect(syllables('PIZZERIA')).toEqual(['PIZ', 'ZE', 'RIA'])
+    expect(syllables('TRATTORIA')).toEqual(['TRAT', 'TO', 'RIA'])
+    expect(syllables('OSTERIA')).toEqual(['O', 'STE', 'RIA'])
+  })
+  it('non perde lettere e accetta nomi strani', () => {
+    for (const name of ['Pizzeria da Gino', 'L’Angolo', 'Bar', 'Caffè & Co', 'BRRR', 'a', 'Trattoria dell\'Università', '  ', '寿司']) {
+      expect(signLines(name).join('').replace(/ /g, '')).toBe(name.toUpperCase().replace('’', '\'').replace('&', 'E').replace(/[^A-Z0-9È'À]/g, ''))
+    }
+  })
+  it('tiene insieme i nomi comuni', () => {
+    expect(signLines('Pizzeria da Gino')).toEqual(['PIZZE', 'RIA', 'DA', 'GINO'])
+    expect(signLines('Che Mangiamo')).toEqual(['CHE', 'MAN', 'GIA', 'MO'])
+  })
+  it('scrive l’indirizzo', () => {
+    expect(addressName('Trattoria dell\'Università')).toBe('trattoria-dell-universita')
+  })
+})

@@ -1,0 +1,91 @@
+{
+  "name": "Sushimarò",
+  "tagline": "Pesce del giorno, riso tiepido, poche chiacchiere.",
+  "address": "Via del Faro 21, Livorno",
+  "hours": "Da martedì a domenica, 19:00 – 23:30",
+  "cover": "foto/copertina.webp",
+  "template": "vetrina",
+  "theme": {
+    "colors": {
+      "background": "#10151c",
+      "text": "#f4f6f8",
+      "accent": "#ff5b4a"
+    },
+    "fonts": {
+      "heading": "archivo",
+      "body": "archivo"
+    }
+  },
+  "sections": [
+    {
+      "name": "Uramaki",
+      "items": [
+        {
+          "name": "Tonno e avocado",
+          "description": "Tonno rosso, avocado, erba cipollina.",
+          "price": "12,00",
+          "allergens": [
+            "pesce",
+            "soia",
+            "sesamo"
+          ],
+          "photo": "foto/tonno.webp"
+        },
+        {
+          "name": "Salmone in crosta",
+          "description": "Salmone, cetriolo, alga croccante.",
+          "price": "11,00",
+          "allergens": [
+            "pesce",
+            "soia"
+          ],
+          "photo": "foto/salmone.webp"
+        },
+        {
+          "name": "Avocado e ikura",
+          "description": "Avocado, salmone, uova di salmone.",
+          "price": "13,00",
+          "allergens": [
+            "pesce",
+            "soia"
+          ],
+          "photo": "foto/ikura.webp"
+        }
+      ]
+    },
+    {
+      "name": "Da dividere",
+      "items": [
+        {
+          "name": "Barca per due",
+          "description": "Trentadue pezzi scelti dal banco.",
+          "price": "38,00",
+          "allergens": [
+            "pesce",
+            "crostacei",
+            "soia",
+            "sesamo"
+          ],
+          "photo": "foto/barca.webp"
+        }
+      ]
+    },
+    {
+      "name": "Bere",
+      "items": [
+        {
+          "name": "Tè verde",
+          "price": "3,00",
+          "allergens": []
+        },
+        {
+          "name": "Birra giapponese",
+          "price": "5,00",
+          "allergens": [
+            "glutine"
+          ]
+        }
+      ]
+    }
+  ]
+}

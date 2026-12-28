@@ -1,0 +1,90 @@
+{
+  "name": "Nonna Dritta",
+  "tagline": "Primi abbondanti e niente capricci.",
+  "address": "Piazza del Pozzo 4, Bologna",
+  "hours": "Tutti i giorni, 12:00 – 15:00 e 19:00 – 23:00",
+  "cover": "foto/copertina.webp",
+  "template": "vetrina",
+  "theme": {
+    "colors": {
+      "background": "#fff3d6",
+      "text": "#3b1408",
+      "accent": "#c8321b"
+    },
+    "fonts": {
+      "heading": "fraunces",
+      "body": "hanken-grotesk"
+    }
+  },
+  "sections": [
+    {
+      "name": "Per iniziare",
+      "items": [
+        {
+          "name": "Bruschette al pomodoro",
+          "description": "Pane tostato, pomodoro, basilico, olive.",
+          "price": "6,00",
+          "allergens": [
+            "glutine"
+          ],
+          "tags": [
+            "vegano"
+          ],
+          "photo": "foto/bruschette.webp"
+        }
+      ]
+    },
+    {
+      "name": "Primi",
+      "items": [
+        {
+          "name": "Penne al ragù",
+          "description": "Ragù di manzo, grana.",
+          "price": "10,00",
+          "allergens": [
+            "glutine",
+            "latte",
+            "sedano"
+          ],
+          "photo": "foto/penne.webp"
+        },
+        {
+          "name": "Farfalle al pesto",
+          "description": "Pesto di basilico, pomodorini.",
+          "price": "10,50",
+          "allergens": [
+            "glutine",
+            "latte",
+            "frutta-a-guscio"
+          ],
+          "tags": [
+            "vegetariano"
+          ],
+          "photo": "foto/farfalle.webp"
+        },
+        {
+          "name": "Fettuccine ai funghi",
+          "description": "Funghi e salsiccia.",
+          "price": "12,00",
+          "allergens": [
+            "glutine",
+            "uova"
+          ],
+          "photo": "foto/fettuccine.webp"
+        }
+      ]
+    },
+    {
+      "name": "Vini",
+      "items": [
+        {
+          "name": "Sangiovese, calice",
+          "price": "4,50",
+          "allergens": [
+            "solfiti"
+          ]
+        }
+      ]
+    }
+  ]
+}
