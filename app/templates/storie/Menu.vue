@@ -3,7 +3,7 @@ import { PhCaretDown, PhCaretLeft, PhCaretUp, PhGrains, PhMagnifyingGlass, PhPla
 import { ALLERGENS, TAGS } from '#shared/allergens'
 import { formatPrice } from '#shared/price'
 import type { MenuItem, PublicMenu } from '#shared/types'
-import { buildSlides, findSlide } from './feed'
+import { buildSlides, findSlide, isStory } from './feed'
 import LivePhoto from './LivePhoto.vue'
 import PriceList from './PriceList.vue'
 import SheetDialog from './SheetDialog.vue'
@@ -130,9 +130,9 @@ async function share(item: MenuItem) {
       <template v-for="(slide, place) in slides" :key="slide.id">
         <article
           v-if="slide.kind === 'dish'" :id="slide.id" :data-slide="place" class="slide dish"
-          :class="{ playing: place === current, paused, sold: slide.item.soldOut }"
+          :class="{ playing: place === current, paused, sold: slide.item.soldOut, story: isStory(slide.item.photo!) }"
         >
-          <div class="media" :class="{ tall: slide.item.photo!.width / slide.item.photo!.height < .9 }" @click="paused = !paused">
+          <div class="media" @click="paused = !paused">
             <LivePhoto v-if="near(place)" :photo="slide.item.photo!" :alt="slide.item.name" sizes="(min-width: 900px) 620px, 100vw" :eager="place - current < 2" />
             <PhPlay v-if="paused && place === current" class="play" :size="64" weight="fill" aria-hidden="true" />
           </div>
@@ -144,8 +144,8 @@ async function share(item: MenuItem) {
               <PriceList class="price" :item="slide.item" />
             </div>
             <div class="rail">
-              <button type="button" @click="openDetail(slide.item)"><span><PhGrains :size="24" weight="bold" aria-hidden="true" /></span>Allergeni</button>
-              <button type="button" @click="share(slide.item)"><span><PhShareFat :size="24" weight="fill" aria-hidden="true" /></span>{{ copied ? 'Copiato' : 'Condividi' }}</button>
+              <button type="button" @click="openDetail(slide.item)"><PhGrains :size="20" weight="bold" aria-hidden="true" />Allergeni</button>
+              <button type="button" @click="share(slide.item)"><PhShareFat :size="20" weight="fill" aria-hidden="true" />{{ copied ? 'Copiato' : 'Condividi' }}</button>
             </div>
           </div>
         </article>
@@ -233,23 +233,26 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
 .feed { height: 100%; overflow-y: auto; outline: none; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; }
 .feed::-webkit-scrollbar { display: none; }
 .slide { position: relative; min-height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
-.dish { height: 100%; overflow: hidden; }
-.media { position: absolute; inset: 0 0 auto; height: 84%; overflow: hidden; background: var(--surface); --frame-top: 52px; --frame-height: min(124vw, 82%); --frame-mask: linear-gradient(transparent, #000 10% 74%, transparent); }
-.media::after { content: ''; position: absolute; inset: auto 0 -1px; height: 48%; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 55%, transparent) 45%, var(--bg)); }
+.dish { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+/* Foto orizzontale o quadrata: in alto e quasi intera. Se il testo è lungo, cede lei lo spazio. */
+.media { position: relative; flex: 0 1 max(114vw, 57%); min-height: 40%; overflow: hidden; border-radius: 0 0 32px 32px; background: var(--surface); }
+/* Foto in formato storia: a tutto schermo, con il testo sopra. */
+.story .media { position: absolute; inset: 0 0 auto; height: 88%; border-radius: 0; }
+.story .media::after { content: ''; position: absolute; inset: auto 0 -1px; height: 48%; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 55%, transparent) 45%, var(--bg)); }
 .playing .media { view-transition-name: storia; }
 .play { position: absolute; top: 45%; left: 50%; z-index: 1; translate: -50% -50%; color: #fff; filter: drop-shadow(0 2px 12px rgb(0 0 0 / .5)); opacity: .9; }
-.info { position: absolute; inset: auto 0 0; display: flex; align-items: flex-end; gap: 12px; padding: 80px 8px max(28px, calc(env(safe-area-inset-bottom) + 12px)) 20px; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 78%, transparent) 90px, var(--bg)); pointer-events: none; }
+.info { display: flex; flex: 1 0 auto; flex-direction: column; justify-content: space-between; gap: 16px; padding: 20px 20px max(32px, calc(env(safe-area-inset-bottom) + 16px)); }
+.story .info { position: absolute; inset: auto 0 0; padding-top: 80px; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 78%, transparent) 90px, var(--bg)); pointer-events: none; }
 .info > * { pointer-events: auto; }
-.text { flex: 1; min-width: 0; }
+.text { min-width: 0; }
 .place { font-size: .875rem; font-weight: 600; }
-.dish h2 { margin-top: 6px; font-family: var(--font-heading); font-size: clamp(1.75rem, 9vw, 2.375rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; overflow-wrap: break-word; }
+.dish h2 { margin-top: 6px; font-family: var(--font-heading); font-size: clamp(2rem, 10.5vw, 2.75rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; overflow-wrap: break-word; }
 .description { font-size: 1rem; line-height: 1.4; color: var(--muted); }
-.dish .description { display: -webkit-box; overflow: hidden; margin-top: 10px; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+.dish .description { display: -webkit-box; overflow: hidden; margin-top: 10px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .price { margin-top: 14px; }
-.rail { display: grid; flex: none; gap: 14px; width: 68px; }
-.rail button { display: grid; justify-items: center; gap: 4px; font-size: .75rem; font-weight: 600; }
-.rail span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: color-mix(in srgb, var(--text) 16%, var(--bg)); transition: transform .15s ease-out; }
-.rail button:active span { transform: scale(.92); }
+.rail { display: flex; gap: 10px; }
+.rail button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 24px; background: var(--surface); font-size: .9375rem; font-weight: 700; transition: transform .15s ease-out; }
+.rail button:active { transform: scale(.96); }
 .sold :deep(img) { filter: grayscale(1); }
 
 .list { padding: 84px 20px 48px; }
@@ -267,7 +270,7 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
 .note { white-space: pre-line; }
 .back { display: grid; place-items: center; min-height: 54px; margin-top: 12px; padding: 0 28px; border-radius: 27px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; }
 .empty { display: grid; place-items: center; height: 100%; color: var(--muted); }
-.hint { position: absolute; bottom: 6px; left: 50%; display: flex; align-items: center; gap: 4px; translate: -50% 0; font-size: .8125rem; font-weight: 600; pointer-events: none; }
+.hint { position: absolute; bottom: 8px; left: 50%; display: flex; align-items: center; gap: 4px; translate: -50% 0; font-size: .8125rem; font-weight: 600; pointer-events: none; }
 .arrows { display: none; }
 
 .sheet { display: grid; gap: 14px; overflow-y: auto; padding: 0 20px max(28px, env(safe-area-inset-bottom)); }
@@ -298,18 +301,14 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
   header nav a[aria-current]::after { display: none; }
   header nav a:hover { color: var(--text); }
   .dish { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 48px; max-width: 1180px; padding: 32px 96px 32px 24px; }
-  .media { position: relative; inset: auto; height: auto; max-height: 100%; aspect-ratio: 1; border-radius: 28px; --frame-top: 0; --frame-height: 100%; --frame-mask: none; }
-  .media.tall { height: min(100%, 760px); aspect-ratio: auto; }
-  .media::after { display: none; }
-  .info { position: static; flex-direction: column; align-items: flex-start; gap: 32px; padding: 0; background: none; }
-  .text { flex: none; width: 100%; }
+  .media { height: auto; min-height: 0; max-height: 100%; aspect-ratio: 1; border-radius: 28px; }
+  .story .media { position: relative; inset: auto; height: min(100%, 760px); aspect-ratio: auto; border-radius: 28px; }
+  .story .media::after { display: none; }
+  .info, .story .info { position: static; justify-content: flex-start; gap: 32px; padding: 0; background: none; }
   .dish h2 { font-size: clamp(2.5rem, 4.2vw, 3.75rem); }
   .dish .description { font-size: 1.125rem; }
   .price { margin-top: 22px; }
   .price :deep(b) { font-size: 1.75rem; }
-  .rail { display: flex; width: auto; margin-left: -10px; }
-  .rail span { background: var(--surface); }
-  .rail button { font-size: .8125rem; min-width: 68px; }
   .list { max-width: 820px; padding: 64px 96px 64px 24px; }
   .end { max-width: 640px; }
   .hint { display: none; }

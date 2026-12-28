@@ -48,4 +48,13 @@ Altre sfumature si ricavano con `color-mix()`, senza colori fissi.
 | `vetrina` | Griglia di schede con foto, barra delle categorie | Menu lunghi, anche con poche foto | `demo-hamburgeria` |
 | `storie` | Categorie come storie, poi un piatto per schermata da scorrere come i reel | Locali con foto di quasi tutti i piatti | `demo-due-fratelli` |
 
-In `storie` i piatti senza foto stanno insieme in un elenco, in fondo alla loro categoria. Una categoria tutta senza foto, per esempio le bibite, è solo un elenco. Vanno bene foto verticali e orizzontali, meglio con il lato corto da almeno 1000 px: occupano tutta la larghezza del telefono.
+In `storie` i piatti senza foto stanno insieme in un elenco, in fondo alla loro categoria. Una categoria tutta senza foto, per esempio le bibite, è solo un elenco. Una foto verticale (larga al massimo l'80% dell'altezza) riempie lo schermo, con il testo sopra. Una foto orizzontale o quadrata sta in alto, nitida, con il testo sotto, e l'inquadratura si sposta piano da un lato all'altro per mostrarla tutta. Il formato da chiedere ai locali è in [nuovo-cliente.md](nuovo-cliente.md#foto-da-chiedere-o-da-scattare).
+
+**Colori di `storie`.** Due combinazioni approvate, da copiare in `theme.colors`:
+
+| Combinazione | `background` | `text` | `accent` | Quando |
+|---|---|---|---|---|
+| Colore pieno (rosso) | `#96141c` | `#fffaf3` | `#ffe3c2` | Il logo ha un colore forte che sta bene anche come sfondo |
+| Chiaro | `#fffdfa` | `#241513` | `#c8232c` | Logo su fondo bianco, marchio leggero o con più colori, foto molto scure |
+
+Al posto del rosso metti il colore del logo: scuro abbastanza da leggerci sopra il testo chiaro. Nel chiaro il colore del logo va in `accent`.
