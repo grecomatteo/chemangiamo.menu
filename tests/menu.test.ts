@@ -9,7 +9,7 @@ import { items, photos, sessions, users } from '../server/db/schema'
 import { changeEmail, changePassword, findSession, logIn, logOut } from '../server/services/auth'
 import { createClient, grantAccess } from '../server/services/clients'
 import { Busy, Gate, Limiter, networkOf } from '../server/services/limiter'
-import { createItem, createSection, deleteItem, deleteSection, importMenu, orderItems, orderSections, patchItem, updateItem, updateRestaurant, updateSection } from '../server/services/menu'
+import { createItem, createSection, deleteItem, deleteSection, importMenu, orderItems, orderSections, updateItem, updateRestaurant, updateSection } from '../server/services/menu'
 import { cleanPhotos, InvalidPhoto, savePhoto } from '../server/services/photos'
 import { findRestaurant, loadSections, publicMenu, restaurantProfile } from '../server/services/restaurants'
 import { testDb } from './db'
@@ -48,7 +48,7 @@ describe('un ristorante non tocca i dati di un altro', () => {
     await expect(updateSection(db, mine.id, section.id, { name: 'X', description: '', visible: false })).rejects.toThrow('non trovata')
     await expect(updateItem(db, mine.id, dish.id, item(ownSection))).rejects.toThrow('non trovato')
     for (const change of [{ soldOut: true }, { prices: [] }, { photoId: null }]) {
-      await expect(patchItem(db, mine.id, dish.id, change)).rejects.toThrow('non trovato')
+      await expect(updateItem(db, mine.id, dish.id, change)).rejects.toThrow('non trovato')
     }
     await expect(createItem(db, mine.id, item(section.id))).rejects.toThrow('non trovata')
     await expect(createItem(db, mine.id, item(ownSection, { photoId: photo.id }))).rejects.toThrow('Foto')
@@ -103,17 +103,17 @@ describe('importazione', () => {
 })
 
 describe('modifiche veloci', () => {
-  it('cambiano solo il dato indicato e non accettano la foto di un altro', async () => {
+  it('cambiano solo i campi ricevuti e non accettano la foto di un altro', async () => {
     const { db, dataDir } = ctx
     const find = async (id: string) => (await loadSections(db, mine.id)).flatMap(s => s.items).find(i => i.id === id)!
     const dish = (await loadSections(db, mine.id))[0]!.items[0]!
     const prices = [{ label: '', cents: 950 }]
-    await patchItem(db, mine.id, dish.id, { prices })
+    await updateItem(db, mine.id, dish.id, { prices })
     expect(await find(dish.id)).toEqual({ ...dish, prices })
     const foreign = await savePhoto(db, dataDir, other.id, await jpeg())
-    await expect(patchItem(db, mine.id, dish.id, { photoId: foreign.id })).rejects.toThrow('Foto non trovata')
+    await expect(updateItem(db, mine.id, dish.id, { photoId: foreign.id })).rejects.toThrow('Foto non trovata')
     const photo = await savePhoto(db, dataDir, mine.id, await jpeg())
-    await patchItem(db, mine.id, dish.id, { photoId: photo.id })
+    await updateItem(db, mine.id, dish.id, { photoId: photo.id })
     expect(await find(dish.id)).toEqual({ ...dish, prices, photo })
   })
 })

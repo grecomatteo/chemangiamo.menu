@@ -63,24 +63,19 @@ export async function createItem(db: Db, restaurantId: string, input: ItemInput)
   return row!.id
 }
 
-export async function updateItem(db: Db, restaurantId: string, id: string, input: ItemInput): Promise<void> {
+/** Cambia solo i campi ricevuti e lascia stare gli altri. */
+export async function updateItem(db: Db, restaurantId: string, id: string, change: Partial<ItemInput>): Promise<void> {
   const mine = and(eq(items.id, id), eq(items.restaurantId, restaurantId))
   const [current] = await db.select({ sectionId: items.sectionId }).from(items).where(mine)
   if (!current) throw new NotFound('Piatto non trovato')
-  await requireSection(db, restaurantId, input.sectionId)
-  await requirePhoto(db, restaurantId, input.photoId)
-  const moved = current.sectionId === input.sectionId ? {} : { position: await nextItemPosition(db, input.sectionId) }
-  await db.update(items).set({ ...input, ...moved }).where(mine)
-}
-
-/** Le modifiche veloci dall'elenco: cambiano un solo dato e lasciano stare il resto del piatto. */
-export async function patchItem(
-  db: Db, restaurantId: string, id: string, change: Pick<ItemInput, 'soldOut'> | Pick<ItemInput, 'prices'> | Pick<ItemInput, 'photoId'>,
-): Promise<void> {
-  if ('photoId' in change) await requirePhoto(db, restaurantId, change.photoId)
-  const rows = await db.update(items).set(change)
-    .where(and(eq(items.id, id), eq(items.restaurantId, restaurantId))).returning({ id: items.id })
-  if (!rows.length) throw new NotFound('Piatto non trovato')
+  if (!Object.keys(change).length) return
+  if (change.photoId) await requirePhoto(db, restaurantId, change.photoId)
+  let position: number | undefined
+  if (change.sectionId && change.sectionId !== current.sectionId) {
+    await requireSection(db, restaurantId, change.sectionId)
+    position = await nextItemPosition(db, change.sectionId)
+  }
+  await db.update(items).set({ ...change, position }).where(mine)
 }
 
 export async function deleteItem(db: Db, restaurantId: string, id: string): Promise<void> {
@@ -111,10 +106,12 @@ export async function orderItems(db: Db, restaurantId: string, sectionId: string
   })
 }
 
-export async function updateRestaurant(db: Db, restaurantId: string, input: RestaurantInput): Promise<void> {
-  await requirePhoto(db, restaurantId, input.logoId)
-  await requirePhoto(db, restaurantId, input.coverId)
-  await db.update(restaurants).set(input).where(eq(restaurants.id, restaurantId))
+/** Cambia solo i campi ricevuti e lascia stare gli altri. */
+export async function updateRestaurant(db: Db, restaurantId: string, change: Partial<RestaurantInput>): Promise<void> {
+  if (!Object.keys(change).length) return
+  await requirePhoto(db, restaurantId, change.logoId ?? null)
+  await requirePhoto(db, restaurantId, change.coverId ?? null)
+  await db.update(restaurants).set(change).where(eq(restaurants.id, restaurantId))
 }
 
 /**

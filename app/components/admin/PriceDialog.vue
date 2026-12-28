@@ -21,7 +21,7 @@ async function save() {
   busy.value = true
   try {
     const prices = readPriceRows(rows.value)
-    await send(`/api/admin/piatti/${item.id}/prezzi`, 'PUT', { prices })
+    await send(`/api/admin/piatti/${item.id}`, 'PUT', { prices })
     open.value = false
     show('Prezzo salvato')
   }
@@ -35,12 +35,12 @@ async function save() {
 </script>
 
 <template>
-  <AdminDialog v-model="open" :title="item.name">
+  <AdminDialog v-model="open" :title="item.name" :locked="busy">
     <form class="form" @submit.prevent="save">
       <AdminPricesField v-model="rows" autofocus />
       <p v-if="error" class="error" role="alert">{{ error }}</p>
       <div class="row">
-        <button type="button" class="btn" @click="open = false">Annulla</button>
+        <button type="button" class="btn" :disabled="busy" @click="open = false">Annulla</button>
         <button class="btn primary" :disabled="busy">{{ busy ? 'Salvataggio…' : 'Salva' }}</button>
       </div>
     </form>

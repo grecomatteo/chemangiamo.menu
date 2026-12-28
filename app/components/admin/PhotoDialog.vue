@@ -7,27 +7,32 @@ const { item } = defineProps<{ item: AdminItem }>()
 const { send } = useAdmin()
 const { show } = useToast()
 const busy = ref(false)
+const saving = ref(false)
 const error = ref('')
 watch(open, () => error.value = '')
 
 async function save(photo: Photo) {
+  saving.value = true
   try {
-    await send(`/api/admin/piatti/${item.id}/foto`, 'PUT', { photoId: photo.id })
+    await send(`/api/admin/piatti/${item.id}`, 'PUT', { photoId: photo.id })
     open.value = false
     show('Foto aggiunta')
   }
   catch (e) {
     error.value = errorText(e)
   }
+  finally {
+    saving.value = false
+  }
 }
 </script>
 
 <template>
-  <AdminDialog v-model="open" :title="item.name">
+  <AdminDialog v-model="open" :title="item.name" :locked="busy || saving">
     <p class="hint">Aggiungi una foto del piatto. Si salva subito.</p>
     <div class="row"><AdminPhotoButtons v-model:busy="busy" :label="item.name" @photo="save" @error="error = $event" /></div>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
-    <button type="button" class="btn quiet" @click="open = false">Annulla</button>
+    <button type="button" class="btn quiet" :disabled="busy || saving" @click="open = false">Annulla</button>
   </AdminDialog>
 </template>
 

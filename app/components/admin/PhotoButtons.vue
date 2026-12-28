@@ -15,7 +15,7 @@ async function upload(event: Event) {
   busy.value = true
   try {
     emit('photo', await $fetch<Photo>('/api/admin/foto', {
-      method: 'POST', body: await shrinkPhoto(file), headers: { 'Content-Type': 'application/octet-stream' }, timeout: 90_000,
+      method: 'POST', body: await shrinkPhoto(file), headers: { 'Content-Type': 'application/octet-stream' }, timeout: 60_000,
     }))
   }
   catch (e) {

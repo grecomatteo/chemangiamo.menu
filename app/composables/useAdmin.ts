@@ -28,7 +28,8 @@ export function useAdmin() {
       if (import.meta.server || !data.value || (mine === latest && !sending)) data.value = fresh
     }
     catch (error) {
-      if (!(error as FetchError).statusCode) unreachable.value = true
+      // Anche un errore del server: durante un aggiornamento il sito può non rispondere per qualche secondo.
+      if (((error as FetchError).statusCode ?? 500) >= 500) unreachable.value = true
       throw error
     }
   }
@@ -44,9 +45,9 @@ export function useAdmin() {
 
   /**
    * Invia una modifica e rilegge i dati. Va a buon fine solo se il server ha confermato.
-   * Se la sessione è scaduta porta al login.
+   * `undo` annulla ciò che la pagina mostra già come fatto. Se la sessione è scaduta porta al login.
    */
-  async function send<T = unknown>(url: string, method: 'POST' | 'PUT' | 'DELETE', body?: object): Promise<T> {
+  async function send<T = unknown>(url: string, method: 'POST' | 'PUT' | 'DELETE', body?: object, undo?: () => void): Promise<T> {
     let expired = false
     sending++
     latest++
@@ -55,6 +56,7 @@ export function useAdmin() {
       return await $fetch<T>(url, { method, body: body ?? {}, timeout: TIMEOUT }) as T
     }
     catch (error) {
+      undo?.()
       if ((error as FetchError).statusCode === 401) {
         expired = true
         data.value = null
@@ -75,7 +77,7 @@ export function useAdmin() {
 
 /** `offline` è la frase da usare quando il server non ha risposto. */
 export function errorText(error: unknown, offline = navigator.onLine
-  ? 'La rete non ha risposto: la modifica potrebbe non essere salvata. Riprova.'
+  ? 'La rete non ha risposto. Prima di riprovare controlla il menu: la modifica potrebbe essere già salvata.'
   : 'Non salvato: sei senza rete.'): string {
   const { statusCode, data } = error as FetchError<{ message?: string }>
   if (!statusCode) return offline

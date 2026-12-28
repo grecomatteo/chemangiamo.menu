@@ -25,6 +25,7 @@ const form = reactive({
   visible: current?.visible ?? true,
   available: !current?.soldOut,
 })
+const initial = isNew ? null : toInput()
 const uploading = ref(false)
 const busy = ref(false)
 const error = ref('')
@@ -58,7 +59,7 @@ async function finish(action: () => Promise<unknown>, done: string) {
 }
 const save = () => finish(async () => {
   const input = toInput()
-  await send(isNew ? '/api/admin/piatti' : `/api/admin/piatti/${route.params.id}`, isNew ? 'POST' : 'PUT', input)
+  await send(isNew ? '/api/admin/piatti' : `/api/admin/piatti/${route.params.id}`, isNew ? 'POST' : 'PUT', initial ? changedFields(initial, input) : input)
 }, 'Salvato')
 const remove = () => finish(() => send(`/api/admin/piatti/${route.params.id}`, 'DELETE'), 'Piatto eliminato')
 
@@ -74,7 +75,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warn))
       <NuxtLink to="/admin" class="icon-btn" aria-label="Torna al menu"><PhArrowLeft :size="22" /></NuxtLink>
       <h1>{{ isNew ? 'Nuovo piatto' : 'Modifica piatto' }}</h1>
     </header>
-    <form class="form" @submit.prevent="save">
+    <form class="form" :inert="busy" @submit.prevent="save">
       <AdminPhotoField v-model="form.photo" v-model:busy="uploading" label="Foto" />
       <div class="field">
         <label for="name">Nome</label>

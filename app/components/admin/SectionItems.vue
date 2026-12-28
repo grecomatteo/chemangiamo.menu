@@ -5,7 +5,7 @@ import type { AdminItem } from '#shared/types'
 
 /** I piatti di una sezione: riordino, "esaurito" con un tocco, apertura della scheda. */
 const { sectionId, items, sortable } = defineProps<{ sectionId: string, items: AdminItem[], sortable: boolean }>()
-const { data, unreachable, send } = useAdmin()
+const { data, send } = useAdmin()
 const { show } = useToast()
 
 function patchItems(change: (items: AdminItem[]) => AdminItem[]) {
@@ -14,12 +14,10 @@ function patchItems(change: (items: AdminItem[]) => AdminItem[]) {
 
 async function save(url: string, body: object, undo: () => void, done?: string) {
   try {
-    await send(url, 'PUT', body)
+    await send(url, 'PUT', body, undo)
     if (done) show(done)
   }
   catch (error) {
-    // Con la rete, `send` ha già riletto il menu vero; senza, si annulla qui ciò che non è salvato.
-    if (unreachable.value && data.value) undo()
     show(errorText(error), true)
   }
 }
@@ -37,7 +35,7 @@ useSortable(() => list.value, move)
 async function setAvailable(item: AdminItem, available: boolean) {
   const mark = (soldOut: boolean) => patchItems(all => all.map(other => other.id === item.id ? { ...other, soldOut } : other))
   mark(!available)
-  await save(`/api/admin/piatti/${item.id}/esaurito`, { soldOut: !available }, () => mark(available), available ? `${item.name}: di nuovo disponibile` : `${item.name}: esaurito`)
+  await save(`/api/admin/piatti/${item.id}`, { soldOut: !available }, () => mark(available), available ? `${item.name}: di nuovo disponibile` : `${item.name}: esaurito`)
 }
 
 // Una finestra sola per tutta la sezione. L'elenco si aggiorna, quindi si ricorda il piatto e non una sua copia.

@@ -44,7 +44,7 @@ onBeforeUnmount(() => {
       </NuxtLink>
     </nav>
     <main>
-      <p class="offline" role="status"><span v-if="unreachable"><PhWifiSlash :size="20" aria-hidden="true" />Sei senza rete: le modifiche non si salvano.</span></p>
+      <p class="offline" role="status"><span v-if="unreachable"><PhWifiSlash :size="20" aria-hidden="true" />Connessione assente: le modifiche non si salvano.</span></p>
       <slot />
     </main>
     <p class="toast" role="status" :class="{ show: message, failed }">{{ message }}</p>
