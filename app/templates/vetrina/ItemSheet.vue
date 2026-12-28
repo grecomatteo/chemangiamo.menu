@@ -103,7 +103,7 @@ dialog::backdrop { background: rgb(0 0 0 / .55); }
 .close { position: absolute; top: 4px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
 .close span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--tint); }
 .content { padding: 0 18px max(24px, env(safe-area-inset-bottom)); }
-.photo { width: 100%; margin-bottom: 16px; border-radius: 16px; aspect-ratio: 4 / 3; object-fit: cover; background: var(--tint); }
+.photo { width: 100%; height: auto; margin-bottom: 16px; border-radius: 16px; aspect-ratio: 4 / 3; object-fit: cover; background: var(--tint); }
 h2 { font-family: var(--font-heading); font-size: 1.625rem; font-weight: 700; line-height: 1.2; letter-spacing: -.5px; text-transform: uppercase; overflow-wrap: anywhere; }
 .description { margin-top: 8px; color: var(--muted); white-space: pre-line; }
 .sold-out { margin-top: 8px; font-weight: 600; }
