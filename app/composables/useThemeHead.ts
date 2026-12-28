@@ -1,4 +1,4 @@
-import { fontUrl, themeCss } from '#shared/theme'
+import { fontFiles, themeCss } from '#shared/theme'
 import type { PublicMenu } from '#shared/types'
 
 /** Colori e font del cliente, titolo e anteprima per WhatsApp e social. */
@@ -6,7 +6,7 @@ export function useThemeHead(menu: PublicMenu, page?: string) {
   const { restaurant, theme } = menu
   const title = page ? `${page} · ${restaurant.name}` : restaurant.name
   const origin = useRequestURL().origin
-  const fonts = [...new Set([theme.fonts.heading, theme.fonts.body].map(fontUrl))]
+  const fonts = [...new Set([theme.fonts.heading, theme.fonts.body].flatMap(font => fontFiles(font).map(({ url }) => url)))]
   useHead({
     title,
     style: [{ key: 'theme', innerHTML: themeCss(theme) }],
