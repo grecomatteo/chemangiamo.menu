@@ -10,4 +10,8 @@ export const templates: Record<TemplateKey, { Cover: Component, Menu: Component 
     Cover: defineAsyncComponent(() => import('./base/Cover.vue')),
     Menu: defineAsyncComponent(() => import('./base/Menu.vue')),
   },
+  vetrina: {
+    Cover: defineAsyncComponent(() => import('./vetrina/Cover.vue')),
+    Menu: defineAsyncComponent(() => import('./vetrina/Menu.vue')),
+  },
 }

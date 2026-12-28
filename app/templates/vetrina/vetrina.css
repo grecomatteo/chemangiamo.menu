@@ -1,0 +1,17 @@
+/* Colori ricavati da quelli del cliente, comuni a copertina e menu. */
+.vetrina {
+  --surface: var(--bg);
+  --tint: color-mix(in srgb, var(--text) 5%, var(--bg));
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: .875rem;
+  -webkit-tap-highlight-color: transparent;
+}
+@supports (color: oklch(from white l c h)) {
+  .vetrina { --surface: oklch(from var(--bg) calc(l + .045) c h); }
+}
+.vetrina :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.vetrina button { padding: 0; border: 0; background: none; }

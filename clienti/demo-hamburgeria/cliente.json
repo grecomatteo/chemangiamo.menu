@@ -1,0 +1,76 @@
+{
+  "name": "Panmatto",
+  "tagline": "Hamburger alla piastra e fritti fatti al momento.",
+  "address": "Via Roma 12, Napoli",
+  "hours": "Tutti i giorni, 12:00 – 15:00 e 19:00 – 24:00",
+  "logo": "foto/logo.png",
+  "cover": "foto/copertina.webp",
+  "template": "vetrina",
+  "theme": {
+    "colors": {
+      "background": "#fafafa",
+      "text": "#212121",
+      "accent": "#1f5b3a"
+    },
+    "fonts": {
+      "heading": "poppins",
+      "body": "poppins"
+    }
+  },
+  "sections": [
+    {
+      "name": "Fritti",
+      "items": [
+        {"name": "Patatine", "description": "Tagliate sottili, con sale fino.", "prices": [{"label": "Piccola", "price": "3,00"}, {"label": "Grande", "price": "4,50"}], "allergens": [], "tags": ["vegano"], "photo": "foto/patatine.webp"},
+        {"name": "Patatine ricche", "description": "Cheddar fuso, macinato di manzo speziato e basilico.", "price": "6,50", "allergens": ["latte"], "photo": "foto/patatine-ricche.webp"},
+        {"name": "Anelli di cipolla", "description": "Pastella croccante, con salsa allo yogurt.", "price": "4,50", "allergens": ["glutine", "uova", "latte"], "tags": ["vegetariano"], "photo": "foto/anelli.webp"},
+        {"name": "Bocconcini di pollo", "description": "Dieci pezzi di petto di pollo impanato.", "price": "5,00", "allergens": ["glutine", "uova"], "photo": "foto/bocconcini.webp"},
+        {"name": "Alette piccanti", "description": "Otto alette glassate con salsa al peperoncino.", "price": "7,00", "allergens": ["sedano", "solfiti"], "tags": ["piccante"], "photo": "foto/alette.webp"},
+        {"name": "Cestino misto", "description": "Filetti di pollo, bocconcini, patatine e due salse a scelta.", "price": "9,50", "allergens": ["glutine", "uova", "senape"], "photo": "foto/cestino-misto.webp"}
+      ]
+    },
+    {
+      "name": "Burger",
+      "items": [
+        {"name": "Panmatto", "description": "Doppio manzo, cheddar, lattuga, pomodoro, cetriolini e la nostra salsa. Pane al latte con sesamo, cotto ogni mattina.", "price": "9,90", "allergens": ["glutine", "latte", "uova", "sesamo", "senape"], "photo": "foto/panmatto.webp"},
+        {"name": "Doppio cheddar", "description": "Due dischi di manzo schiacciati sulla piastra, doppio cheddar e cetriolini.", "price": "9,50", "allergens": ["glutine", "latte", "senape"], "photo": "foto/doppio-cheddar.webp"},
+        {"name": "Il classico", "description": "Manzo, bacon, formaggio, lattuga e pomodoro.", "price": "8,50", "allergens": ["glutine", "latte", "uova", "sesamo"], "photo": "foto/classico.webp"},
+        {"name": "Triplo", "description": "Tre dischi di manzo, lattuga, pomodoro, cipolla e salsa rosa.", "price": "12,90", "allergens": ["glutine", "latte", "uova", "sesamo", "senape"], "photo": "foto/triplo.webp"},
+        {"name": "Bacon e cipolla", "description": "Doppio manzo, cheddar, bacon croccante e cipolla caramellata.", "price": "10,50", "allergens": ["glutine", "latte", "sesamo"], "photo": "foto/bacon-cipolla.webp"},
+        {"name": "Pollo croccante", "description": "Pollo fritto, cheddar, lattuga e maionese.", "price": "9,00", "allergens": ["glutine", "latte", "uova"], "photo": "foto/pollo-croccante.webp"},
+        {"name": "Pollo e cavolo", "description": "Pollo fritto, insalata di cavolo in salsa piccante e cetriolini.", "price": "9,50", "allergens": ["glutine", "uova", "senape"], "photo": "foto/pollo-cavolo.webp"},
+        {"name": "Pollo semplice", "description": "Pollo fritto, insalata e maionese.", "price": "7,50", "allergens": ["glutine", "uova"], "photo": "foto/pollo-semplice.webp"},
+        {"name": "Hot dog", "description": "Würstel, ketchup, senape ed erba cipollina.", "price": "6,00", "allergens": ["glutine", "senape"], "photo": "foto/hotdog.webp"}
+      ]
+    },
+    {
+      "name": "Dolci",
+      "items": [
+        {"name": "Brownie e gelato", "description": "Brownie tiepido, gelato alla vaniglia e salsa al cioccolato.", "price": "6,00", "allergens": ["glutine", "latte", "uova", "frutta-a-guscio"], "photo": "foto/brownie.webp"},
+        {"name": "Cheesecake ai mirtilli", "price": "5,50", "allergens": ["glutine", "latte", "uova"], "photo": "foto/mirtilli.webp"},
+        {"name": "Cheesecake al caramello", "price": "5,50", "allergens": ["glutine", "latte", "uova"], "photo": "foto/caramello.webp"},
+        {"name": "Cheesecake classica", "price": "5,00", "allergens": ["glutine", "latte", "uova"], "photo": "foto/cheesecake.webp"},
+        {"name": "Girelle alla cannella", "description": "Due pezzi, con glassa allo zucchero.", "price": "4,00", "allergens": ["glutine", "latte", "uova"], "photo": "foto/girelle.webp"}
+      ]
+    },
+    {
+      "name": "Salse",
+      "items": [
+        {"name": "Salsa Panmatto", "price": "1,00", "allergens": ["uova", "senape"]},
+        {"name": "Maionese", "price": "0,60", "allergens": ["uova"]},
+        {"name": "Ketchup", "price": "0,60", "allergens": []},
+        {"name": "Barbecue", "price": "0,60"}
+      ]
+    },
+    {
+      "name": "Bevande",
+      "items": [
+        {"name": "Acqua", "description": "Naturale o frizzante, 50 cl.", "price": "1,50", "allergens": [], "photo": "foto/acqua.webp"},
+        {"name": "Cola", "description": "Alla spina, 40 cl.", "price": "3,00", "allergens": [], "photo": "foto/cola.webp"},
+        {"name": "Limonata", "description": "Limone, menta e ghiaccio.", "price": "3,50", "allergens": [], "photo": "foto/limonata.webp"},
+        {"name": "Spritz", "price": "6,00", "allergens": ["solfiti"], "photo": "foto/spritz.webp"},
+        {"name": "Birra chiara", "description": "Alla spina.", "prices": [{"label": "20 cl", "price": "3,00"}, {"label": "40 cl", "price": "5,00"}], "allergens": ["glutine"]}
+      ]
+    }
+  ]
+}
