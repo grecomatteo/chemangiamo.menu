@@ -8,7 +8,7 @@ import { clients } from '~/landing/content'
       <h2><LandingBlockText :lines="['OGNUNO', 'HA IL SUO']" :height=".17" play="view" /></h2>
       <NuxtLink to="/clienti" class="button">Tutti i clienti</NuxtLink>
     </div>
-    <LandingClientPanels :items="clients.slice(0, 4)" menus />
+    <LandingClientPanels :items="clients.slice(0, 4)" strip />
   </section>
 </template>
 

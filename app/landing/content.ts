@@ -12,8 +12,8 @@ export const plans = [
  * Clienti mostrati nella fascia, negli esempi (i primi quattro) e nella pagina /clienti.
  * Ora sono inventati e puntano alle schede demo in clienti/. Con i clienti veri: chiedere il consenso,
  * cambiare l'elenco e mettere `sampleClients` a false.
- * In public/landing servono <image>-copertina.webp, <image>-nome.svg o .png (nero su trasparente)
- * e, per i primi quattro, <image>-menu.webp. Le schermate sono 390 × 844, ridotte a 520 px.
+ * In public/landing servono <image>-copertina.webp, <image>-menu.webp e <image>-nome.svg o .png
+ * (nero su trasparente). Le schermate sono 390 × 844, ridotte a 520 px.
  */
 export const sampleClients = true
 export const clients = [

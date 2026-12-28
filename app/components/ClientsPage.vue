@@ -13,7 +13,8 @@ const rows = computed(() => Array.from({ length: Math.ceil(clients.length / 4) }
     <main>
       <div class="head">
         <h1>
-          <LandingBlockText class="wide" :lines="['DOVE MANGIAMO']" :height=".1" play="load" />
+          <span class="sr-only">Dove mangiamo</span>
+          <LandingBlockText class="wide" :lines="['DOVE MANGIAMO']" :height=".1" play="load" aria-hidden="true" />
           <LandingBlockText class="narrow" :lines="['DOVE', 'MANGIAMO']" :height=".22" play="load" aria-hidden="true" />
         </h1>
         <p class="lead">Scegli un locale e apri il suo menu.</p>
@@ -21,7 +22,7 @@ const rows = computed(() => Array.from({ length: Math.ceil(clients.length / 4) }
       </div>
       <LandingClientPanels v-for="(row, i) in rows" :key="i" :items="row" />
       <div class="join">
-        <h2><LandingBlockText :lines="['E DA TE?']" :height=".2" play="view" /></h2>
+        <h2><LandingBlockText :lines="['MANCHI TU']" :height=".2" play="view" /></h2>
         <NuxtLink to="/#contatto" class="button">Consulenza gratuita</NuxtLink>
       </div>
     </main>

@@ -2,20 +2,20 @@
 import type { Client } from '~/landing/content'
 
 /** Pannelli affiancati, uno per cliente. Quello scelto si allarga, come le lettere del marchio. */
-const { items, menus = false } = defineProps<{ items: Client[], menus?: boolean }>()
+const { items, strip = false } = defineProps<{ items: Client[], strip?: boolean }>()
 const origin = useRequestURL()
 const open = ref(0)
 </script>
 
 <template>
-  <ul :class="{ menus }">
+  <ul :class="{ strip }">
     <li v-for="(client, i) in items" :key="client.site" :class="{ open: open === i }" :style="{ background: client.background, color: client.color }">
       <a :href="clientUrl(client.site, origin)" @pointerenter="$event.pointerType === 'mouse' && (open = i)" @focus="open = i">
         <LandingClientName :client="client" :size=".95" />
         <span class="kind">{{ client.kind }}, {{ client.city }}</span>
         <span class="screens">
           <img :src="`/landing/${client.image}-copertina.webp`" width="520" height="1125" alt="" loading="lazy">
-          <img v-if="menus" :src="`/landing/${client.image}-menu.webp`" width="520" height="1125" alt="" loading="lazy">
+          <img :src="`/landing/${client.image}-menu.webp`" width="520" height="1125" alt="" loading="lazy">
         </span>
       </a>
     </li>
@@ -32,13 +32,14 @@ img { flex: none; align-self: flex-start; width: 100%; height: auto; border-radi
 img + img { margin-top: 32px; }
 
 @media (max-width: 899px) {
-  /* Con le schermate del menu si scorre di lato, altrimenti due per riga. */
-  .menus { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .menus li { flex: none; width: 84vw; scroll-snap-align: center; }
-  .menus img { width: 37vw; }
-  ul:not(.menus) { display: grid; grid-template-columns: 1fr 1fr; }
-  ul:not(.menus) .screens { height: 220px; }
-  ul:not(.menus) a { padding-inline: 16px; }
+  /* Con `strip` si scorre di lato e si vede anche il menu, altrimenti due per riga con la sola copertina. */
+  .strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .strip li { flex: none; width: 84vw; scroll-snap-align: center; }
+  .strip img { width: 37vw; }
+  ul:not(.strip) { display: grid; grid-template-columns: 1fr 1fr; }
+  ul:not(.strip) .screens { height: 220px; }
+  ul:not(.strip) img + img { display: none; }
+  ul:not(.strip) a { padding-inline: 16px; }
 }
 @media (min-width: 900px) {
   ul { display: flex; }
@@ -46,8 +47,7 @@ img + img { margin-top: 32px; }
   li.open { flex-grow: 2.4; }
   a { padding: 32px 28px 0; }
   .screens { gap: 20px; height: 500px; margin-top: 32px; }
-  ul:not(.menus) .screens { height: 380px; }
-  ul:not(.menus) li.open { flex-grow: 1.5; }
+  ul:not(.strip) .screens { height: 400px; }
   img { width: clamp(190px, 18.5vw, 264px); }
   img + img { margin-top: 56px; opacity: 0; }
   .open img + img { opacity: 1; }
