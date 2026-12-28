@@ -40,6 +40,7 @@ Crea `clienti/<nome>/cliente.json`. L'esempio più semplice è `clienti/demo-ost
 
 - **Obbligatori:** `name`, `template`, `theme`, `sections` (anche vuoto, `[]`).
 - **Template:** i nomi in `TEMPLATE_KEYS`, in `shared/theme.ts`.
+- **Solo suoi:** colori, font, logo e foto valgono per questo cliente e non toccano gli altri. Se gli serve una struttura diversa, non si modifica il template: si fa una copia dedicata. Regola completa in [nuovo-template.md](nuovo-template.md#solo-un-cliente-o-tutti).
 - **Colori:** testo e sfondo devono avere contrasto almeno 7:1. L'accento può essere qualsiasi colore del marchio.
 - **Font:** si parte da quelli del template (guarda la sua demo) e si cambiano solo quando lo dice Matteo. Un nome da `shared/fonts.ts`, oppure il font del cliente: metti il `.woff2` in `clienti/<nome>/font/` e scrivi `{ "name": "Nome Font", "file": "font/nome.woff2" }`. Solo con licenza web; se manca, scegli il più simile in elenco.
 - **Piatto:** `name`, e se servono `description`, `price` oppure `prices`, `allergens`, `tags`, `photo`. I valori ammessi sono in `shared/allergens.ts`. `[]` significa "nessun allergene".

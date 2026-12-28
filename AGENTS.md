@@ -4,6 +4,7 @@ Parti dal README. Per un nuovo cliente segui `docs/nuovo-cliente.md`, per un tem
 
 - Testi dell'interfaccia, documenti e commenti in italiano semplice. Nomi nel codice in inglese.
 - Un nuovo cliente non richiede codice: solo la cartella `clienti/<nome>`. Se serve codice, manca una funzione alla piattaforma.
+- Una modifica a un template arriva a tutti i clienti che lo usano. Se può valere per un cliente solo, chiedi a Matteo: tutti, o copia dedicata? Regola in `docs/nuovo-template.md`.
 - Ogni API dell'admin usa `defineAdminHandler`; ogni query sui dati di un ristorante filtra per `restaurantId`.
 - `allergens: null` vuol dire "non indicati", `[]` vuol dire "nessuno". Non confonderli e non inventare allergeni.
 - Niente password, email di clienti o altri segreti nella repo.

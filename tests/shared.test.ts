@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { formatPrice, parsePrice, priceToInput } from '../shared/price'
 import { matchHost } from '../shared/tenant'
+import { keepHours } from '../app/utils/hours'
 import { colorsSchema, themeCss, themeSchema } from '../shared/theme'
 
 describe('sottodomini', () => {
@@ -45,5 +46,11 @@ describe('tema', () => {
     const font = { name: 'x"}</style>', file: 'x.woff2' }
     expect(themeSchema.safeParse({ colors, fonts: { heading: font, body: 'nunito' } }).success).toBe(false)
     expect(colorsSchema.safeParse({ ...colors, accent: 'red;}' }).success).toBe(false)
+  })
+})
+
+describe('orari', () => {
+  it('non si spezzano a metà, ma restano divisi tra loro', () => {
+    expect(keepHours('Pranzo 12:00 - 15:00 e 19:00–23:30\nLunedì – chiuso')).toBe('Pranzo 12:00\u00A0–\u2060\u00A015:00 e 19:00\u00A0–\u2060\u00A023:30\nLunedì – chiuso')
   })
 })

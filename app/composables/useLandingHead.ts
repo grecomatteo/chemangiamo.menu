@@ -7,5 +7,5 @@ export function useLandingHead(title: string, description: string) {
     meta: [{ name: 'theme-color', content: '#ffcd12' }],
   })
   // noindex finché prezzi e clienti sono di esempio e il modulo non spedisce: vedi docs/piano.md
-  useSeoMeta({ description, robots: 'noindex', ogTitle: title, ogDescription: description, ogImage: `${useRequestURL().origin}/marchio/anteprima.png` })
+  useSeoMeta({ description, robots: 'noindex', ogTitle: title, ogDescription: description, ogImage: `${useRequestURL().origin}/marchio/anteprima.png`, ogImageWidth: 1200, ogImageHeight: 630, ogSiteName: 'Che Mangiamo', ogType: 'website', ogLocale: 'it_IT', twitterCard: 'summary_large_image' })
 }

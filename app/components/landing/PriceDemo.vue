@@ -75,6 +75,7 @@ section { display: grid; gap: 40px; padding: var(--gap) var(--edge); }
 .off img { filter: grayscale(1); opacity: .55; }
 .off h3, .result .off .cost { color: #6b6b6b; }
 
+@media (max-width: 374px) { .fields li { column-gap: 12px; } .price, .box { gap: 6px; } .box input { width: 64px; padding: 0 8px; } }
 @media (min-width: 900px) {
   section { grid-template-columns: 6fr 5fr; align-items: center; column-gap: clamp(48px, 8vw, 120px); }
 }
