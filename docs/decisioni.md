@@ -14,6 +14,7 @@
 | Admin installabile (PWA) senza alcuna copia dei dati | Prezzi sempre dal server. `admin-sw.js` mostra solo l'avviso "senza rete"; il menu pubblico non si installa |
 | Senza rete non si salva e non si mette in coda | Una modifica sembra fatta solo quando il server l'ha confermata |
 | Foto in WebP a 480, 960 e 1600 px | Leggere su telefoni economici; la ricodifica toglie la posizione GPS |
+| Anteprima dei link composta dal server (`preview.ts`) | Il logo si vede sempre e segue le modifiche del ristoratore. `fontkit` trasforma il nome in un disegno con il font del locale: nel server non ci sono font installati |
 | Font serviti da noi | Più veloci, e nessun dato dei visitatori va a Google |
 | Immagine Docker costruita da GitHub | La VPS la scarica soltanto: non usa le sue risorse per costruirla |
 | Un indirizzo jolly nel tunnel | Un cliente nuovo è online senza toccare Cloudflare |

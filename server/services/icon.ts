@@ -14,11 +14,11 @@ export function iconVersion({ logoId, name, theme }: Restaurant): string {
 }
 
 const toHex = (channels: number[]) => `#${channels.map(value => Math.round(value).toString(16).padStart(2, '0')).join('')}`
-const mostReadable = (colors: string[], on: string) => colors.reduce((best, color) => contrast(color, on) > contrast(best, on) ? color : best)
+export const mostReadable = (colors: string[], on: string) => colors.reduce((best, color) => contrast(color, on) > contrast(best, on) ? color : best)
 
-/** Il logo al centro. Lo sfondo è il suo, se ne ha uno; altrimenti il colore del tema su cui si vede meglio. */
-async function drawLogo(file: string, restaurant: Restaurant, size: IconSize): Promise<Buffer> {
-  const { background, text } = restaurant.theme.colors
+/** Lo sfondo per un logo: il suo, se ne ha uno; altrimenti il colore del tema su cui si vede meglio. */
+export async function logoBackground(file: string, { theme }: Restaurant): Promise<string> {
+  const { background, text } = theme.colors
   const { data, info } = await sharp(file).resize(64, 64, { fit: 'inside' }).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   const total = [0, 0, 0]
   let weight = 0
@@ -29,9 +29,13 @@ async function drawLogo(file: string, restaurant: Restaurant, size: IconSize): P
     weight += alpha
     for (let c = 0; c < 3; c++) total[c]! += data[i + c]! * alpha
   }
-  const fill = opaque
+  return opaque
     ? toHex([...data.subarray(0, 3)])
     : mostReadable([background, text], toHex(total.map(sum => sum / (weight || 1))))
+}
+
+async function drawLogo(file: string, restaurant: Restaurant, size: IconSize): Promise<Buffer> {
+  const fill = await logoBackground(file, restaurant)
   // Android ritaglia l'icona in un cerchio: il logo resta nella parte che si vede sempre.
   const box = Math.round(size * (size === 48 ? 0.88 : 0.66))
   const logo = await sharp(file).trim().resize(box, box, { fit: 'inside' }).toBuffer()

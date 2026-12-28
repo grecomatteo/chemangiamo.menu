@@ -96,6 +96,16 @@ Dal telefono del proprietario apri `<nome>.chemangiamo.menu/admin/app`: mostra i
 
 Prima di salutare, prova insieme a lui: cambia un prezzo e guardalo dal QR code. L'accesso resta attivo finché l'admin si usa almeno una volta ogni 30 giorni.
 
+### Controlla il link condiviso
+
+L'anteprima si crea da sola: foto di copertina e cartello con il logo. Senza logo c'è il nome nel font dei titoli, senza foto il colore del locale. Si aggiorna quando il ristoratore cambia logo, copertina o nome.
+
+1. Prima di mettere online guarda `http://<nome>.localhost:3000/anteprima.jpg`: il logo si legge e la foto si riconosce.
+2. Quando il menu è online, manda il link a te stesso su WhatsApp, da iPhone e da Android, sia della copertina sia di `/menu`. Devono comparire immagine, nome e frase del locale.
+3. Se il locale lo mette su Instagram o Facebook, provalo anche lì. Facebook tiene in memoria la versione vecchia: si aggiorna con il suo [Debugger di condivisione](https://developers.facebook.com/tools/debug/).
+
+I messaggi già inviati tengono l'immagine che avevano.
+
 ## Demo per una visita a freddo
 
 Prepariamo il menu vero di un locale che non è ancora cliente, per mostrarglielo già pronto.

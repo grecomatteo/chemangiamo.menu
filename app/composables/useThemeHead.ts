@@ -6,7 +6,6 @@ export function useThemeHead(menu: PublicMenu, page?: string) {
   const { restaurant, theme } = menu
   const title = page ? `${page} · ${restaurant.name}` : restaurant.name
   const description = restaurant.tagline || `Il menu di ${restaurant.name}`
-  const image = restaurant.cover ?? restaurant.logo
   const origin = useRequestURL().origin
   const fonts = [...new Set([theme.fonts.heading, theme.fonts.body].flatMap(font => fontFiles(font).map(({ url }) => url)))]
   useHead({
@@ -26,11 +25,12 @@ export function useThemeHead(menu: PublicMenu, page?: string) {
     ogSiteName: restaurant.name,
     ogType: 'website',
     ogLocale: 'it_IT',
-    // Il numero in fondo cambia con la foto: chi l'ha già vista scarica quella nuova.
-    ogImage: image ? `${origin}/anteprima.jpg?v=${image.id}` : undefined,
-    ogImageWidth: image ? 1200 : undefined,
-    ogImageHeight: image ? 630 : undefined,
-    twitterCard: image ? 'summary_large_image' : 'summary',
+    ogImage: `${origin}/anteprima.jpg?v=${menu.preview}`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: `Il menu di ${restaurant.name}`,
+    twitterCard: 'summary_large_image',
     robots: menu.draft ? 'noindex' : undefined,
   })
 }

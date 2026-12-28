@@ -24,7 +24,7 @@ Sono in `public/marchio`. Scritta, blocco e C esistono in nero, `-giallo` e `-bi
 | `icona-browser.svg` | Scheda del browser. La mette `useBrandHead()` |
 | `icona-app.svg` | Icona sul telefono |
 | `profilo-social.png` | Foto profilo, già centrata per il ritaglio tondo |
-| `anteprima.png` | Immagine dei link condivisi, 1200 × 630. Per i menu dei clienti la crea `/anteprima.jpg`, dalla loro copertina |
+| `anteprima.png` | Immagine dei link condivisi, 1200 × 630. Il blocco sta al centro, così resta intero anche nel riquadro piccolo di WhatsApp. Per i menu dei clienti la compone `server/services/preview.ts`, con il loro logo |
 
 ## Regole del logo
 

@@ -32,6 +32,8 @@ export default defineNuxtConfig({
     '/admin-sw.js': { headers: { 'Cache-Control': 'no-cache' } },
     '/fonts/**': { headers: { 'Cache-Control': 'public, max-age=2592000' } },
   },
+  // Il server legge i font per scrivere il nome dei locali nell'anteprima dei link.
+  nitro: { serverAssets: [{ baseName: 'font', dir: '../public/fonts' }] },
   compatibilityDate: '2026-12-01',
   vite: { server: { allowedHosts: ['.localhost'] } },
   typescript: { strict: true },

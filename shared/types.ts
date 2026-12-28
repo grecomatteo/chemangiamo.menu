@@ -39,6 +39,8 @@ export interface PublicMenu {
   template: TemplateKey
   theme: Theme
   draft: boolean
+  /** Versione dell'immagine dei link condivisi: cambia con logo, copertina, nome o tema. */
+  preview: string
   sections: MenuSection[]
 }
 
