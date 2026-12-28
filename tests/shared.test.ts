@@ -3,7 +3,8 @@ import { formatPrice, parsePrice, priceToInput } from '../shared/price'
 import { matchHost } from '../shared/tenant'
 import { changedFields } from '../app/utils/changedFields'
 import { keepHours } from '../app/utils/hours'
-import { colorsSchema, themeCss, themeSchema } from '../shared/theme'
+import { themeCss } from '../shared/theme'
+import { colorsSchema, themeSchema } from '../shared/themeSchema'
 
 describe('sottodomini', () => {
   const match = (host?: string) => matchHost(host, 'chemangiamo.menu')
