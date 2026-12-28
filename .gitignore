@@ -10,3 +10,4 @@ dist
 .DS_Store
 deploy/backup
 *.tsbuildinfo
+__pycache__

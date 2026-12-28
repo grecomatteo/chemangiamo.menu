@@ -24,5 +24,5 @@ summary::-webkit-details-marker { display: none; }
 summary svg { flex: none; transition: rotate .2s ease-out; }
 [open] summary svg { rotate: 45deg; }
 details p { max-width: 62ch; padding: 0 40px 22px 0; }
-@media (min-width: 900px) { section { grid-template-columns: 4fr 7fr; column-gap: clamp(48px, 7vw, 104px); } h2 { font-size: 2.5rem; } }
+@media (min-width: 900px) { section { grid-template-columns: 4fr 7fr; column-gap: var(--column-gap); } h2 { font-size: 2.5rem; } }
 </style>

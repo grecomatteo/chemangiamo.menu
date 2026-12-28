@@ -26,7 +26,7 @@ section { display: grid; gap: 40px; padding: var(--gap) var(--edge); }
 .head p { max-width: 36ch; margin-top: 24px; }
 li { display: grid; grid-template-columns: 1fr auto; gap: 8px 20px; align-items: end; padding: 24px 0 28px; border-top: 2px solid var(--ink); }
 li:last-child { border-bottom: 2px solid var(--ink); }
-h3 { font-family: var(--font-block); font-stretch: 130%; font-size: clamp(1.625rem, 3.6vw, 3rem); font-weight: 400; line-height: 1; text-transform: uppercase; transition: font-stretch .6s cubic-bezier(.16, 1, .3, 1); }
+h3 { font-family: var(--font-block); font-stretch: 130%; font-size: clamp(1.625rem, 3.6vw, 3rem); font-weight: 400; line-height: 1; text-transform: uppercase; transition: font-stretch .6s var(--ease); }
 .amount { justify-self: end; font-family: var(--font-block); font-stretch: 130%; font-size: clamp(2.25rem, 5vw, 4.25rem); line-height: 1; white-space: nowrap; }
 .amount span { font: 600 1rem/1 var(--font-body); }
 .text { grid-column: 1 / -1; max-width: 40ch; }
@@ -35,7 +35,7 @@ h3 { font-family: var(--font-block); font-stretch: 130%; font-size: clamp(1.625r
 @media (max-width: 374px) { li { column-gap: 12px; } h3, .amount { font-stretch: 100%; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { li:hover h3 { font-stretch: 180%; } }
 @media (min-width: 900px) {
-  section { grid-template-columns: 4fr 7fr; column-gap: clamp(48px, 7vw, 104px); }
+  section { grid-template-columns: 4fr 7fr; column-gap: var(--column-gap); }
   .head { position: sticky; top: 48px; align-self: start; }
   li { padding: 32px 0 36px; }
   .text { grid-column: 1; }
