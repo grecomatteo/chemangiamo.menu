@@ -67,11 +67,24 @@ Unisci la cartella in `main`, aspetta che GitHub abbia costruito l'immagine, poi
 ```sh
 cd ~/chemangiamo && ./aggiorna.sh
 docker compose exec app cliente crea <nome>
-docker compose exec app cliente accesso <nome> <email del ristoratore>
+docker compose exec app cliente accesso <nome> <email del ristoratore> --scegli
 docker compose exec app cliente pubblica <nome>
 ```
 
-`accesso` mostra la password una volta sola. Lo stesso comando ne crea una nuova se il cliente la perde. Finché il menu non è pubblicato si apre con il suo indirizzo, ma Google non lo mostra.
+Con `--scegli` il comando chiede la password decisa con il proprietario, almeno 10 caratteri. Senza, ne crea una e la mostra una volta sola. Lo stesso comando la cambia se il cliente la perde. Poi il proprietario cambia da solo email e password in **Account**.
+
+Finché il menu non è pubblicato si apre con il suo indirizzo, ma Google non lo mostra.
+
+## 5. Installa l'admin sul telefono del proprietario
+
+Facoltativo: `<nome>.chemangiamo.menu/admin` funziona per intero anche dal browser, su telefono e computer. Installato, si apre dalla schermata Home con nome e icona del locale. L'icona nasce dal logo; se manca, dall'iniziale sui colori del cliente. Quindi carica il logo prima di installare.
+
+Dal telefono del proprietario apri `<nome>.chemangiamo.menu/admin/app`: mostra i passi giusti per quel telefono.
+
+- **iPhone:** in Safari, Condividi, poi Aggiungi alla schermata Home. Accedi dopo, dentro l'app: non eredita l'accesso fatto in Safari.
+- **Android:** in Chrome, tasto Installa.
+
+Prima di salutare, prova insieme a lui: cambia un prezzo e guardalo dal QR code. L'accesso resta attivo finché l'admin si usa almeno una volta ogni 30 giorni.
 
 ## Demo per una visita a freddo
 

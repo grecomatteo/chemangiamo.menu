@@ -6,12 +6,19 @@ const svg = ref('')
 const png = ref('')
 const svgUrl = computed(() => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg.value)}`)
 
+// Nell'app installata su iPhone un file scaricato non si trova: meglio condividerlo.
+const shareable = shallowRef<File>()
+
 onMounted(async () => {
   const { default: QRCode } = await import('qrcode')
   const options = { errorCorrectionLevel: 'M', margin: 4 } as const
   svg.value = await QRCode.toString(url, { ...options, type: 'svg' })
   png.value = await QRCode.toDataURL(url, { ...options, width: 1600 })
+  if (!window.matchMedia('(display-mode: standalone)').matches) return
+  const file = new File([await (await fetch(png.value)).blob()], 'qr-menu.png', { type: 'image/png' })
+  if (navigator.canShare?.({ files: [file] })) shareable.value = file
 })
+const share = () => navigator.share({ files: [shareable.value!] }).catch(() => {})
 const print = () => window.print()
 </script>
 
@@ -27,6 +34,7 @@ const print = () => window.print()
     </div>
     <div v-if="png" class="actions">
       <button type="button" class="btn primary" @click="print">Stampa</button>
+      <button v-if="shareable" type="button" class="btn" @click="share">Condividi</button>
       <a class="btn" :href="png" download="qr-menu.png">Scarica PNG</a>
       <a class="btn" :href="svgUrl" download="qr-menu.svg">Scarica SVG</a>
     </div>

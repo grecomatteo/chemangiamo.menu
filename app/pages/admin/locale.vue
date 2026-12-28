@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { parsePrice, priceToInput } from '#shared/price'
+import type { RestaurantInput } from '#shared/schemas'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
 const { data, send } = useAdmin()
@@ -12,23 +13,27 @@ const uploadingCover = ref(false)
 const busy = ref(false)
 const error = ref('')
 
-async function save() {
+function toInput(): RestaurantInput {
   const { logo, cover, coverCharge, ...fields } = form
   const cents = coverCharge.trim() ? parsePrice(coverCharge) : null
-  error.value = ''
-  if (coverCharge.trim() && cents === null) {
-    error.value = `“${coverCharge}” non è un prezzo. Scrivi per esempio 2,00.`
-    return
+  if (coverCharge.trim() && cents === null) throw new Error(`“${coverCharge}” non è un prezzo. Scrivi per esempio 2,00.`)
+  return {
+    ...fields, instagram: fields.instagram.trim().replace(/^@/, ''), coverChargeCents: cents, logoId: logo?.id ?? null, coverId: cover?.id ?? null,
   }
+}
+let saved = toInput()
+
+async function save() {
+  error.value = ''
   busy.value = true
   try {
-    await send('/api/admin/ristorante', 'PUT', {
-      ...fields, instagram: fields.instagram.trim().replace(/^@/, ''), coverChargeCents: cents, logoId: logo?.id ?? null, coverId: cover?.id ?? null,
-    })
+    const input = toInput()
+    await send('/api/admin/ristorante', 'PUT', changedFields(saved, input))
+    saved = input
     show('Salvato')
   }
   catch (e) {
-    error.value = errorText(e)
+    error.value = e instanceof Error && !('statusCode' in e) ? e.message : errorText(e)
   }
   finally {
     busy.value = false
@@ -37,7 +42,7 @@ async function save() {
 </script>
 
 <template>
-  <form class="form" @submit.prevent="save">
+  <form class="form" :inert="busy" @submit.prevent="save">
     <h1>Il tuo locale</h1>
     <AdminPhotoField v-model="form.cover" v-model:busy="uploadingCover" label="Foto di copertina" hint="La prima cosa che si vede: la sala, il forno, un piatto." />
     <AdminPhotoField v-model="form.logo" v-model:busy="uploadingLogo" label="Logo" hint="Meglio un PNG con lo sfondo trasparente." contain />

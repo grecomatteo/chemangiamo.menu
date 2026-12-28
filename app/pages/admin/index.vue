@@ -3,10 +3,10 @@ import { PhArrowSquareOut, PhCaretDown, PhCaretUp, PhClipboardText, PhPencilSimp
 import type { AdminSection } from '#shared/types'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
-const { data, load, send } = useAdmin()
+const { data, refresh, send } = useAdmin()
 const { show } = useToast()
 // Un collega può aver cambiato qualcosa da un altro telefono.
-onMounted(() => load().catch(() => {}))
+onMounted(refresh)
 
 const search = ref('')
 const sections = computed(() => {
@@ -55,14 +55,14 @@ const save = () => run(() => {
 const remove = () => run(() => send(`/api/admin/sezioni/${form.id}`, 'DELETE'), 'Sezione eliminata')
 
 async function moveSection(from: number, to: number) {
-  const next = moved(data.value!.sections, from, to)
+  const before = data.value!.sections
+  const next = moved(before, from, to)
   data.value!.sections = next
   try {
-    await send('/api/admin/sezioni/ordine', 'PUT', { ids: next.map(section => section.id) })
+    await send('/api/admin/sezioni/ordine', 'PUT', { ids: next.map(section => section.id) }, () => data.value!.sections = before)
   }
   catch (e) {
-    show(errorText(e))
-    await load().catch(() => {})
+    show(errorText(e), true)
   }
 }
 </script>
@@ -98,7 +98,7 @@ async function moveSection(from: number, to: number) {
       <NuxtLink to="/admin/importa" class="btn"><PhClipboardText :size="18" aria-hidden="true" />Incolla un menu intero</NuxtLink>
     </div>
 
-    <AdminDialog v-model="dialogOpen" :title="form.id ? 'Modifica sezione' : 'Nuova sezione'">
+    <AdminDialog v-model="dialogOpen" :title="form.id ? 'Modifica sezione' : 'Nuova sezione'" :locked="busy">
       <form v-if="!confirming" class="form" @submit.prevent="save">
         <div class="field">
           <label for="section-name">Nome</label>
@@ -112,7 +112,7 @@ async function moveSection(from: number, to: number) {
         <p v-if="error" class="error" role="alert">{{ error }}</p>
         <div class="row">
           <button v-if="form.id" type="button" class="btn quiet delete" @click="confirming = true">Elimina</button>
-          <button type="button" class="btn" @click="dialogOpen = false">Annulla</button>
+          <button type="button" class="btn" :disabled="busy" @click="dialogOpen = false">Annulla</button>
           <button class="btn primary" :disabled="busy">Salva</button>
         </div>
       </form>

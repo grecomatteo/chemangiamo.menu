@@ -29,6 +29,7 @@ Nuxt 4 e TypeScript, PostgreSQL con Drizzle, CSS semplice, Docker.
 | `app/templates/<nome>/` | I template: `Cover.vue` (copertina) e `Menu.vue` |
 | `app/pages/admin`, `app/components/admin` | L'admin del ristoratore |
 | `shared/` | Regole comuni a server e browser: tipi, controlli sui dati, tema, font, allergeni, prezzi |
+| `public/admin-sw.js`, `server/routes/admin`, `server/routes/icona` | L'admin installabile sul telefono, con nome e icona del locale |
 | `server/services/` | La logica: menu, accessi, foto, creazione clienti |
 | `server/api/` | API sottili che chiamano i servizi |
 | `public/marchio/`, `marchio/` | Logo e icone di Che Mangiamo, e il disegno da cui nascono |

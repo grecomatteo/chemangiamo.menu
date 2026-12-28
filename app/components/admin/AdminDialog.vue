@@ -1,13 +1,14 @@
 <script setup lang="ts">
 const open = defineModel<boolean>({ required: true })
-const { title } = defineProps<{ title: string }>()
+/** `locked`: un salvataggio è in corso, chiudere farebbe credere di averlo annullato. */
+const { title, locked = false } = defineProps<{ title: string, locked?: boolean }>()
 const dialog = useTemplateRef('dialog')
 const id = useId()
 watch(open, value => value ? dialog.value?.showModal() : dialog.value?.close(), { flush: 'post' })
 </script>
 
 <template>
-  <dialog ref="dialog" :aria-labelledby="id" @close="open = false" @click.self="open = false">
+  <dialog ref="dialog" :aria-labelledby="id" @close="open = false" @cancel="locked && $event.preventDefault()" @click.self="open = locked">
     <div v-if="open" class="body">
       <h2 :id="id">{{ title }}</h2>
       <slot />

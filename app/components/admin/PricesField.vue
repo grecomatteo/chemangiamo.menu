@@ -2,9 +2,15 @@
 import { PhPlus, PhX } from '@phosphor-icons/vue'
 
 /** Prezzi come testo, così si può scrivere liberamente "8,5". Il controllo avviene al salvataggio. */
-const rows = defineModel<{ label: string, price: string }[]>({ required: true })
+const rows = defineModel<PriceRow[]>({ required: true })
+const { autofocus = false } = defineProps<{ autofocus?: boolean }>()
 const many = ref(rows.value.length > 1 || !!rows.value[0]?.label)
 
+/** Toccando un prezzo si scrive subito quello nuovo. Dopo il tocco, altrimenti il browser toglie la selezione. */
+function selectAll(event: FocusEvent) {
+  const input = event.target as HTMLInputElement
+  setTimeout(() => input.select())
+}
 function add() {
   if (rows.value.length) many.value = true
   rows.value.push({ label: '', price: '' })
@@ -21,7 +27,7 @@ function remove(index: number) {
     <div v-for="(row, i) in rows" :key="i" class="row">
       <input v-if="many" v-model="row.label" class="input" maxlength="30" placeholder="Per esempio Calice" :aria-label="`Nome del prezzo ${i + 1}`">
       <div class="euro">
-        <input v-model="row.price" class="input" inputmode="decimal" placeholder="0,00" autocomplete="off" :aria-label="many ? `Prezzo ${i + 1} in euro` : 'Prezzo in euro'">
+        <input v-model="row.price" class="input" inputmode="decimal" enterkeyhint="done" placeholder="0,00" autocomplete="off" :autofocus="autofocus && i === 0" :aria-label="many ? `Prezzo ${i + 1} in euro` : 'Prezzo in euro'" @focus="selectAll">
         <span aria-hidden="true">€</span>
       </div>
       <button v-if="many" type="button" class="icon-btn" :aria-label="`Togli il prezzo ${i + 1}`" @click="remove(i)"><PhX :size="18" /></button>

@@ -2,12 +2,11 @@
 import '~/assets/admin.css'
 
 const { load } = useAdmin()
-useBrandHead()
+useAdminHead('Accedi')
 const email = ref('')
 const password = ref('')
 const error = ref('')
 const busy = ref(false)
-useHead({ title: 'Accedi', meta: [{ name: 'robots', content: 'noindex' }] })
 
 async function submit() {
   busy.value = true
@@ -18,7 +17,7 @@ async function submit() {
     await navigateTo('/admin')
   }
   catch (e) {
-    error.value = errorText(e)
+    error.value = errorText(e, 'La rete non ha risposto. Riprova.')
   }
   finally {
     busy.value = false
@@ -29,6 +28,7 @@ async function submit() {
 <template>
   <main class="admin login">
     <form class="form" method="post" @submit.prevent="submit">
+      <img :src="'/icona/180.png'" alt="" width="64" height="64">
       <h1>Gestisci il tuo menu</h1>
       <div class="field">
         <label for="email">Email</label>
@@ -41,11 +41,15 @@ async function submit() {
       <p v-if="error" class="error" role="alert">{{ error }}</p>
       <button class="btn primary" :disabled="busy">{{ busy ? 'Accesso in corso…' : 'Accedi' }}</button>
       <p class="hint">Password dimenticata? Scrivici e te ne diamo una nuova.</p>
+      <NuxtLink to="/admin/app" class="install">Installa sul telefono</NuxtLink>
     </form>
   </main>
 </template>
 
 <style scoped>
 .login { display: grid; align-content: center; justify-items: center; padding: 24px 20px; }
+img { border-radius: 14px; }
+.install { justify-self: start; padding-block: 10px; font-size: .9375rem; }
+@media (display-mode: standalone) { .install { display: none; } }
 form { width: min(100%, 380px); }
 </style>

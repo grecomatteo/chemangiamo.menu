@@ -63,6 +63,11 @@ export const loginSchema = z.strictObject({
   password: z.string().min(1).max(200),
 })
 
+export const emailSchema = z.strictObject({
+  password: z.string().min(1).max(200),
+  email: z.string().trim().toLowerCase().max(200).pipe(z.email('Email non valida')),
+})
+
 export const PASSWORD_MIN = 10
 export const passwordSchema = z.strictObject({
   current: z.string().min(1).max(200),

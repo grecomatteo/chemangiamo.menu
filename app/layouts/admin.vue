@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { PhForkKnife, PhQrCode, PhStorefront, PhUser } from '@phosphor-icons/vue'
+import { PhForkKnife, PhWifiSlash, PhQrCode, PhStorefront, PhUser } from '@phosphor-icons/vue'
 import '~/assets/admin.css'
 
-const { data } = useAdmin()
+const { data, unreachable, refresh } = useAdmin()
 const route = useRoute()
-const { message } = useToast()
+const { message, failed } = useToast()
 const tabs = [
   { to: '/admin', label: 'Menu', icon: PhForkKnife },
   { to: '/admin/locale', label: 'Locale', icon: PhStorefront },
@@ -12,8 +12,26 @@ const tabs = [
   { to: '/admin/account', label: 'Account', icon: PhUser },
 ]
 const isActive = (to: string) => to === '/admin' ? route.path === to || /^\/admin\/(piatto|importa)/.test(route.path) : route.path === to
-useBrandHead()
-useHead({ title: () => data.value ? `Gestione · ${data.value.restaurant.name}` : 'Gestione', meta: [{ name: 'robots', content: 'noindex' }] })
+useAdminHead(() => data.value ? `Gestione · ${data.value.restaurant.name}` : 'Gestione')
+
+// Sul telefono la pagina resta aperta per giorni: quando si torna, i dati si rileggono. Nella scheda di un piatto no, si sta scrivendo.
+const visible = () => document.visibilityState === 'visible' && !route.meta.focus && refresh()
+const lost = () => unreachable.value = true
+const retry = () => unreachable.value && document.visibilityState === 'visible' && refresh()
+let timer: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  if (!navigator.onLine) lost()
+  document.addEventListener('visibilitychange', visible)
+  window.addEventListener('online', refresh)
+  window.addEventListener('offline', lost)
+  timer = setInterval(retry, 10_000)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('visibilitychange', visible)
+  window.removeEventListener('online', refresh)
+  window.removeEventListener('offline', lost)
+  clearInterval(timer)
+})
 </script>
 
 <template>
@@ -25,8 +43,11 @@ useHead({ title: () => data.value ? `Gestione · ${data.value.restaurant.name}` 
         <component :is="tab.icon" :size="22" :weight="isActive(tab.to) ? 'fill' : 'regular'" aria-hidden="true" />{{ tab.label }}
       </NuxtLink>
     </nav>
-    <main><slot /></main>
-    <p class="toast" role="status" :class="{ show: message }">{{ message }}</p>
+    <main>
+      <p class="offline" role="status"><span v-if="unreachable"><PhWifiSlash :size="20" aria-hidden="true" />Connessione assente: le modifiche non si salvano.</span></p>
+      <slot />
+    </main>
+    <p class="toast" role="status" :class="{ show: message, failed }">{{ message }}</p>
   </div>
 </template>
 
@@ -38,7 +59,11 @@ main { max-width: 760px; margin: 0 auto; padding: 20px 16px 24px; }
 .tabs a { display: grid; justify-items: center; align-content: center; gap: 2px; font-size: .75rem; font-weight: 600; text-decoration: none; color: var(--muted); }
 .tabs a[aria-current] { color: var(--ink); }
 .who { display: none; }
-.toast { position: fixed; z-index: 5; left: 50%; bottom: calc(var(--tabs) + 16px); transform: translate(-50%, 8px); padding: 10px 16px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; font-size: .9375rem; opacity: 0; pointer-events: none; transition: opacity .16s, transform .16s; max-width: calc(100vw - 32px); }
+.toast { position: fixed; z-index: 5; left: 50%; bottom: calc(var(--tabs) + 16px); transform: translate(-50%, 8px); padding: 10px 16px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; font-size: .9375rem; opacity: 0; pointer-events: none; transition: opacity .16s, transform .16s; width: max-content; max-width: calc(100vw - 32px); }
+.toast.failed { background: var(--danger); }
+.offline { position: sticky; top: 8px; z-index: 3; }
+.offline span { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding: 12px 14px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; font-size: .9375rem; }
+.offline svg { flex: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (min-width: 900px) {
   .admin { display: grid; grid-template-columns: 232px 1fr; }

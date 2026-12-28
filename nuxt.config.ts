@@ -25,6 +25,11 @@ export default defineNuxtConfig({
         'Content-Security-Policy': 'frame-ancestors \'self\'; base-uri \'self\'; object-src \'none\'; form-action \'self\'',
       },
     },
+    // Prezzi e piatti si chiedono sempre al server, anche riaprendo una scheda vecchia.
+    '/': { headers: { 'Cache-Control': 'no-store' } },
+    '/menu': { headers: { 'Cache-Control': 'no-store' } },
+    '/admin/**': { headers: { 'Cache-Control': 'no-store' } },
+    '/admin-sw.js': { headers: { 'Cache-Control': 'no-cache' } },
     '/fonts/**': { headers: { 'Cache-Control': 'public, max-age=2592000' } },
   },
   compatibilityDate: '2026-12-01',
