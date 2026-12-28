@@ -1,7 +1,7 @@
 import { fontFiles, themeCss } from '#shared/theme'
 import type { PublicMenu } from '#shared/types'
 
-/** Colori e font del cliente, titolo e anteprima per WhatsApp e social. */
+/** Colori, font e icona del cliente, titolo e anteprima per WhatsApp e social. */
 export function useThemeHead(menu: PublicMenu, page?: string) {
   const { restaurant, theme } = menu
   const title = page ? `${page} · ${restaurant.name}` : restaurant.name
@@ -12,7 +12,11 @@ export function useThemeHead(menu: PublicMenu, page?: string) {
   useHead({
     title,
     style: [{ key: 'theme', innerHTML: themeCss(theme) }],
-    link: fonts.map(href => ({ rel: 'preload', as: 'font', type: 'font/woff2', href, crossorigin: 'anonymous' as const })),
+    link: [
+      { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/icona/48.png' },
+      { rel: 'apple-touch-icon', href: '/icona/180.png' },
+      ...fonts.map(href => ({ rel: 'preload' as const, as: 'font' as const, type: 'font/woff2', href, crossorigin: 'anonymous' as const })),
+    ],
     meta: [{ name: 'theme-color', content: theme.colors.background }],
   })
   useSeoMeta({
