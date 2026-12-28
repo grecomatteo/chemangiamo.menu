@@ -4,7 +4,6 @@ import { formatPrice } from '#shared/price'
 import type { MenuItem, PublicMenu } from '#shared/types'
 import ItemCard from './ItemCard.vue'
 import ItemSheet from './ItemSheet.vue'
-import { searchSections } from './search'
 import './vetrina.css'
 
 const { menu } = defineProps<{ menu: PublicMenu }>()

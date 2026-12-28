@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { searchSections } from '../app/templates/vetrina/search'
+import { searchSections } from '../app/utils/searchSections'
 import type { MenuItem, MenuSection } from '../shared/types'
 
 const item = (name: string, description = ''): MenuItem =>
