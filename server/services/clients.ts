@@ -176,16 +176,21 @@ export async function setStatus(db: Db, slug: string, status: 'bozza' | 'pubblic
   if (!rows.length) throw new ClientError(`Il cliente "${slug}" non esiste`)
 }
 
-/** Crea l'accesso all'admin o, se l'email c'è già, ne cambia la password. Restituisce la password da consegnare. */
-export async function grantAccess(db: Db, slug: string, email: string): Promise<string> {
+/**
+ * Crea l'accesso all'admin di un ristorante, o a tutti se `slug` è null (operatore).
+ * Se l'email c'è già ne cambia la password. Restituisce la password da consegnare.
+ */
+export async function grantAccess(db: Db, slug: string | null, email: string): Promise<string> {
   const address = z.email('Email non valida').safeParse(email.trim().toLowerCase())
   if (!address.success) throw new ClientError('Email non valida')
-  const [restaurant] = await db.select({ id: restaurants.id }).from(restaurants).where(eq(restaurants.slug, slug))
-  if (!restaurant) throw new ClientError(`Il cliente "${slug}" non esiste`)
+  const [restaurant] = slug === null
+    ? []
+    : await db.select({ id: restaurants.id }).from(restaurants).where(eq(restaurants.slug, slug))
+  if (slug !== null && !restaurant) throw new ClientError(`Il cliente "${slug}" non esiste`)
   const password = generatePassword()
   const passwordHash = await hashPassword(password)
   const [user] = await db.insert(users)
-    .values({ restaurantId: restaurant.id, email: address.data, passwordHash })
+    .values({ restaurantId: restaurant?.id ?? null, email: address.data, passwordHash })
     .onConflictDoUpdate({ target: [users.restaurantId, users.email], set: { passwordHash } })
     .returning({ id: users.id })
   await db.delete(sessions).where(eq(sessions.userId, user!.id))

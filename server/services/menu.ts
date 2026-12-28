@@ -1,5 +1,5 @@
 import { and, count, eq, max } from 'drizzle-orm'
-import type { ItemInput, RestaurantInput, SectionInput } from '../../shared/schemas'
+import type { ImportInput, ItemInput, RestaurantInput, SectionInput } from '../../shared/schemas'
 import type { Db } from '../db/client'
 import { items, photos, restaurants, sections } from '../db/schema'
 
@@ -111,4 +111,33 @@ export async function updateRestaurant(db: Db, restaurantId: string, input: Rest
   await requirePhoto(db, restaurantId, input.logoId)
   await requirePhoto(db, restaurantId, input.coverId)
   await db.update(restaurants).set(input).where(eq(restaurants.id, restaurantId))
+}
+
+/**
+ * Aggiunge molti piatti in una volta. Una sezione con lo stesso nome viene completata, non duplicata.
+ * Gli allergeni restano "non indicati": nel testo incollato non si possono dedurre.
+ */
+export async function importMenu(db: Db, restaurantId: string, input: ImportInput): Promise<number> {
+  return db.transaction(async (tx) => {
+    // Due importazioni insieme aspettano il loro turno, così non creano sezioni doppie.
+    await tx.select({ id: restaurants.id }).from(restaurants).where(eq(restaurants.id, restaurantId)).for('update')
+    const existing = await tx.select({ id: sections.id, name: sections.name }).from(sections).where(eq(sections.restaurantId, restaurantId))
+    const byName = new Map(existing.map(section => [section.name.toLowerCase(), section.id]))
+    const [stats] = await tx.select({ count: count() }).from(items).where(eq(items.restaurantId, restaurantId))
+    const added = input.sections.reduce((sum, section) => sum + section.items.length, 0)
+    if (stats!.count + added > MAX_ITEMS) throw new LimitReached(`Massimo ${MAX_ITEMS} piatti`)
+    for (const section of input.sections) {
+      const key = section.name.toLowerCase()
+      const sectionId = byName.get(key) ?? await createSection(tx, restaurantId, { name: section.name, description: '', visible: true })
+      byName.set(key, sectionId)
+      const start = await nextItemPosition(tx, sectionId)
+      if (section.items.length) {
+        await tx.insert(items).values(section.items.map((item, i) => ({
+          restaurantId, sectionId, position: start + i, name: item.name, description: item.description,
+          prices: item.cents === null ? [] : [{ label: '', cents: item.cents }], allergens: null, tags: [],
+        })))
+      }
+    }
+    return added
+  })
 }

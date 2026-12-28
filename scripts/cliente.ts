@@ -13,6 +13,7 @@ const HELP = `Uso: npm run cliente -- <comando>
   controlla <nome>          controlla clienti/<nome>/cliente.json senza salvare nulla
   crea <nome>               crea il cliente in bozza
   accesso <nome> <email>    crea le credenziali dell'admin, o cambia la password
+  operatore <email>         crea il nostro accesso, valido nell'admin di tutti i clienti
   pubblica <nome>           mette online il menu
   sospendi <nome>           spegne menu e admin, senza cancellare nulla
   aspetto <nome>            riporta sul sito template, colori e font della scheda
@@ -32,6 +33,10 @@ async function run(db: Db, command: string, slug: string, email?: string): Promi
       if (!email) throw new ClientError(HELP)
       const password = await grantAccess(db, slug, email)
       return `Accesso pronto per ${email}\nPassword: ${password}\nNon verrà mostrata di nuovo.`
+    }
+    case 'operatore': {
+      const password = await grantAccess(db, null, slug)
+      return `Accesso operatore pronto per ${slug}\nPassword: ${password}\nNon verrà mostrata di nuovo.`
     }
     case 'pubblica':
       await setStatus(db, slug, 'pubblicato')

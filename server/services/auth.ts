@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto'
-import { and, eq, gt, lt, ne } from 'drizzle-orm'
+import { and, eq, gt, isNull, lt, ne, or } from 'drizzle-orm'
 import type { Db } from '../db/client'
 import { sessions, users } from '../db/schema'
 import { hashPassword, verifyPassword } from './passwords'
@@ -11,26 +11,34 @@ const expiry = () => new Date(Date.now() + SESSION_DAYS * DAY)
 
 export interface SessionUser { id: string, email: string }
 
+/** Chi può entrare qui: gli utenti di questo ristorante e i nostri operatori. */
+const allowedIn = (restaurantId: string) => or(eq(users.restaurantId, restaurantId), isNull(users.restaurantId))
+
 let decoy: Promise<string> | undefined
 
 /** Restituisce il token da mettere nel cookie, o null se email o password non vanno bene per questo ristorante. */
 export async function logIn(db: Db, restaurantId: string, email: string, password: string): Promise<string | null> {
-  const [user] = await db.select().from(users).where(and(eq(users.restaurantId, restaurantId), eq(users.email, email)))
+  // Due righe solo se la stessa email è sia operatore sia utente del ristorante.
+  const candidates = await db.select().from(users).where(and(allowedIn(restaurantId), eq(users.email, email)))
   // Stesso tempo di risposta anche se l'email non esiste, per non rivelare quali sono registrate.
-  const stored = user?.passwordHash ?? await (decoy ??= hashPassword(randomBytes(16).toString('hex')))
-  if (!await verifyPassword(password, stored) || !user) return null
+  if (!candidates.length) await verifyPassword(password, await (decoy ??= hashPassword(randomBytes(16).toString('hex'))))
+  let user: typeof candidates[number] | undefined
+  for (const candidate of candidates) {
+    if (await verifyPassword(password, candidate.passwordHash)) user ??= candidate
+  }
+  if (!user) return null
   await db.delete(sessions).where(lt(sessions.expiresAt, new Date()))
   const token = randomBytes(32).toString('base64url')
   await db.insert(sessions).values({ tokenHash: hashToken(token), userId: user.id, expiresAt: expiry() })
   return token
 }
 
-/** L'utente della sessione, solo se appartiene al ristorante di questo sottodominio. */
+/** L'utente della sessione, solo se può entrare nel ristorante di questo sottodominio. */
 export async function findSession(db: Db, restaurantId: string, token: string): Promise<SessionUser | null> {
   const tokenHash = hashToken(token)
   const [row] = await db.select({ id: users.id, email: users.email, expiresAt: sessions.expiresAt })
     .from(sessions).innerJoin(users, eq(users.id, sessions.userId))
-    .where(and(eq(sessions.tokenHash, tokenHash), eq(users.restaurantId, restaurantId), gt(sessions.expiresAt, new Date())))
+    .where(and(eq(sessions.tokenHash, tokenHash), allowedIn(restaurantId), gt(sessions.expiresAt, new Date())))
   if (!row) return null
   // Chi usa l'admin ogni tanto resta collegato: la scadenza si sposta in avanti a metà strada.
   if (row.expiresAt.getTime() - Date.now() < SESSION_DAYS * DAY / 2) {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhArrowSquareOut, PhCaretDown, PhCaretUp, PhPencilSimple, PhPlus } from '@phosphor-icons/vue'
+import { PhArrowSquareOut, PhCaretDown, PhCaretUp, PhClipboardText, PhPencilSimple, PhPlus } from '@phosphor-icons/vue'
 import type { AdminSection } from '#shared/types'
 
 definePageMeta({ layout: 'admin', middleware: 'admin' })
@@ -93,7 +93,10 @@ async function moveSection(from: number, to: number) {
       <NuxtLink v-if="!search" :to="`/admin/piatto/nuovo?sezione=${section.id}`" class="add"><PhPlus :size="18" weight="bold" aria-hidden="true" />Aggiungi piatto</NuxtLink>
     </section>
 
-    <button v-if="!search" type="button" class="btn" @click="edit()"><PhPlus :size="18" aria-hidden="true" />Nuova sezione</button>
+    <div v-if="!search" class="bottom">
+      <button type="button" class="btn" @click="edit()"><PhPlus :size="18" aria-hidden="true" />Nuova sezione</button>
+      <NuxtLink to="/admin/importa" class="btn"><PhClipboardText :size="18" aria-hidden="true" />Incolla un menu intero</NuxtLink>
+    </div>
 
     <AdminDialog v-model="dialogOpen" :title="form.id ? 'Modifica sezione' : 'Nuova sezione'">
       <form v-if="!confirming" class="form" @submit.prevent="save">
@@ -127,7 +130,7 @@ async function moveSection(from: number, to: number) {
 
 <style scoped>
 .page { display: grid; gap: 20px; }
-.page > .btn { justify-self: start; }
+.bottom { display: flex; flex-wrap: wrap; gap: 8px; }
 header { display: flex; justify-content: space-between; align-items: center; }
 section { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .head { display: flex; align-items: center; padding: 6px 6px 6px 16px; }

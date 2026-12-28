@@ -9,7 +9,7 @@ import { items, photos, sessions, users } from '../server/db/schema'
 import { changePassword, findSession, logIn, logOut } from '../server/services/auth'
 import { createClient, grantAccess } from '../server/services/clients'
 import { Limiter } from '../server/services/limiter'
-import { createItem, createSection, deleteItem, deleteSection, orderItems, orderSections, setSoldOut, updateItem, updateRestaurant, updateSection } from '../server/services/menu'
+import { createItem, createSection, deleteItem, deleteSection, importMenu, orderItems, orderSections, setSoldOut, updateItem, updateRestaurant, updateSection } from '../server/services/menu'
 import { cleanPhotos, InvalidPhoto, savePhoto } from '../server/services/photos'
 import { findRestaurant, loadSections, publicMenu, restaurantProfile } from '../server/services/restaurants'
 import { testDb } from './db'
@@ -87,6 +87,19 @@ describe('menu', () => {
   })
 })
 
+describe('importazione', () => {
+  it('completa le sezioni esistenti e non indica allergeni', async () => {
+    const { db } = ctx
+    const before = await loadSections(db, mine.id)
+    const dish = { name: 'Nuovo', description: '', cents: 500 }
+    expect(await importMenu(db, mine.id, { sections: [{ name: 'fritti', items: [dish] }, { name: 'Dolci', items: [dish, dish] }] })).toBe(3)
+    const after = await loadSections(db, mine.id)
+    expect(after).toHaveLength(before.length + 1)
+    expect(after[0]!.items.at(-1)).toMatchObject({ name: 'Nuovo', prices: [{ label: '', cents: 500 }], allergens: null })
+    expect(after.at(-1)!.items).toHaveLength(2)
+  })
+})
+
 describe('foto', () => {
   it('toglie i metadati, rifiuta ciò che non è una foto e pulisce quelle non usate', async () => {
     const { db, dataDir } = ctx
@@ -133,6 +146,22 @@ describe('accesso', () => {
     // Una nuova password data da noi chiude tutte le sessioni.
     const token = (await logIn(db, mine.id, EMAIL, 'una-password-nuova'))!
     await grantAccess(db, 'mio', EMAIL)
+    expect(await findSession(db, mine.id, token)).toBeNull()
+  })
+
+  it('un operatore entra in ogni ristorante, un ristoratore no', async () => {
+    const { db } = ctx
+    // Stessa email anche come utente di un ristorante: le due password restano separate.
+    const operator = await grantAccess(db, null, EMAIL)
+    const own = await grantAccess(db, 'mio', EMAIL)
+    const token = (await logIn(db, other.id, EMAIL, operator))!
+    expect(await findSession(db, other.id, token)).not.toBeNull()
+    expect(await findSession(db, mine.id, token)).not.toBeNull()
+    expect(await logIn(db, other.id, EMAIL, own)).toBeNull()
+    const ownToken = (await logIn(db, mine.id, EMAIL, own))!
+    expect(await findSession(db, other.id, ownToken)).toBeNull()
+    expect(await grantAccess(db, null, EMAIL)).not.toBe(operator)
+    expect(await db.select().from(users).where(eq(users.email, EMAIL))).toHaveLength(3)
     expect(await findSession(db, mine.id, token)).toBeNull()
   })
 

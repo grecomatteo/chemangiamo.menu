@@ -45,6 +45,8 @@ Crea `clienti/<nome>/cliente.json`. L'esempio più semplice è `clienti/demo-ost
 - **Piatto:** `name`, e se servono `description`, `price` oppure `prices`, `allergens`, `tags`, `photo`. I valori ammessi sono in `shared/allergens.ts`. `[]` significa "nessun allergene".
 - **Foto:** JPG, PNG o WebP dentro la cartella del cliente, meglio sotto i 2000 px.
 
+**Scorciatoia:** lascia `"sections": []`, crea il cliente ed entra in `/admin`. Con **Incolla un menu intero** si inseriscono categorie, piatti e prezzi copiandoli da un PDF o da Word. Le foto si aggiungono dopo, da noi o dal ristoratore.
+
 ## 3. Prova sul computer
 
 ```sh
@@ -56,6 +58,8 @@ npm run cliente -- crea <nome>
 Apri `http://<nome>.localhost:3000` e guardalo a 320, 390 e 1440 px.
 
 ## 4. Metti online
+
+La prima volta crea il tuo accesso, valido nell'admin di tutti i clienti: `docker compose exec app cliente operatore <la tua email>`.
 
 Unisci la cartella in `main`, aspetta che GitHub abbia costruito l'immagine, poi sulla VPS:
 
