@@ -12,6 +12,7 @@ const tabs = [
   { to: '/admin/account', label: 'Account', icon: PhUser },
 ]
 const isActive = (to: string) => to === '/admin' ? route.path === to || /^\/admin\/(piatto|importa)/.test(route.path) : route.path === to
+useBrandHead()
 useHead({ title: () => data.value ? `Gestione · ${data.value.restaurant.name}` : 'Gestione', meta: [{ name: 'robots', content: 'noindex' }] })
 </script>
 
