@@ -1,0 +1,59 @@
+# Produzione sulla VPS. Guida: docs/vps.md
+# Nessuna porta aperta: si entra solo dal tunnel Cloudflare, quindi non disturba gli altri servizi.
+name: chemangiamo
+
+services:
+  app:
+    image: ghcr.io/grecomatteo/chemangiamo.menu:latest
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      NUXT_ROOT_DOMAIN: ${ROOT_DOMAIN:-chemangiamo.menu}
+      NUXT_DATABASE_URL: postgres://menu:${DB_PASSWORD:?manca DB_PASSWORD in .env}@db:5432/menu
+    volumes:
+      - dati:/dati
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: menu
+      POSTGRES_DB: menu
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?manca DB_PASSWORD in .env}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U menu -d menu"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?manca TUNNEL_TOKEN in .env}
+    depends_on: [app]
+
+  # Ogni notte salva database e foto nella cartella ./backup, e tiene gli ultimi 14 database.
+  backup:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGHOST: db
+      PGUSER: menu
+      PGDATABASE: menu
+      PGPASSWORD: ${DB_PASSWORD:?manca DB_PASSWORD in .env}
+    volumes:
+      - ./backup:/backup
+      - dati:/dati:ro
+      - ./backup.sh:/backup.sh:ro
+    entrypoint: ["sh", "-c", "while true; do sh /backup.sh; sleep 86400; done"]
+
+volumes:
+  database:
+  dati:

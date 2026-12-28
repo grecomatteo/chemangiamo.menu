@@ -1,0 +1,42 @@
+/* Design system dell'admin. Le schermate usano queste variabili e queste classi. */
+@font-face { font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+.admin {
+  --ink: #17191b; --muted: #5c6266; --line: #dcdfe0; --field-line: #878d91; --page: #f3f4f4; --surface: #fff;
+  --ok: #1a7446; --danger: #b3261e; --warn-bg: #fdf0cf; --warn-ink: #5e4300;
+  --tabs: calc(60px + env(safe-area-inset-bottom));
+  min-height: 100dvh; background: var(--page); color: var(--ink); font-family: "Hanken Grotesk", system-ui, sans-serif;
+}
+.admin :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.admin h1 { font-size: 1.625rem; font-weight: 700; letter-spacing: -.01em; }
+.admin h2 { font-size: 1.1875rem; font-weight: 700; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--field-line); border-radius: 8px; background: var(--surface); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.btn:hover { background: #f0f1f1; }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn.primary:hover { background: #303438; }
+.btn.danger { color: var(--danger); border-color: currentcolor; }
+.btn.quiet { border-color: transparent; background: none; }
+.btn.quiet:hover { background: #e7e9e9; }
+.icon-btn { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 8px; background: none; color: var(--muted); }
+.icon-btn:hover { background: #e7e9e9; color: var(--ink); }
+
+.field { display: grid; gap: 6px; }
+.field > label, .legend { font-weight: 600; font-size: .9375rem; padding: 0; }
+.input { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--field-line); border-radius: 8px; background: var(--surface); font-size: 1rem; }
+textarea.input { min-height: 92px; resize: vertical; line-height: 1.45; }
+.hint { font-size: .875rem; color: var(--muted); }
+.error { font-size: .9375rem; color: var(--danger); font-weight: 550; }
+.notice { padding: 12px 14px; border-radius: 8px; background: var(--warn-bg); color: var(--warn-ink); font-size: .9375rem; }
+.form { display: grid; gap: 22px; }
+.form fieldset { border: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
+
+.savebar { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 12px; align-items: center; padding: 12px 0; background: var(--page); border-top: 1px solid var(--line); }
+.savebar .btn.primary { flex: 1; }
+.has-tabs .savebar { bottom: var(--tabs); }
+@media (min-width: 900px) {
+  .has-tabs .savebar { bottom: 0; }
+  .savebar .btn.primary { flex: none; min-width: 180px; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

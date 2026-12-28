@@ -1,0 +1,10 @@
+.git
+.github
+.nuxt
+.output
+.dati
+.env*
+node_modules
+deploy
+docs
+tests
