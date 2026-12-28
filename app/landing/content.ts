@@ -2,10 +2,80 @@
 
 /** Prezzi inventati: da sostituire prima di andare online, poi `samplePrices` diventa false. */
 export const samplePrices = true
-export const plans = [
-  { name: 'Assaggio', price: '15', text: 'Copertina, menu e QR code. I piatti li carichi tu.' },
-  { name: 'Degustazione', price: '29', text: 'I piatti li carichiamo noi. Colori e caratteri sono quelli del tuo locale.' },
-  { name: 'Alla carta', price: '49', text: 'Un aspetto disegnato da zero, partendo dal tuo logo e dalle tue foto.' },
+/**
+ * Cosa comprende ogni pacchetto. Solo voci vere: chi paga deve trovare quello che legge.
+ * Se cambia il servizio cambia l'elenco, e viceversa: chi prepara un cliente segue docs/nuovo-cliente.md.
+ */
+export const plans: { name: string, price: string, text: string, includes?: string, groups: { title?: string, items: string[] }[] }[] = [
+  {
+    name: 'Assaggio', price: '15', text: 'Il menu digitale completo. I piatti li carichi tu, anche dal telefono.',
+    groups: [
+      { title: 'Per chi si siede', items: [
+        'Si apre dal QR code, senza scaricare app',
+        'Copertina con foto, logo e nome del locale',
+        'Una foto per ogni piatto',
+        'Descrizione e ingredienti',
+        'Più formati e prezzi, come calice e bottiglia',
+        'I 14 allergeni di legge, piatto per piatto',
+        'Piatti vegetariani, vegani e piccanti segnalati',
+        'Ricerca per piatto o ingrediente',
+        'Coperto e note scritti in chiaro',
+        'Indirizzo sulla mappa, orari e Instagram',
+        'Telefono da toccare per chiamare',
+        'Nessun banner sui cookie da chiudere',
+      ] },
+      { title: 'Per te in cucina e in sala', items: [
+        'Prezzi da cambiare in pochi secondi',
+        'Piatto esaurito con un tocco',
+        'Piatti di stagione da nascondere e rimettere',
+        'Ordine dei piatti da spostare con il dito',
+        'Foto scattate e caricate dal telefono',
+        'Menu intero incollato da Word o da un PDF',
+        'Tutti i piatti e le categorie che ti servono',
+        'Gestione dal telefono, dal tablet e dal computer',
+        'Icona del tuo locale sulla schermata Home',
+      ] },
+      { title: 'Compreso nel prezzo', items: [
+        'Indirizzo con il tuo nome: iltuolocale.chemangiamo.menu',
+        'QR code pronto da stampare, anche per il tipografo',
+        'Il QR code resta lo stesso anche se cambi il menu',
+        'Foto e nome del locale quando mandi il link su WhatsApp',
+        'Menu che Google può trovare e mostrare',
+        'Spazio online, aggiornamenti e connessione protetta',
+        'Copia di sicurezza ogni giorno',
+        'Fascia Che Mangiamo in fondo al menu',
+      ] },
+    ],
+  },
+  {
+    name: 'Degustazione', price: '29', text: 'Ci mandi il menu e te lo consegniamo pronto, con i colori del tuo locale.', includes: 'Tutto Assaggio, più:',
+    groups: [{ items: [
+      'Carichiamo noi piatti, descrizioni e prezzi',
+      'Inseriamo noi gli allergeni che ci indichi',
+      'Mettiamo le tue foto al piatto giusto',
+      'Sistemiamo noi logo e copertina',
+      'I colori del tuo locale, controllati perché si leggano bene',
+      'Caratteri scelti per il tuo stile',
+      'Due stili tra cui scegliere, Vetrina e Storie',
+      'Con Storie i piatti scorrono a tutto schermo, come i video sui social',
+      'Lo proviamo noi su telefono e computer',
+      'Lo guardi e lo approvi prima che vada online',
+      'Installiamo la gestione sul tuo telefono e la proviamo insieme',
+      'Al posto della fascia, solo una piccola firma',
+    ] }],
+  },
+  {
+    name: 'Alla carta', price: '49', text: 'Un menu disegnato da zero, partendo dal tuo logo e dalle tue foto.', includes: 'Tutto Degustazione, più:',
+    groups: [{ items: [
+      'Grafica solo tua, che nessun altro locale usa',
+      'Copertina disegnata sulla tua foto e sul tuo logo',
+      'Impaginazione pensata per i tuoi piatti',
+      'Decidiamo insieme quali piatti mettere in evidenza',
+      'Il carattere del tuo marchio, se hai la licenza per il web',
+      'Movimenti e dettagli disegnati apposta',
+      'Resta tuo: se cambiamo lo stile degli altri menu, il tuo non si muove',
+    ] }],
+  },
 ]
 
 /**

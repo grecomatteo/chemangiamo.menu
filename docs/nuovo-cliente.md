@@ -2,6 +2,19 @@
 
 Non serve scrivere codice. Il nome della cartella diventa il sottodominio: minuscole, numeri e trattini, per esempio `da-gino`.
 
+## I tre pacchetti
+
+L'elenco completo, quello che legge il cliente, è in `plans` dentro `app/landing/content.ts`. Va rispettato voce per voce: se una promessa cambia, si aggiorna anche lì.
+
+| | Assaggio | Degustazione | Alla carta |
+| --- | --- | --- | --- |
+| Piatti, allergeni e foto | Li carica il ristoratore, con **Incolla un menu intero** | Li carichiamo noi | Li carichiamo noi |
+| Template | `vetrina` | `vetrina` o `storie`, a scelta sua | Copia dedicata, disegnata per lui |
+| Colori e font | Una combinazione pronta | Quelli del locale | Quelli del locale, anche con il suo font |
+| Prova dell'admin insieme | No | Sì | Sì |
+
+Il template `base` non ha la ricerca, promessa in tutti i pacchetti: non si usa per i clienti.
+
 ## 1. Raccogli il materiale
 
 Logo, colori e font del marchio, una foto del locale, menu con prezzi, allergeni, orari, indirizzo, telefono, Instagram. Se manca qualcosa, lascialo fuori: foto e dettagli si aggiungono dopo dall'admin. **Gli allergeni non si deducono dagli ingredienti:** li indica il ristoratore. Se mancano, ometti il campo.
