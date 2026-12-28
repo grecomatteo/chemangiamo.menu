@@ -1,12 +1,16 @@
 /** Tutto ciò che cambia spesso nella landing: prezzi, clienti, passi e domande. */
 
+/** Diventa true il giorno del lancio: da quel momento Google e le AI possono mostrare il sito. Cosa serve prima: docs/piano.md. */
+export const launched = false
+
 /** Prezzi inventati: da sostituire prima di andare online, poi `samplePrices` diventa false. */
 export const samplePrices = true
+export interface Plan { name: string, price: string, text: string, includes?: string, groups: { title?: string, items: string[] }[] }
 /**
  * Cosa comprende ogni pacchetto. Solo voci vere: chi paga deve trovare quello che legge.
  * Se cambia il servizio cambia l'elenco, e viceversa: chi prepara un cliente segue docs/nuovo-cliente.md.
  */
-export const plans: { name: string, price: string, text: string, includes?: string, groups: { title?: string, items: string[] }[] }[] = [
+export const plans: Plan[] = [
   {
     name: 'Assaggio', price: '15', text: 'Il menu digitale completo. I piatti li carichi tu, anche dal telefono.',
     groups: [
@@ -105,8 +109,17 @@ export const steps = [
   { title: 'Metti il QR sui tavoli', text: 'Da lì in poi lo aggiorni quando vuoi.' },
 ]
 
+/** Le domande che i ristoratori cercano davvero. La prima frase risponde da sola, così si può citare. */
+const [taste, tasting, custom] = plans as [Plan, Plan, Plan]
 export const faqs = [
+  { question: 'Che cos’è un menu digitale?', answer: 'È il menu del ristorante in una pagina web. Chi si siede inquadra il QR code sul tavolo e legge piatti, prezzi e allergeni sul telefono.' },
   { question: 'Serve scaricare un’app?', answer: 'No. I clienti inquadrano il QR code e il menu si apre nel browser.' },
+  { question: 'Quanto costa un menu digitale?', answer: `Da noi parte da ${taste.price} € al mese con ${taste.name}, dove i piatti li carichi tu. ${tasting.name} costa ${tasting.price} € al mese e li carichiamo noi. ${custom.name} costa ${custom.price} € al mese, con un aspetto disegnato da zero.` },
+  { question: 'Che differenza c’è con un PDF dietro un QR code?', answer: 'Un PDF sul telefono va ingrandito con le dita e rifatto a ogni modifica. Il nostro menu è già a misura di telefono, ha la ricerca e si corregge in pochi secondi.' },
+  { question: 'Chi carica i piatti?', answer: `Con ${taste.name} li carichi tu, anche incollando il testo da Word o da un PDF. Con ${tasting.name} e ${custom.name} li carichiamo noi.` },
+  { question: 'Gli allergeni vanno indicati anche nel menu digitale?', answer: 'Sì. Il regolamento europeo 1169/2011 chiede di informare i clienti sui 14 allergeni. Nel menu li segni piatto per piatto, e dove mancano compare l’invito a chiedere al personale.' },
+  { question: 'Posso eliminare il menu di carta?', answer: 'Ti consigliamo di no. Anche chi non usa lo smartphone deve poter leggere piatti e prezzi, quindi tieni qualche copia di carta o una lavagna.' },
+  { question: 'Il menu si trova anche su Google?', answer: 'Google può leggerlo, perché ha un indirizzo suo con il nome del locale, i piatti e i prezzi. Quando mostrarlo e in che posizione lo decide Google.' },
   { question: 'Si può ordinare dal menu?', answer: 'Per ora no. Il menu si consulta, gli ordini li prende la sala.' },
   { question: 'Non ho foto dei piatti. È un problema?', answer: 'No. Zerbinotti, tra gli esempi, ha solo quella di copertina. Le altre le aggiungi quando le hai.' },
   { question: 'Se cambio un prezzo devo ristampare il QR code?', answer: 'No, il codice resta quello. Porta sempre al menu aggiornato.' },

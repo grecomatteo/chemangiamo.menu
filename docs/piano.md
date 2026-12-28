@@ -25,5 +25,16 @@
 
 - Prezzi veri in `app/landing/content.ts` (oggi sono inventati), poi `samplePrices` a `false`.
 - Modulo di contatto collegato: oggi controlla i campi ma non spedisce nulla. Servono il recapito di chi riceve le richieste e l'informativa privacy.
-- Togliere `noindex` da `app/composables/useLandingHead.ts` e aggiungere i dati legali in fondo alla pagina.
+- Dati legali in fondo alla pagina, poi `launched` a `true` in `app/landing/content.ts`: toglie `noindex` e accende la sitemap.
 - Clienti veri, con il loro consenso, in `app/landing/content.ts` (oggi sono inventati), poi `sampleClients` a `false`. Compaiono nella fascia, negli esempi e in `/clienti`. Le schermate in `public/landing` sono fatte a 390 × 844 dai template veri; le foto vengono da Unsplash.
+
+**Il giorno del lancio, per farsi trovare**
+
+La parte nelle pagine è pronta: titoli, descrizioni, indirizzo ufficiale, dati strutturati, `robots.txt`, `sitemap.xml`. Ogni menu pubblicato ha i suoi; bozze e `demo-*` restano nascosti.
+
+1. **Google Search Console:** proprietà di tipo Dominio per `chemangiamo.menu`, verificata da Cloudflare. Copre anche tutti i menu. Poi si invia `https://chemangiamo.menu/sitemap.xml`, e quella di ogni nuovo cliente.
+2. **Bing Webmaster Tools:** si importa da Search Console. Serve anche alle AI che cercano con Bing.
+3. **Cloudflare, traffico delle AI:** la voce Search deve restare consentita, altrimenti ChatGPT e gli altri non leggono il sito.
+4. **Nuovo cliente pubblicato:** il ristoratore mette l'indirizzo del menu nel suo Profilo dell'attività su Google e su Instagram. È il modo più rapido per farlo trovare.
+
+Come cercano i ristoratori: "menu digitale ristorante", "menu QR code ristorante", "quanto costa un menu digitale", "come creare un menu digitale", allergeni, obbligo del menu di carta. Titolo, descrizione e domande frequenti partono da qui. I volumi di ricerca non sono stati misurati: si guardano in Search Console dopo il lancio.

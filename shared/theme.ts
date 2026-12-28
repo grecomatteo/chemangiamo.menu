@@ -1,11 +1,11 @@
-import { z } from 'zod'
-import { FONTS, FONT_KEYS } from './fonts'
+import { FONTS } from './fonts'
+import type { Theme, ThemeFont } from './themeSchema'
+
+export type { Theme, ThemeFont }
 
 /** Nomi dei template. Ogni nome ha una cartella in app/templates e una voce nel registro. */
 export const TEMPLATE_KEYS = ['base', 'vetrina', 'storie'] as const
 export type TemplateKey = (typeof TEMPLATE_KEYS)[number]
-
-const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Usa un colore esadecimale, per esempio #1f3a2d')
 
 function luminance(color: string): number {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -20,30 +20,6 @@ export function contrast(a: string, b: string): number {
   const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y) as [number, number]
   return (high + 0.05) / (low + 0.05)
 }
-
-export const colorsSchema = z.strictObject({
-  background: hex,
-  text: hex,
-  accent: hex,
-}).refine(c => contrast(c.background, c.text) >= 7, {
-  message: 'Testo e sfondo sono troppo simili: il menu si legge male (contrasto minimo 7:1)',
-})
-
-/** Font del cliente già salvato sul server: nome e file in <dati>/font. */
-const customFontSchema = z.strictObject({
-  name: z.string().regex(/^[\p{L}\p{N} -]{1,40}$/u),
-  file: z.string().regex(/^[0-9a-f-]{36}\.woff2$/),
-})
-
-const fontSchema = z.union([z.enum(FONT_KEYS), customFontSchema])
-
-export const themeSchema = z.strictObject({
-  colors: colorsSchema,
-  fonts: z.strictObject({ heading: fontSchema, body: fontSchema }),
-})
-
-export type Theme = z.infer<typeof themeSchema>
-export type ThemeFont = z.infer<typeof fontSchema>
 
 interface FontFile { url: string, weight: string }
 

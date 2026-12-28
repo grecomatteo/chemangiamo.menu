@@ -2,7 +2,9 @@
 import '~/landing/brand.css'
 import { clients, sampleClients } from '~/landing/content'
 
-useLandingHead('I locali che usano Che Mangiamo', 'I ristoranti che usano i menu digitali di Che Mangiamo. Tocca un locale e leggi il suo menu.')
+useLandingHead('Esempi di menu digitali per ristoranti | Che Mangiamo', 'Hamburgerie, pizzerie, osterie, gelaterie: scegli un locale e sfoglia il suo menu digitale, come farebbe chi si siede al tavolo.')
+useSearchData()
+if (sampleClients) useSeoMeta({ robots: 'noindex' })
 // Righe da quattro: ogni riga è un gruppo di pannelli.
 const rows = computed(() => Array.from({ length: Math.ceil(clients.length / 4) }, (_, i) => clients.slice(i * 4, i * 4 + 4)))
 </script>

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { launched, samplePrices } from '../app/landing/content'
 import { fitLine, lineWidth } from '../app/landing/letters'
 import { addressName, signLines, syllables } from '../app/landing/sign'
 
@@ -13,6 +14,10 @@ describe('lettere del marchio', () => {
   it('l’altezza della riga non cambia con i pesi', () => {
     expect(fitLine('MENU', 0.2, [3, 1, 1, 1]).height).toBe(fitLine('MENU', 0.2).height)
   })
+})
+
+it('non si va online con i prezzi di esempio', () => {
+  expect(launched && samplePrices).toBe(false)
 })
 
 describe('insegna', () => {

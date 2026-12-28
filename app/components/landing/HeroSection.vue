@@ -31,8 +31,8 @@ onBeforeUnmount(() => stop?.())
       </div>
     </div>
     <div ref="phone" class="phone" role="img" aria-label="Il menu di Panmatto, un’hamburgeria di esempio, aperto sul telefono">
-      <img src="/landing/scorri-testata.webp" width="600" height="218" alt="" fetchpriority="high">
-      <div class="view"><img ref="dishes" src="/landing/scorri-piatti.webp" width="600" height="2692" alt=""></div>
+      <img src="/landing/scorri-testata.webp" width="600" height="218" alt="">
+      <div class="view"><img ref="dishes" src="/landing/scorri-piatti.webp" width="600" height="2692" alt="" fetchpriority="high"></div>
     </div>
   </div>
 </template>

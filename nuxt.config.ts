@@ -30,6 +30,7 @@ export default defineNuxtConfig({
     '/menu': { headers: { 'Cache-Control': 'no-store' } },
     '/admin/**': { headers: { 'Cache-Control': 'no-store' } },
     '/admin-sw.js': { headers: { 'Cache-Control': 'no-cache' } },
+    '/landing/**': { headers: { 'Cache-Control': 'public, max-age=604800' } },
     '/fonts/**': { headers: { 'Cache-Control': 'public, max-age=2592000' } },
   },
   // Il server legge i font per scrivere il nome dei locali nell'anteprima dei link.
