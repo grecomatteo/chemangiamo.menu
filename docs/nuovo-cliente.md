@@ -41,7 +41,7 @@ Crea `clienti/<nome>/cliente.json`. L'esempio più semplice è `clienti/demo-ost
 - **Obbligatori:** `name`, `template`, `theme`, `sections` (anche vuoto, `[]`).
 - **Template:** i nomi in `TEMPLATE_KEYS`, in `shared/theme.ts`.
 - **Colori:** testo e sfondo devono avere contrasto almeno 7:1. L'accento può essere qualsiasi colore del marchio.
-- **Font:** un nome da `shared/fonts.ts`, oppure il font del cliente: metti il `.woff2` in `clienti/<nome>/font/` e scrivi `{ "name": "Nome Font", "file": "font/nome.woff2" }`. Solo con licenza web; se manca, scegli il più simile in elenco.
+- **Font:** si parte da quelli del template (guarda la sua demo) e si cambiano solo quando lo dice Matteo. Un nome da `shared/fonts.ts`, oppure il font del cliente: metti il `.woff2` in `clienti/<nome>/font/` e scrivi `{ "name": "Nome Font", "file": "font/nome.woff2" }`. Solo con licenza web; se manca, scegli il più simile in elenco.
 - **Piatto:** `name`, e se servono `description`, `price` oppure `prices`, `allergens`, `tags`, `photo`. I valori ammessi sono in `shared/allergens.ts`. `[]` significa "nessun allergene".
 - **Foto:** JPG, PNG o WebP dentro la cartella del cliente, meglio sotto i 2000 px.
 
@@ -71,6 +71,20 @@ docker compose exec app cliente pubblica <nome>
 ```
 
 `accesso` mostra la password una volta sola. Lo stesso comando ne crea una nuova se il cliente la perde. Finché il menu non è pubblicato si apre con il suo indirizzo, ma Google non lo mostra.
+
+## Demo per una visita a freddo
+
+Prepariamo il menu vero di un locale che non è ancora cliente, per mostrarglielo già pronto.
+
+1. **Fonte.** Parti dalla pagina pubblica del suo menu attuale. Apri tutte le categorie e conta i piatti: devono tornare nella scheda.
+2. **Cartella.** `clienti/demo-<nome>/`. Con il prefisso `demo-` il cliente si crea da solo con `npm run dev`; per aggiornare una demo già creata, cancella `.dati` e riavvia.
+3. **Dati.** Nomi, ingredienti e prezzi come nella fonte, correggendo solo i refusi. I formati dello stesso prodotto diventano un piatto con più `prices`. Un dato mancante o dubbio si lascia fuori e si segnala.
+4. **Allergeni.** Copia solo quelli scritti nella fonte. Se mancano, o contraddicono gli ingredienti, ometti il campo: il menu dirà "non ancora indicati".
+5. **Aspetto.** Colori dal logo. Font del template: si cambiano solo se lo chiede Matteo.
+6. **Foto.** Quelle del locale, se Matteo lo chiede, ridotte a 1200 px in WebP. In una categoria mettile a quasi tutti i piatti o a nessuno: con una sola foto gli altri restano riquadri vuoti. Annota la provenienza in `foto/CREDITI.md`.
+7. **Bozza riconoscibile.** Scrivi "Bozza dimostrativa" in `tagline` e in `note`. Non lanciare `pubblica`: la bozza ha già `noindex`.
+
+**Non va sulla VPS** finché il locale non dà l'ok, anche per foto e logo. Dopo il sì: togli il prefisso `demo-` e le scritte di bozza, fai confermare prezzi e allergeni, poi riprendi dal punto 3.
 
 ## Dopo la consegna
 

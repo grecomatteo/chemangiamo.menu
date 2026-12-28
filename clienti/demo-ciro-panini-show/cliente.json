@@ -1,0 +1,161 @@
+{
+  "name": "Ciro Panini Show",
+  "tagline": "Macelleria e panini. Bozza dimostrativa.",
+  "address": "Via Michele Prisco 12 (SA)",
+  "phone": "+39 320 565 1893",
+  "hours": "Lunedì, martedì e giovedì 17:30 – 23:00\nVenerdì, sabato e domenica 17:30 – 00:00",
+  "note": "Anche panini senza glutine.\nConsegna a domicilio: 2,00 € entro 2 km, poi 1,00 € per ogni km in più. Anche asporto.\nBozza dimostrativa: prezzi, foto e allergeni sono da confermare con il locale.",
+  "logo": "foto/logo.png",
+  "cover": "foto/copertina.webp",
+  "template": "vetrina",
+  "theme": {
+    "colors": {
+      "background": "#fffaf3",
+      "text": "#231f20",
+      "accent": "#ffb55e"
+    },
+    "fonts": {
+      "heading": "poppins",
+      "body": "poppins"
+    }
+  },
+  "sections": [
+    {
+      "name": "Novità",
+      "items": [
+        {"name": "Cotolone Show", "description": "Cotoletta di pollo Penna d'Oro 200 g, patatine, insalata, salsa a scelta.", "price": "8,50", "allergens": ["glutine"], "photo": "foto/cotolone-show.webp"},
+        {"name": "Atomico", "description": "Doppio hamburger di Scottona 240 g, cipolla caramellata, fonduta di rucola, speck, patatine speciali.", "price": "10,00", "allergens": ["glutine", "uova", "latte", "senape", "solfiti"], "photo": "foto/atomico.webp"},
+        {"name": "Maialitos", "description": "Porchetta di produzione propria, provola, pomodorini.", "price": "7,00", "allergens": ["glutine", "latte"], "photo": "foto/maialitos.webp"},
+        {"name": "Americano", "description": "Doppio würstel artigianale, patatine, salsa di maiale e senape.", "price": "6,00", "allergens": ["glutine", "pesce", "soia", "latte", "frutta-a-guscio", "senape"], "photo": "foto/americano.webp"},
+        {"name": "Don Chisciotte", "description": "Maialino Nero, tartufo, salsa andalouse, patate speciali, provola.", "price": "9,00", "allergens": ["glutine", "uova", "soia", "latte", "senape"], "photo": "foto/don-chisciotte.webp"},
+        {"name": "David Croc", "description": "Hamburger di Suino Nero o Scottona, crocchè, crema di noci, cipolla, salsa baconnaise, insalata, grana.", "price": "9,00", "allergens": ["glutine", "uova", "latte", "frutta-a-guscio", "senape"], "photo": "foto/david-croc.webp"},
+        {"name": "Sancio Panza", "description": "Hamburger di Scottona, cacio piastrato, patate al forno, funghi, salsa pepe nero.", "price": "9,00", "allergens": ["glutine", "uova", "latte", "senape"], "photo": "foto/sancio-panza.webp"},
+        {"name": "Rucol Burger", "description": "Doppio hamburger di Scottona 240 g, rucola, grana.", "price": "10,00", "allergens": ["glutine", "latte"], "photo": "foto/rucol-burger.webp"},
+        {"name": "Pancettone", "description": "Pancetta di produzione propria, provola alla piastra e rucola.", "price": "6,00", "allergens": ["glutine", "latte"], "photo": "foto/pancettone.webp"},
+        {"name": "Classico", "description": "Doppio hamburger 240 g, provola, patatine, salsa a scelta.", "price": "10,00", "allergens": ["glutine", "latte"], "photo": "foto/classico.webp"},
+        {"name": "Rosticini", "description": "Carne di pecora o Suino Nero, salse a scelta.", "price": "1,00", "photo": "foto/rosticini.webp"},
+        {"name": "Tagliere misto per 2 persone", "description": "Fritto show, caciocavallo, soppressata di nostra produzione, mortadella di cinghiale alla piastra, speck del Trentino.", "price": "16,00", "photo": "foto/tagliere-misto-per-2-persone.webp"},
+        {"name": "Burger Scottona 300 grammi", "description": "Con contorno e salse a scelta: rucola e grana, patatine rustiche.", "price": "13,00", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "senape", "sesamo", "solfiti", "lupini"], "photo": "foto/burger-scottona-300-grammi.webp"},
+        {"name": "Pulled Pork", "description": "Hamburger 200 g, patate, cipolla croccante, provola sciolta e salsa barbecue.", "price": "11,50", "allergens": ["glutine", "latte"], "photo": "foto/pulled-pork.webp"},
+        {"name": "Panino Imperatore", "description": "Doppio hamburger di Scottona selection 240 g, caciocavallo alla piastra 100 g, crudo di Parma.", "price": "12,00", "allergens": ["glutine", "latte"], "photo": "foto/panino-imperatore.webp"},
+        {"name": "Panciotto", "description": "Doppio hamburger selection 240 g, pancetta affettata al momento, melanzane.", "price": "10,00", "allergens": ["glutine", "solfiti"], "photo": "foto/panciotto.webp"},
+        {"name": "Panino Irpino Show", "description": "Hamburger, caciocavallo, crema di tartufo, pancetta artigianale, patate rustiche.", "price": "10,00", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "senape", "sesamo", "solfiti", "lupini"], "photo": "foto/panino-irpino-show.webp"},
+        {"name": "11 Special", "description": "Hamburger selection 130 g, provola, salsa mexicane, cipolla rossa, pomodoro, salsa cipolla.", "price": "7,50", "allergens": ["glutine", "latte", "solfiti"], "photo": "foto/11-special.webp"},
+        {"name": "Trentino Show", "description": "Speck, crema di tartufo, patate piastrate, cacio alla piastra 100 g.", "price": "7,00", "allergens": ["glutine", "latte"], "photo": "foto/trentino-show.webp"},
+        {"name": "Hulk Show", "description": "Doppio hamburger 240 g di Scottona selection, pancetta, patatine fritte, scamorza, salsa a scelta.", "price": "10,00", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/hulk-show.webp"},
+        {"name": "Rustico Show", "description": "Bistecca di Suino Nero, crema di tartufo, patate piastrate, cacio piastrato, salsa andalouse.", "price": "9,50", "allergens": ["glutine", "uova", "soia", "latte", "senape"], "photo": "foto/rustico-show.webp"},
+        {"name": "Kebab Show", "description": "Kebab di produzione propria, pomodorini, cipolla, patatine dippers, crema show piccante, insalata, yogurt.", "price": "7,00", "allergens": ["glutine", "crostacei", "uova", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/kebab-show.webp"},
+        {"name": "Orto Show", "description": "Scamorza piastrata 100 g, pomodorini, rucola, insalata, salsa. Salsa a scelta tra baconnaise, cipolle e sweet chili: +1,00 €.", "price": "6,00", "allergens": ["glutine", "latte"], "photo": "foto/orto-show.webp"},
+        {"name": "Boscaiolo Show", "description": "Salsiccia di maiale italiano 150 g, provola piastrata, champignon, patate croccanti, piccante.", "price": "8,00", "allergens": ["glutine", "crostacei", "uova", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/boscaiolo-show.webp"},
+        {"name": "Sfizio Show", "description": "Crudo San Daniele, Grana piastrato, patatine twister, insalata, rucola, salsa baconnaise.", "price": "8,50", "allergens": ["glutine", "crostacei", "uova", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/sfizio-show.webp"},
+        {"name": "Light Show", "description": "Tagliata show di pollo e tacchino, pomodorini, rucola, scaglie di Grana.", "price": "6,00", "photo": "foto/light-show.webp"},
+        {"name": "Gigio Show", "description": "Mortadella di cinghiale 100 g, pistacchio, scamorza, cipolla croccante, patate twister.", "price": "7,50", "allergens": ["glutine", "crostacei", "uova", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/gigio-show.webp"},
+        {"name": "Pork Show", "description": "Porchetta artigianale, provola, patatine twister, salsa. Salsa a scelta tra baconnaise, cipolle e sweet chili: +1,00 €.", "price": "7,00", "allergens": ["glutine", "crostacei", "uova", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/pork-show.webp"}
+      ]
+    },
+    {
+      "name": "Fritti & Sfizi",
+      "items": [
+        {"name": "Crocché Show", "description": "Ripieno di prosciutto cotto e provola, farcito con pistacchio, mortadella, rucola, Grana.", "price": "3,00", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/crocche-show.webp"},
+        {"name": "Pulpett ro' Show", "description": "Polpette da 30 g di carne di Scottona, formaggio, paprika, prezzemolo, aglio, aromi naturali. 5 pezzi.", "price": "2,50", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/pulpett-ro-show.webp"},
+        {"name": "Polletto Show", "description": "Pollo fritto, mix di patate speciali e rustiche. 5 pezzi.", "price": "6,00", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/polletto-show.webp"},
+        {"name": "Melanzane Show", "description": "Melanzane, pane, pecorino, provola, patate, uova. 100 g.", "price": "1,50", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/melanzane-show.webp"},
+        {"name": "Bandidos Show", "description": "Pollo, paprika dolce, formaggio, patate schiacciate. 5 pezzi.", "price": "2,50", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/bandidos-show.webp"},
+        {"name": "Crocchettone sasicc e friariell", "description": "Salsiccia con maialino Campania, patate e friarielli. 130 g.", "price": "2,50", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/crocchettone-sasicc-e-friariell.webp"},
+        {"name": "Chele di granchio", "description": "5 pezzi.", "price": "2,50", "photo": "foto/chele-di-granchio.webp"},
+        {"name": "Frittelle", "description": "10 pezzi.", "price": "2,00", "photo": "foto/frittelle.webp"},
+        {"name": "Anelli di cipolla", "description": "5 pezzi.", "price": "1,50", "photo": "foto/anelli-di-cipolla.webp"},
+        {"name": "Patatine fritte", "prices": [{"label": "Piccola", "price": "2,00"}, {"label": "Grande", "price": "3,00"}], "photo": "foto/patatine-fritte.webp"},
+        {"name": "Patate speciali", "description": "A scelta: patate twister, patate pepe e cipolle, patate doppie con buccia, patate sottili.", "prices": [{"label": "Piccola (M)", "price": "2,50"}, {"label": "Media (L)", "price": "3,50"}, {"label": "Grande (XL)", "price": "4,50"}], "photo": "foto/patate-speciali.webp"},
+        {"name": "Crocchettone prosciutto e scamorza", "description": "120 g.", "price": "1,50", "photo": "foto/crocchettone-prosciutto-e-scamorza.webp"},
+        {"name": "Mozzarelline", "description": "4 pezzi.", "price": "1,50", "photo": "foto/mozzarelline.webp"},
+        {"name": "Crocché", "description": "5 pezzi.", "price": "2,00", "photo": "foto/crocche.webp"},
+        {"name": "Sigaro", "price": "2,00", "photo": "foto/sigaro.webp"},
+        {"name": "Stick di gorgonzola", "description": "4 pezzi.", "price": "2,00", "photo": "foto/stick-di-gorgonzola.webp"}
+      ]
+    },
+    {
+      "name": "Panini gourmet",
+      "items": [
+        {"name": "1 Shooww", "description": "Fantasia dello chef: è sempre il numero 1.", "price": "7,00", "photo": "foto/1-shooww.webp"},
+        {"name": "Granata Show", "description": "Salsiccia di Suino Nero 130 g, twister di patate, cheddar, cipolla caramellata, salsa barbecue.", "price": "7,50", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/granata-show.webp"},
+        {"name": "7 Super", "description": "Salsiccia di Suino Nero 130 g a punta di coltello, provola alla piastra, patatine, maionese al pistacchio o scarola brasata.", "price": "8,50", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/7-super.webp"},
+        {"name": "12 Special", "description": "Hamburger di Suino Nero 130 g, crema di noci, caciocavallo alla piastra 100 g, rucola.", "price": "8,50", "allergens": ["glutine", "latte", "frutta-a-guscio"], "photo": "foto/12-special.webp"},
+        {"name": "13 2021", "description": "Hamburger selection 130 g, patatine, maionese, insalata, caciocavallo alla piastra, crudo di Parma.", "price": "9,00", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "sedano", "senape", "solfiti"], "photo": "foto/13-2021.webp"},
+        {"name": "K18 Show", "description": "Bresaola, Grana alla piastra, rucola, crema di noci, glassa di aceto balsamico.", "price": "6,50", "allergens": ["glutine", "latte", "frutta-a-guscio", "solfiti"], "photo": "foto/k18-show.webp"},
+        {"name": "018 Light", "description": "Tagliata di pollo e tacchino show da allevamento italiano, melanzane grigliate dell'orto, cipolla di Tropea, fonduta di formaggio.", "price": "6,50", "allergens": ["glutine", "uova", "latte", "solfiti"], "photo": "foto/018-light.webp"},
+        {"name": "38", "description": "Salsiccia di maiale 130 g, patatine, ketchup, maionese.", "price": "5,50", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "senape", "solfiti"], "photo": "foto/pani-38.webp"},
+        {"name": "60", "description": "Cotoletta, insalata, patatine.", "price": "5,50", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "senape", "solfiti"], "photo": "foto/pani-60.webp"},
+        {"name": "1 Special 2021", "description": "Grana alla piastra, soppressata di nostra produzione, patate twister, salsa baconnaise, insalata.", "price": "8,00", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "senape", "solfiti"], "photo": "foto/1-special-2021.webp"},
+        {"name": "1 Special", "description": "Soppressata di produzione propria, Grana, rucola, insalata.", "price": "7,00", "allergens": ["glutine", "latte", "solfiti"], "photo": "foto/1-special.webp"},
+        {"name": "2 Special", "description": "Tonno, pomodori, Parmigiano alla piastra.", "price": "7,00", "allergens": ["glutine", "pesce", "latte"], "photo": "foto/2-special.webp"},
+        {"name": "7 Special", "description": "Pancetta di maiale arrostita, rucola, scamorza, salsa alla cipolla.", "price": "7,50", "allergens": ["glutine", "uova", "pesce", "soia", "latte", "senape", "solfiti"], "photo": "foto/7-special.webp"},
+        {"name": "15 Special", "description": "Scamorza alla piastra, patatine, peperoni, salsa sweet chili.", "price": "7,50", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "senape", "solfiti"], "photo": "foto/15-special.webp"},
+        {"name": "23", "description": "Hamburger di pollo e tacchino 130 g oppure salsiccia di maiale 130 g, pomodoro, rucola, Parmigiano.", "price": "5,50", "allergens": ["glutine", "latte"], "photo": "foto/pani-23.webp"},
+        {"name": "39", "description": "Salsiccia di maiale 130 g oppure hamburger di pollo e tacchino 130 g, rucola, scamorza.", "price": "5,50", "allergens": ["glutine", "latte"]},
+        {"name": "40", "description": "Salsiccia di maiale 130 g oppure hamburger di pollo e tacchino 130 g, patatine, scamorza.", "price": "5,50", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "senape", "solfiti"], "photo": "foto/pani-40.webp"},
+        {"name": "41", "description": "Salsiccia di maiale 130 g oppure hamburger di pollo e tacchino 130 g, scamorza, insalata.", "price": "5,50", "allergens": ["glutine", "latte"]},
+        {"name": "42", "description": "Salsiccia di maiale 130 g oppure hamburger di pollo e tacchino 130 g, crema di funghi (porcini e pezzi), scamorza.", "price": "5,50", "allergens": ["glutine", "latte"], "photo": "foto/pani-42.webp"},
+        {"name": "44", "description": "Salsiccia di maiale 130 g oppure hamburger di pollo e tacchino 130 g, funghi, scamorza piccante.", "price": "5,50", "allergens": ["glutine", "latte"], "photo": "foto/pani-44.webp"},
+        {"name": "45", "description": "Salsiccia di maiale 130 g oppure hamburger di pollo e tacchino 130 g, broccoli.", "price": "5,50", "allergens": ["glutine"], "photo": "foto/pani-45.webp"},
+        {"name": "47", "description": "Salsiccia di maiale 130 g oppure hamburger di pollo e tacchino 130 g, tartufo, scamorza.", "price": "5,50", "allergens": ["glutine", "uova", "latte"]},
+        {"name": "49", "description": "Salsiccia di maiale 130 g oppure hamburger di pollo e tacchino 130 g, patatine, peperoni, cipolla.", "price": "5,50", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "senape", "solfiti"], "photo": "foto/pani-49.webp"},
+        {"name": "50", "description": "Porchetta di produzione propria 150 g, scamorza, pomodori.", "price": "7,00", "allergens": ["glutine", "latte"]},
+        {"name": "51", "description": "Porchetta di produzione propria 150 g, patatine, scamorza.", "price": "6,50", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "senape", "solfiti"], "photo": "foto/pani-51.webp"},
+        {"name": "53", "description": "Porchetta di produzione propria 150 g, funghi, scamorza piccante.", "price": "6,50", "allergens": ["glutine", "latte"], "photo": "foto/pani-53.webp"}
+      ]
+    },
+    {
+      "name": "Panini double burger",
+      "items": [
+        {"name": "Serie A", "description": "Doppio hamburger Scottona selection 240 g, pancetta, cipolla croccante, salsa andalouse, jalapeño, insalata.", "price": "10,00", "allergens": ["glutine", "uova", "soia", "sedano", "senape", "solfiti"], "photo": "foto/serie-a.webp"},
+        {"name": "2 Super Double", "description": "Doppio hamburger Scottona selection 240 g, crema di noci, speck, Grana, rucola.", "price": "10,00", "allergens": ["glutine", "latte", "frutta-a-guscio"], "photo": "foto/2-super-double.webp"},
+        {"name": "3 Super Double", "description": "Doppio hamburger Scottona selection 240 g, fonduta di formaggio, bacon, rucola.", "price": "10,00", "allergens": ["glutine", "uova", "latte", "solfiti"], "photo": "foto/3-super-double.webp"}
+      ]
+    },
+    {
+      "name": "Hot dog",
+      "items": [
+        {"name": "62", "description": "Panino all'olio lungo, würstel, patatine, ketchup, maionese.", "price": "3,00", "allergens": ["glutine", "crostacei", "uova", "pesce", "arachidi", "soia", "latte", "frutta-a-guscio", "senape", "solfiti"]},
+        {"name": "63", "description": "Panino all'olio lungo, crudo, scamorza.", "price": "3,00", "allergens": ["glutine", "latte"]},
+        {"name": "65", "description": "Panino all'olio lungo, soppressata, scamorza.", "price": "3,00", "allergens": ["glutine", "latte", "solfiti"]}
+      ]
+    },
+    {
+      "name": "Salse e condimenti",
+      "items": [
+        {"name": "Salsa agrodolce a base di cavolo cappuccio", "description": "Senza glutine.", "allergens": ["uova", "pesce", "soia", "latte", "frutta-a-guscio", "senape"], "photo": "foto/salsa-agrodolce-a-base-di-cavolo-cappuccio.webp"},
+        {"name": "Salsa agrodolce piccante", "description": "Con mango e habanero. Senza glutine.", "allergens": ["uova", "pesce", "soia", "latte", "frutta-a-guscio", "senape"], "photo": "foto/salsa-agrodolce-piccante.webp"},
+        {"name": "Salsa barbecue", "description": "Senza glutine.", "allergens": ["uova", "pesce", "soia", "latte", "frutta-a-guscio", "senape"], "photo": "foto/salsa-barbecue.webp"},
+        {"name": "Salsa Show"},
+        {"name": "Salsa con avocado e peperoni", "description": "Senza glutine.", "allergens": ["uova", "pesce", "soia", "latte", "frutta-a-guscio", "senape"], "photo": "foto/salsa-con-avocado-e-peperoni.webp"},
+        {"name": "Salsa senape e miele", "description": "Senza glutine.", "photo": "foto/salsa-senape-e-miele.webp"},
+        {"name": "Salsa remoulade", "description": "Senza glutine.", "allergens": ["uova", "pesce", "soia", "latte", "frutta-a-guscio", "senape", "solfiti"]}
+      ]
+    },
+    {
+      "name": "Bevande",
+      "items": [
+        {"name": "Coca-Cola", "prices": [{"label": "33 cl", "price": "2,00"}, {"label": "1,5 l", "price": "3,00"}]},
+        {"name": "Coca-Cola in vetro", "description": "33 cl.", "price": "2,50"},
+        {"name": "Coca-Cola Zero", "description": "33 cl.", "price": "2,00"},
+        {"name": "Pepsi", "description": "33 cl.", "price": "1,50"},
+        {"name": "Sprite", "description": "33 cl.", "price": "2,00"},
+        {"name": "Estathé pesca o limone", "description": "33 cl.", "price": "2,50"},
+        {"name": "Nastro Azzurro", "prices": [{"label": "33 cl", "price": "2,50"}, {"label": "66 cl", "price": "3,50"}]},
+        {"name": "Peroni", "prices": [{"label": "33 cl", "price": "2,00"}, {"label": "66 cl", "price": "3,00"}]},
+        {"name": "Peroni Gran Riserva", "description": "66 cl.", "price": "4,00"},
+        {"name": "Peroni Limone", "description": "33 cl.", "price": "2,50"},
+        {"name": "Peroni senza glutine", "description": "33 cl.", "price": "2,50"},
+        {"name": "Heineken", "prices": [{"label": "33 cl", "price": "2,50"}, {"label": "66 cl", "price": "3,50"}]},
+        {"name": "Tennent's", "description": "33 cl.", "price": "3,50"},
+        {"name": "Ceres", "description": "33 cl.", "price": "3,50"},
+        {"name": "Beck's", "description": "33 cl.", "price": "2,50"},
+        {"name": "Corona", "description": "33 cl.", "price": "3,00"},
+        {"name": "Birra artigianale", "description": "33 cl.", "price": "4,00"},
+        {"name": "Aglianico", "prices": [{"label": "25 cl", "price": "2,00"}, {"label": "37,5 cl", "price": "3,00"}, {"label": "75 cl", "price": "4,50"}]},
+        {"name": "Vino rosso", "description": "75 cl.", "price": "2,50"}
+      ]
+    }
+  ]
+}
