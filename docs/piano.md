@@ -10,7 +10,7 @@
 - Prima installazione fatta da noi, anche senza foto, che si aggiungono dopo.
 - Pubblicazione sulla VPS con Docker, tunnel Cloudflare e copie di sicurezza.
 
-**Dopo.** Logo e identità, landing con i prezzi, social, menu in più lingue, lettura automatica di un menu in PDF o foto, statistiche, dominio proprio del cliente.
+**Dopo.** Landing con i prezzi, social, menu in più lingue, lettura automatica di un menu in PDF o foto, statistiche, dominio proprio del cliente.
 
 **Fuori per ora.** Ordini al tavolo, prenotazioni, pagamenti.
 

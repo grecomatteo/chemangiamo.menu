@@ -15,3 +15,4 @@
 | Font serviti da noi | Più veloci, e nessun dato dei visitatori va a Google |
 | Immagine Docker costruita da GitHub | La VPS la scarica soltanto: non usa le sue risorse per costruirla |
 | Un indirizzo jolly nel tunnel | Un cliente nuovo è online senza toccare Cloudflare |
+| Logo a blocchi giallo e nero, con un font nostro | Le lettere sono disegnate da zero: nessuna licenza, 3 KB, e ogni titolo parla come il logo |

@@ -2,6 +2,7 @@
 import '~/assets/admin.css'
 
 const { load } = useAdmin()
+useBrandHead()
 const email = ref('')
 const password = ref('')
 const error = ref('')
