@@ -71,7 +71,13 @@ Crea `clienti/<nome>/cliente.json`. L'esempio più semplice è `clienti/demo-ost
 - **Niente scritte, loghi o cornici** sopra la foto.
 - **File originali**, non quelli ricevuti in chat su WhatsApp, che sono compressi. Si possono mandare come documento.
 
-Le foto orizzontali che il locale ha già vanno bene lo stesso. Se il piatto è spostato da un lato, ritagliale per metterlo al centro. Non si aggiungono parti inventate: chi legge deve vedere il piatto vero.
+Nel template `storie` le foto verticali rendono molto di più. Quelle orizzontali che il locale ha già si portano in verticale prima di caricarle:
+
+- **Scattate dall'alto** (pizze, taglieri, piatti tondi): girale di 90°, tenendo in basso il lato con più tavolo libero.
+- **Con scritte o loghi leggibili:** non girarle, ritaglia in verticale attorno al piatto.
+- **Scattate di lato** (hamburger, bicchieri, torte): lasciale orizzontali, girate sembrerebbero cadere.
+
+Se il piatto è spostato da un lato, ritaglia per metterlo al centro. Non si aggiungono parti inventate: chi legge deve vedere il piatto vero.
 
 ## 3. Prova sul computer
 
