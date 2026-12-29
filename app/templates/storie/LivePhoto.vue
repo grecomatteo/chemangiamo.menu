@@ -24,7 +24,7 @@ const { photo, alt = '' } = defineProps<{ photo: Photo, alt?: string, sizes: str
 .box { position: absolute; inset: 0; }
 .live img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-.extend .box { --free: calc(100cqh - var(--room, 0px)); --height: min(var(--free), max(var(--fill, 120cqw), 106cqw / var(--ratio))); inset: calc((var(--free) - var(--height)) * var(--align, .5)) 0 auto; height: var(--height); }
+.extend .box { --free: calc(100cqh - var(--room, 0px)); --height: min(var(--free), max(var(--fill, 120cqw), 100cqw / var(--ratio))); inset: calc((var(--free) - var(--height)) * var(--align, .5)) 0 auto; height: var(--height); }
 .extend .photo { -webkit-mask-image: linear-gradient(transparent, #000 var(--fade-in, 14%) var(--fade-out, 84%), transparent); mask-image: linear-gradient(transparent, #000 var(--fade-in, 14%) var(--fade-out, 84%), transparent); }
 /* Disegnata piccola e poi ingrandita: così la sfocatura costa poco anche ai telefoni economici. */
 .beyond { position: absolute; inset: 43.75% 43.2%; filter: blur(6px) saturate(1.2) brightness(.8); transform: scale(8); }
