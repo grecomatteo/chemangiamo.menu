@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhCaretDown, PhCaretLeft, PhCaretUp, PhGrains, PhMagnifyingGlass, PhPlay, PhShareFat } from '@phosphor-icons/vue'
+import { PhCaretDown, PhCaretLeft, PhCaretUp, PhGrains, PhMagnifyingGlass, PhShareFat } from '@phosphor-icons/vue'
 import { ALLERGENS, TAGS } from '#shared/allergens'
 import { formatPrice } from '#shared/price'
 import type { MenuItem, PublicMenu } from '#shared/types'
@@ -19,7 +19,6 @@ const tabs = useTemplateRef('tabs')
 const current = ref(0)
 const moved = ref(false)
 let ready = false
-const paused = ref(false)
 /** Sul telefono, sopra una foto, i testi sono sempre bianchi: il colore del locale non la copre. */
 const overPhoto = computed(() => slides.value[current.value]?.kind === 'dish')
 const section = computed(() => slides.value[current.value]?.section.id)
@@ -46,7 +45,6 @@ function centerTab() {
   if (bar && link) bar.scrollTo({ left: link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2, behavior: reduced() ? 'auto' : 'smooth' })
 }
 watch(current, () => {
-  paused.value = false
   if (ready) moved.value = true
 })
 watch(section, async (id) => {
@@ -134,11 +132,10 @@ async function share(item: MenuItem) {
       <template v-for="(slide, place) in slides" :key="slide.id">
         <article
           v-if="slide.kind === 'dish'" :id="slide.id" :data-slide="place" class="slide dish"
-          :class="{ playing: place === current, paused, sold: slide.item.soldOut }"
+          :class="{ playing: place === current, sold: slide.item.soldOut }"
         >
-          <div class="media" @click="paused = !paused">
+          <div class="media">
             <LivePhoto v-if="near(place)" extend :photo="slide.item.photo!" :alt="slide.item.name" sizes="(min-width: 900px) 620px, 100vw" :eager="place - current < 2" />
-            <PhPlay v-if="paused && place === current" class="play" :size="64" weight="fill" aria-hidden="true" />
           </div>
           <div class="info">
             <div class="text">
@@ -241,7 +238,6 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
 .dish { height: 100%; overflow: hidden; }
 .media { --room: 170px; position: absolute; inset: 0; overflow: hidden; }
 .playing .media { view-transition-name: storia; }
-.play { position: absolute; top: 45%; left: 50%; z-index: 1; translate: -50% -50%; color: #fff; filter: drop-shadow(0 2px 12px rgb(0 0 0 / .5)); opacity: .9; }
 /* Scurisce appena, e solo dietro alle parole. */
 .info { position: absolute; inset: auto 0 0; display: grid; gap: 16px; padding: 56px 20px max(32px, calc(env(safe-area-inset-bottom) + 16px)); background: linear-gradient(transparent, rgb(0 0 0 / .4) 72px, rgb(0 0 0 / .6)); text-shadow: 0 1px 14px rgb(0 0 0 / .5); pointer-events: none; }
 .info > * { pointer-events: auto; }
@@ -322,7 +318,10 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
   .arrows button:disabled { opacity: .35; cursor: default; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .swipe svg { animation: nudge 1.4s ease-in-out infinite; }
+  .swipe svg { animation: nudge 1.4s ease-in-out 3; }
+}
+/* Solo sul telefono: sul computer il testo è già in vista mentre si scorre, e sparirebbe per un attimo. */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
   .playing .text > * { animation: enter .5s cubic-bezier(.2, .8, .2, 1) backwards; }
   .playing .text > :nth-child(2) { animation-delay: .05s; }
   .playing .text > :nth-child(3) { animation-delay: .1s; }
