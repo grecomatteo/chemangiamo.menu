@@ -18,7 +18,7 @@ export function isListed({ slug, status }: Pick<Restaurant, 'slug' | 'status'>):
 }
 
 async function photosById(db: Db, restaurantId: string): Promise<Map<string, Photo>> {
-  const rows = await db.select({ id: photos.id, width: photos.width, height: photos.height })
+  const rows = await db.select({ id: photos.id, width: photos.width, height: photos.height, shape: photos.shape })
     .from(photos).where(eq(photos.restaurantId, restaurantId))
   return new Map(rows.map(photo => [photo.id, photo]))
 }

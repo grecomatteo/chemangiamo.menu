@@ -17,4 +17,5 @@ export const templates: Record<TemplateKey, ReturnType<typeof template>> = {
   base: template(() => import('./base/Cover.vue'), () => import('./base/Menu.vue')),
   vetrina: template(() => import('./vetrina/Cover.vue'), () => import('./vetrina/Menu.vue')),
   storie: template(() => import('./storie/Cover.vue'), () => import('./storie/Menu.vue')),
+  tinte: template(() => import('./tinte/Cover.vue'), () => import('./tinte/Menu.vue')),
 }

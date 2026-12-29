@@ -5,6 +5,7 @@ import type { Allergen, Tag } from '../../shared/allergens'
 import type { Plan } from '../../shared/plans'
 import type { Price } from '../../shared/schemas'
 import type { TemplateKey, Theme } from '../../shared/theme'
+import type { PhotoShape } from '../../shared/types'
 
 /*
  * Le chiavi esterne con (id, restaurant_id) impediscono, già nel database,
@@ -45,8 +46,10 @@ export const photos = pgTable('photos', {
   restaurantId: uuid('restaurant_id').notNull().references((): AnyPgColumn => restaurants.id, { onDelete: 'cascade' }),
   width: integer('width').notNull(),
   height: integer('height').notNull(),
+  shape: text('shape').$type<PhotoShape>().notNull().default('piena'),
   createdAt: createdAt(),
 }, t => [
+  check('photos_shape', sql`${t.shape} in ('piena', 'ritaglio', 'tonda')`),
   unique('photos_id_restaurant').on(t.id, t.restaurantId),
   index('photos_restaurant').on(t.restaurantId),
 ])

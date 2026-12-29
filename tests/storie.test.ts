@@ -3,7 +3,7 @@ import { buildSlides, findSlide, storyPhotos } from '../app/templates/storie/fee
 import type { MenuItem, MenuSection } from '../shared/types'
 
 const item = (id: string, photo = true): MenuItem =>
-  ({ id, name: id, description: '', prices: [], allergens: null, tags: [], soldOut: false, photo: photo ? { id: `foto-${id}`, width: 4, height: 3 } : null })
+  ({ id, name: id, description: '', prices: [], allergens: null, tags: [], soldOut: false, photo: photo ? { id: `foto-${id}`, width: 4, height: 3, shape: 'piena' } : null })
 const sections: MenuSection[] = [
   { id: 'pizze', name: 'Pizze', description: '', items: [item('a'), item('b', false), item('c'), item('d'), item('e')] },
   { id: 'vuota', name: 'Vuota', description: '', items: [] },

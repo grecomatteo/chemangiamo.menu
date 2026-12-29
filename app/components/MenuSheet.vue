@@ -8,7 +8,7 @@ const emit = defineEmits<{ close: [] }>()
 const dialog = useTemplateRef('dialog')
 const id = useId()
 // Aprirlo aggiunge un passo alla cronologia, così "indietro" chiude il pannello e non esce dal menu.
-const STEP = 'storieSheet'
+const STEP = 'menuSheet'
 
 watch(() => open, async (now) => {
   if (!now) return dialog.value?.close()
