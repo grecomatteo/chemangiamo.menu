@@ -77,7 +77,7 @@ Nel template `storie` le foto verticali rendono molto di più. Quelle orizzontal
 - **Con scritte o loghi leggibili:** non girarle, ritaglia in verticale attorno al piatto.
 - **Scattate di lato** (hamburger, bicchieri, torte): lasciale orizzontali, girate sembrerebbero cadere.
 
-Se il piatto è spostato da un lato, ritaglia per metterlo al centro. Non si aggiungono parti inventate: chi legge deve vedere il piatto vero.
+Ritaglia ogni foto con il piatto al centro e largo circa il 90% dell'immagine: scorrendo, i piatti restano fermi e della stessa grandezza. Prima di metterle nella repo riducile a 1080 px di larghezza, in WebP. Non si aggiungono parti inventate: chi legge deve vedere il piatto vero.
 
 ## 3. Prova sul computer
 
@@ -136,7 +136,7 @@ Prepariamo il menu vero di un locale che non è ancora cliente, per mostrargliel
 3. **Dati.** Nomi, ingredienti e prezzi come nella fonte, correggendo solo i refusi. I formati dello stesso prodotto diventano un piatto con più `prices`. Un dato mancante o dubbio si lascia fuori e si segnala.
 4. **Allergeni.** Copia solo quelli scritti nella fonte. Se mancano, o contraddicono gli ingredienti, ometti il campo: il menu dirà "non ancora indicati".
 5. **Aspetto.** Colori dal logo. Font del template: si cambiano solo se lo chiede Matteo.
-6. **Foto.** Quelle del locale, se Matteo lo chiede, ridotte a 1200 px in WebP. In una categoria mettile a quasi tutti i piatti o a nessuno: con una sola foto gli altri restano riquadri vuoti. Annota la provenienza in `foto/CREDITI.md`.
+6. **Foto.** Quelle del locale, se Matteo lo chiede, ridotte a 1080 px in WebP. In una categoria mettile a quasi tutti i piatti o a nessuno: con una sola foto gli altri restano riquadri vuoti. Annota la provenienza in `foto/CREDITI.md`.
 7. **Bozza riconoscibile.** Scrivi "Bozza dimostrativa" in `tagline` e in `note`. Non lanciare `pubblica`: la bozza ha già `noindex`.
 
 **Non va sulla VPS** finché il locale non dà l'ok, anche per foto e logo. Dopo il sì: togli il prefisso `demo-` e le scritte di bozza, fai confermare prezzi e allergeni, poi riprendi dal punto 3.

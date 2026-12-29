@@ -308,7 +308,7 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
   header nav a[aria-current]::after { display: none; }
   header nav a:hover { color: var(--text); }
   .dish { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 48px; max-width: 1180px; padding: 32px 96px 32px 24px; }
-  .media { --room: 0px; --zoom: 200cqw; --fade-in: 0%; --fade-out: 100%; position: relative; inset: auto; max-height: 100%; aspect-ratio: 4 / 5; border-radius: 28px; }
+  .media { --room: 0px; --fill: 200cqw; --fade-in: 0%; --fade-out: 100%; position: relative; inset: auto; max-height: 100%; aspect-ratio: 4 / 5; border-radius: 28px; }
   .info { position: static; gap: 32px; padding: 0; background: none; text-shadow: none; }
   .dish h2, .dish h2.long { font-size: clamp(2.25rem, 4vw, 3.5rem); }
   .dish .description { font-size: 1.125rem; }
