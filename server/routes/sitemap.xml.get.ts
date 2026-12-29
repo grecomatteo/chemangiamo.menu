@@ -5,7 +5,7 @@ import { isListed } from '../services/restaurants'
 export default defineEventHandler((event) => {
   const tenant = event.context.tenant
   const pages = tenant?.kind === 'root' && launched
-    ? ['/', ...(sampleClients ? [] : ['/clienti'])]
+    ? ['/', '/template', ...(sampleClients ? [] : ['/clienti'])]
     : tenant?.kind === 'restaurant' && isListed(tenant.restaurant) ? ['/', '/menu'] : []
   if (!pages.length) throw createError({ statusCode: 404, statusMessage: 'Not Found' })
   const { origin } = getRequestURL(event)
