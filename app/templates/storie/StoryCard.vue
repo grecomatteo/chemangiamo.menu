@@ -38,7 +38,7 @@ const next = () => { shown.value = (shown.value + 1) % photos.value.length }
 .story { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; overflow: hidden; border-radius: 28px; background: var(--surface); text-decoration: none; transform: scale(.94); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
 .story.playing { transform: none; }
 .story:active { transform: scale(.97); }
-.photo { --room: 76px; --zoom: 180cqw; --align: 0; --fade-in: 0%; opacity: 0; transition: opacity .5s; }
+.photo { --room: 76px; --fill: 180cqw; --align: 0; --fade-in: 0%; opacity: 0; transition: opacity .5s; }
 .photo.on { opacity: 1; }
 .bars { position: absolute; inset: 0 0 auto; display: flex; gap: 5px; padding: 14px 20px 44px; background: linear-gradient(rgb(0 0 0 / .45), transparent); }
 .bars > span { flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: rgb(255 255 255 / .45); }
