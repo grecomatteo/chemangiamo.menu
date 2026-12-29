@@ -226,7 +226,9 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
 
 @media (max-width: 899.98px) {
   .dish, header.over, .swipe { --bg: #000; --text: #fff; --muted: rgb(255 255 255 / .84); color: var(--text); }
-  header.over { background: linear-gradient(rgb(0 0 0 / .42), transparent); }
+  header.over { background: linear-gradient(rgb(0 0 0 / .62), rgb(0 0 0 / .4) 55%, transparent); text-shadow: 0 1px 10px rgb(0 0 0 / .6); }
+  /* Una foto a tutto schermo continua nitida dietro alle parole: serve un'ombra un po' più decisa. */
+  .dish:not(:has(.extend)) .info { background: linear-gradient(transparent, rgb(0 0 0 / .5) 72px, rgb(0 0 0 / .74)); }
 }
 @media (min-width: 900px) {
   .page { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
