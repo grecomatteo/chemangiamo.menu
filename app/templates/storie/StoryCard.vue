@@ -8,8 +8,8 @@ const { section, playing } = defineProps<{ section: MenuSection, playing: boolea
 const photos = computed(() => storyPhotos(section))
 const shown = ref(0)
 watch(() => playing, () => { shown.value = 0 })
-// La barra in alto fa da orologio: quando finisce di riempirsi si passa alla foto dopo.
-const next = () => { shown.value = (shown.value + 1) % photos.value.length }
+// La barra in alto fa da orologio: quando finisce di riempirsi si passa alla foto dopo. All'ultima ci si ferma.
+const next = () => { if (shown.value < photos.value.length - 1) shown.value++ }
 </script>
 
 <template>
