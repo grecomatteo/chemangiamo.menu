@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import { PhCaretDown, PhCaretLeft, PhCaretUp, PhGrains, PhMagnifyingGlass, PhShareFat } from '@phosphor-icons/vue'
-import { ALLERGENS, TAGS } from '#shared/allergens'
 import { formatPrice } from '#shared/price'
 import type { MenuItem, PublicMenu } from '#shared/types'
 import { buildSlides, findSlide } from './feed'
 import LivePhoto from './LivePhoto.vue'
-import PriceList from './PriceList.vue'
-import SheetDialog from './SheetDialog.vue'
 import './storie.css'
 
 const { menu } = defineProps<{ menu: PublicMenu }>()
@@ -89,16 +86,6 @@ function openDetail(item: MenuItem) {
 }
 
 const searching = ref(false)
-const query = ref('')
-const index = useTemplateRef('index')
-const found = computed(() => searchSections(filled.value, query.value))
-/** Miniature solo dove le hanno quasi tutti, così i nomi restano allineati. */
-const mostlyPhotos = (items: MenuItem[]) => items.filter(({ photo }) => photo).length * 2 > items.length
-function pick(id: string) {
-  index.value?.requestClose()
-  goToId(id)
-}
-watch(searching, () => { query.value = '' })
 
 const copied = ref(false)
 async function share(item: MenuItem) {
@@ -141,7 +128,7 @@ async function share(item: MenuItem) {
             <div class="text">
               <h2 :class="{ long: slide.item.name.length > 28 }">{{ slide.item.name }}</h2>
               <p v-if="slide.item.description" class="description" @click="openDetail(slide.item)">{{ slide.item.description }}</p>
-              <PriceList class="price" :item="slide.item" />
+              <MenuPrices class="price" :item="slide.item" />
             </div>
             <div class="rail">
               <button type="button" @click="openDetail(slide.item)"><PhGrains :size="20" weight="bold" aria-hidden="true" />Allergeni</button>
@@ -159,7 +146,7 @@ async function share(item: MenuItem) {
                 <span class="dish-name">{{ item.name }}</span>
                 <span v-if="item.description" class="description">{{ item.description }}</span>
               </button>
-              <PriceList class="price" :item="item" />
+              <MenuPrices class="price" :item="item" />
             </li>
           </ul>
         </section>
@@ -181,42 +168,8 @@ async function share(item: MenuItem) {
       <button type="button" class="round" aria-label="Successivo" :disabled="current >= slides.length - 1" @click="goTo(current + 1, true)"><PhCaretDown :size="24" weight="bold" aria-hidden="true" /></button>
     </div>
 
-    <SheetDialog :open="!!detail" :title="shownDetail?.name ?? ''" @close="detail = null">
-      <div v-if="shownDetail" class="sheet">
-        <p v-if="shownDetail.description">{{ shownDetail.description }}</p>
-        <PriceList :item="shownDetail" />
-        <ul v-if="shownDetail.tags.length" class="pills"><li v-for="tag in shownDetail.tags" :key="tag">{{ TAGS[tag] }}</li></ul>
-        <h3>Allergeni</h3>
-        <ul v-if="shownDetail.allergens?.length" class="pills"><li v-for="key in shownDetail.allergens" :key="key">{{ ALLERGENS[key] }}</li></ul>
-        <p v-else>
-          {{ shownDetail.allergens
-            ? 'Non contiene nessuno dei 14 allergeni da indicare per legge.'
-            : 'Non ancora indicati per questo piatto: chiedi al personale.' }}
-        </p>
-      </div>
-    </SheetDialog>
-
-    <SheetDialog ref="index" :open="searching" title="Tutto il menu" @close="searching = false">
-      <label class="field">
-        <PhMagnifyingGlass :size="20" aria-hidden="true" />
-        <input v-model="query" type="search" enterkeyhint="search" autocomplete="off" placeholder="Piatto o ingrediente" aria-label="Cerca nel menu">
-      </label>
-      <div class="results">
-        <p v-if="!found.length">Nessun piatto con “{{ query }}”.</p>
-        <section v-for="group in found" :key="group.id">
-          <h3>{{ group.name }}</h3>
-          <ul>
-            <li v-for="item in group.items" :key="item.id">
-              <button type="button" @click="pick(item.id)">
-                <span v-if="mostlyPhotos(group.items)" class="thumb"><MenuPhoto v-if="item.photo" :photo="item.photo" sizes="48px" /></span>
-                <span class="result">{{ item.name }}</span>
-                <span v-if="item.prices.length" class="from">{{ item.prices.length > 1 ? 'da ' : '' }}{{ formatPrice(Math.min(...item.prices.map(({ cents }) => cents))) }}</span>
-              </button>
-            </li>
-          </ul>
-        </section>
-      </div>
-    </SheetDialog>
+    <MenuSheet :open="!!detail" :title="shownDetail?.name ?? ''" @close="detail = null"><MenuItemInfo v-if="shownDetail" :item="shownDetail" /></MenuSheet>
+    <MenuIndex :open="searching" :sections="filled" @close="searching = false" @pick="goToId" />
   </div>
 </template>
 
@@ -270,26 +223,6 @@ header nav a[aria-current]::after { content: ''; position: absolute; inset: auto
 .empty { display: grid; place-items: center; height: 100%; color: var(--muted); }
 .swipe { position: absolute; bottom: 8px; left: 50%; display: flex; align-items: center; gap: 4px; translate: -50% 0; font-size: .8125rem; font-weight: 600; pointer-events: none; }
 .arrows { display: none; }
-
-.sheet { display: grid; gap: 14px; overflow-y: auto; padding: 0 20px max(28px, env(safe-area-inset-bottom)); }
-.sheet p { color: var(--muted); }
-.sheet h3 { margin-top: 6px; font-weight: 700; }
-.pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.pills li { padding: 5px 14px; border-radius: 20px; background: color-mix(in srgb, var(--text) 12%, var(--bg)); font-size: .9375rem; }
-.field { display: flex; flex: none; align-items: center; gap: 12px; margin: 4px 20px 8px; padding: 0 16px; border-radius: 14px; background: color-mix(in srgb, var(--text) 12%, var(--bg)); }
-.field:focus-within { outline: 2px solid var(--text); }
-.field svg { flex: none; color: var(--muted); }
-.field input { width: 100%; height: 50px; border: 0; background: none; outline: none; }
-.field input::-webkit-search-cancel-button { display: none; }
-.field input::placeholder { color: var(--muted); opacity: 1; }
-/* Altezza fissa: scrivendo, l'elenco si accorcia ma il campo resta fermo. */
-.results { height: 88dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px max(24px, env(safe-area-inset-bottom)); }
-.results h3 { position: sticky; top: 0; z-index: 1; padding: 12px 0 8px; background: color-mix(in srgb, var(--text) 6%, var(--bg)); font-size: 1.0625rem; font-weight: 800; }
-.results button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; text-align: left; }
-.thumb { flex: none; width: 48px; height: 48px; overflow: hidden; border-radius: 12px; background: color-mix(in srgb, var(--text) 12%, var(--bg)); }
-.thumb img { width: 100%; height: 100%; object-fit: cover; }
-.result { flex: 1; min-width: 0; font-weight: 600; line-height: 1.3; overflow-wrap: break-word; }
-.from { flex: none; font-variant-numeric: tabular-nums; color: var(--muted); }
 
 @media (max-width: 899.98px) {
   .dish, header.over, .swipe { --bg: #000; --text: #fff; --muted: rgb(255 255 255 / .84); color: var(--text); }

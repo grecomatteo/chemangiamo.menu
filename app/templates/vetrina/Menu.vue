@@ -35,45 +35,7 @@ watch(query, async () => {
 const top = useTemplateRef('top')
 const nav = useTemplateRef('nav')
 const topHeight = ref(140)
-const active = ref(menu.sections[0]?.id)
-
-// Si evidenzia l'ultima sezione passata sotto l'intestazione. Dopo un tocco sulla barra
-// la scelta resta ferma finché lo scorrimento non finisce, così i pulsanti non lampeggiano.
-let jumpTimer: ReturnType<typeof setTimeout> | undefined
-let frame = 0
-function endJump() {
-  jumpTimer = undefined
-}
-function updateActive() {
-  frame = 0
-  const page = document.documentElement
-  const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= page.scrollHeight - 2
-  const passed = sections.value.filter(({ id }) =>
-    (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= topHeight.value + 40)
-  active.value = (atEnd ? sections.value : passed).at(-1)?.id ?? sections.value[0]?.id
-}
-function onScroll() {
-  if (jumpTimer) {
-    clearTimeout(jumpTimer)
-    jumpTimer = setTimeout(endJump, 120)
-  }
-  else if (!frame) {
-    frame = requestAnimationFrame(updateActive)
-  }
-}
-function goTo(id: string) {
-  active.value = id
-  clearTimeout(jumpTimer)
-  jumpTimer = setTimeout(endJump, 400)
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
-}
-watch(active, async () => {
-  await nextTick()
-  const bar = nav.value
-  const link = bar?.querySelector<HTMLElement>('[aria-current]')
-  if (bar && link) bar.scrollTo({ left: link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2, behavior: 'smooth' })
-})
+const { active, goTo, updateActive } = useSectionNav(nav, () => sections.value.map(({ id }) => id), () => topHeight.value)
 
 let observer: ResizeObserver | undefined
 onMounted(() => {
@@ -81,14 +43,8 @@ onMounted(() => {
     topHeight.value = top.value?.offsetHeight ?? topHeight.value
   })
   if (top.value) observer.observe(top.value)
-  window.addEventListener('scroll', onScroll, { passive: true })
 })
-onBeforeUnmount(() => {
-  observer?.disconnect()
-  window.removeEventListener('scroll', onScroll)
-  clearTimeout(jumpTimer)
-  cancelAnimationFrame(frame)
-})
+onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>

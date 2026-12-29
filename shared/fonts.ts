@@ -11,6 +11,7 @@ export const FONTS = {
   'nunito': { family: 'Nunito', weight: '200 1000', fallback: 'sans-serif' },
   'oswald': { family: 'Oswald', weight: '200 700', fallback: 'sans-serif' },
   'bebas-neue': { family: 'Bebas Neue', weight: '400', fallback: 'sans-serif' },
+  'bagel-fat-one': { family: 'Bagel Fat One', weight: '400', fallback: 'sans-serif' },
   'fraunces': { family: 'Fraunces', weight: '100 900', fallback: 'serif' },
   'newsreader': { family: 'Newsreader', weight: '200 800', fallback: 'serif' },
   'playfair-display': { family: 'Playfair Display', weight: '400 900', fallback: 'serif' },

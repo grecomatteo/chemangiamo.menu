@@ -1,0 +1,14 @@
+/* Comuni a copertina e menu. I colori dei campi arrivano da shared/palette.ts, come --field e --ink. */
+.tinte {
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  -webkit-tap-highlight-color: transparent;
+}
+.tinte :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.tinte button { padding: 0; border: 0; background: none; }
+.tinte .tint { background: var(--field); color: var(--ink); }
+.tinte .display { font-family: var(--font-heading); font-weight: 800; line-height: .94; letter-spacing: -.015em; overflow-wrap: break-word; text-wrap: balance; text-box: trim-both cap alphabetic; }

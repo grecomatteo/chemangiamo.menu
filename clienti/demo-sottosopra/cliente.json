@@ -1,0 +1,232 @@
+{
+  "name": "Sottosopra",
+  "tagline": "Pizza tonda e panini, fino a tardi.",
+  "address": "Via del Forno 12, Napoli",
+  "phone": "+39 081 000 0000",
+  "hours": "Da martedì a domenica, 19:00 – 00:30",
+  "coverCharge": "1,50",
+  "cover": "foto/margherita-ritaglio.webp",
+  "plan": "degustazione",
+  "template": "tinte",
+  "theme": {
+    "colors": {
+      "background": "#fff1d6",
+      "text": "#2b0d08",
+      "accent": "#e8452f"
+    },
+    "fonts": {
+      "heading": "bagel-fat-one",
+      "body": "hanken-grotesk"
+    }
+  },
+  "sections": [
+    {
+      "name": "Pizze rosse",
+      "description": "Impasto di due giorni, cotte nel forno a legna.",
+      "items": [
+        {
+          "name": "Salame piccante",
+          "description": "Pomodoro, fior di latte, salame piccante.",
+          "price": "9,00",
+          "allergens": [
+            "glutine",
+            "latte"
+          ],
+          "tags": [
+            "piccante"
+          ],
+          "photo": "foto/salame-ritaglio.webp"
+        },
+        {
+          "name": "Margherita",
+          "description": "Pomodoro, fior di latte, basilico.",
+          "prices": [
+            {
+              "label": "Normale",
+              "price": "7,00"
+            },
+            {
+              "label": "Maxi",
+              "price": "12,00"
+            }
+          ],
+          "allergens": [
+            "glutine",
+            "latte"
+          ],
+          "tags": [
+            "vegetariano"
+          ],
+          "photo": "foto/margherita-ritaglio.webp"
+        },
+        {
+          "name": "Bufala e datterini",
+          "description": "Mozzarella di bufala, datterini freschi, basilico.",
+          "price": "10,00",
+          "allergens": [
+            "glutine",
+            "latte"
+          ],
+          "tags": [
+            "vegetariano"
+          ],
+          "photo": "foto/bufala.webp"
+        },
+        {
+          "name": "Marinara",
+          "description": "Pomodoro, aglio, origano.",
+          "price": "6,00",
+          "allergens": [
+            "glutine"
+          ],
+          "tags": [
+            "vegano"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pizze bianche",
+      "items": [
+        {
+          "name": "Salsiccia e provola",
+          "description": "Fior di latte, salsiccia, provola affumicata.",
+          "price": "9,50",
+          "allergens": [
+            "glutine",
+            "latte"
+          ],
+          "photo": "foto/salsiccia-ritaglio.webp"
+        },
+        {
+          "name": "Quattro formaggi",
+          "description": "Fior di latte, gorgonzola, fontina, grana.",
+          "price": "9,50",
+          "allergens": [
+            "glutine",
+            "latte"
+          ],
+          "tags": [
+            "vegetariano"
+          ],
+          "photo": "foto/formaggi.webp"
+        }
+      ]
+    },
+    {
+      "name": "Panini",
+      "items": [
+        {
+          "name": "Il classico",
+          "description": "Manzo, bacon, insalata, pomodoro, salsa della casa.",
+          "price": "8,50",
+          "photo": "foto/classico-ritaglio.webp"
+        },
+        {
+          "name": "Il triplo",
+          "description": "Tre carni, cheddar, cipolla rossa, cetriolini.",
+          "price": "12,90",
+          "photo": "foto/triplo-ritaglio.webp"
+        }
+      ]
+    },
+    {
+      "name": "Fritti",
+      "items": [
+        {
+          "name": "Patatine",
+          "description": "Croccanti, con sale e paprika.",
+          "prices": [
+            {
+              "label": "Piccole",
+              "price": "3,00"
+            },
+            {
+              "label": "Grandi",
+              "price": "4,50"
+            }
+          ],
+          "photo": "foto/patatine-ritaglio.webp"
+        },
+        {
+          "name": "Crocchè di patate",
+          "description": "Tre pezzi, con provola.",
+          "price": "4,00"
+        },
+        {
+          "name": "Frittatina di pasta",
+          "description": "Besciamella, piselli, ragù.",
+          "price": "3,50"
+        }
+      ]
+    },
+    {
+      "name": "Bere",
+      "items": [
+        {
+          "name": "Spritz",
+          "description": "Aperol, prosecco, soda, arancia.",
+          "price": "6,00",
+          "allergens": [
+            "solfiti"
+          ],
+          "photo": "foto/spritz-ritaglio.webp"
+        },
+        {
+          "name": "Birra alla spina",
+          "description": "Chiara.",
+          "prices": [
+            {
+              "label": "Piccola",
+              "price": "3,50"
+            },
+            {
+              "label": "Media",
+              "price": "5,50"
+            }
+          ],
+          "allergens": [
+            "glutine"
+          ]
+        },
+        {
+          "name": "Coca-Cola",
+          "description": "In vetro, 33 cl.",
+          "price": "3,00",
+          "allergens": []
+        },
+        {
+          "name": "Acqua",
+          "description": "Naturale o frizzante.",
+          "price": "2,00",
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "name": "Dolci",
+      "items": [
+        {
+          "name": "Tiramisù",
+          "description": "Fatto in casa.",
+          "price": "5,00",
+          "allergens": [
+            "uova",
+            "latte",
+            "glutine"
+          ]
+        },
+        {
+          "name": "Babà al rum",
+          "description": "Con crema e amarena.",
+          "price": "5,00",
+          "allergens": [
+            "uova",
+            "latte",
+            "glutine"
+          ]
+        }
+      ]
+    }
+  ]
+}

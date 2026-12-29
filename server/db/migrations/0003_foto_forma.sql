@@ -1,0 +1,2 @@
+ALTER TABLE "photos" ADD COLUMN "shape" text DEFAULT 'piena' NOT NULL;--> statement-breakpoint
+ALTER TABLE "photos" ADD CONSTRAINT "photos_shape" CHECK ("photos"."shape" in ('piena', 'ritaglio', 'tonda'));

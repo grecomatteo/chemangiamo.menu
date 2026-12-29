@@ -3,7 +3,9 @@ import type { Price } from './schemas'
 import type { Signature } from './plans'
 import type { TemplateKey, Theme } from './theme'
 
-export interface Photo { id: string, width: number, height: number }
+/** piena: foto normale; ritaglio: piatto senza sfondo; tonda: ritaglio di un piatto rotondo visto dall'alto. */
+export type PhotoShape = 'piena' | 'ritaglio' | 'tonda'
+export interface Photo { id: string, width: number, height: number, shape: PhotoShape }
 
 export interface MenuItem {
   id: string

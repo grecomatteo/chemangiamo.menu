@@ -9,6 +9,8 @@ export const colorsSchema = z.strictObject({
   background: hex,
   text: hex,
   accent: hex,
+  /** Solo per `tinte`: i colori dei campi, se il locale ha già i suoi. Senza, nascono dall'accento. */
+  fields: z.array(hex).min(4).max(6).optional(),
 }).refine(c => contrast(c.background, c.text) >= 7, {
   message: 'Testo e sfondo sono troppo simili: il menu si legge male (contrasto minimo 7:1)',
 })

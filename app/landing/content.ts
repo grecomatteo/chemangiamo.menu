@@ -62,7 +62,7 @@ export const plans: Plan[] = [
       'Sistemiamo noi logo e copertina',
       'I colori del tuo locale, controllati perché si leggano bene',
       'Caratteri scelti per il tuo stile',
-      'Scegli tra i nostri stili pronti, come Vetrina e Storie',
+      'Scegli tra i nostri stili pronti, come Vetrina, Storie e Tinte',
       'Con Storie i piatti scorrono a tutto schermo, come i video sui social',
       'Lo proviamo noi su telefono e computer',
       'Lo guardi e lo approvi prima che vada online',
@@ -117,6 +117,10 @@ export const styles: Style[] = [
   {
     template: 'storie', name: 'Storie', text: 'Un piatto per schermata, da scorrere come i video sui social.', fits: 'Per chi ha una bella foto di quasi tutti i piatti.',
     site: 'demo-brinami', image: 'brinami', place: 'Brinamì, gelateria', background: '#ffb3c8', color: '#3a0d20',
+  },
+  {
+    template: 'tinte', name: 'Tinte', text: 'Ogni piatto su un colore pieno, con la foto che esce dal bordo.', fits: 'Per pizze, panini e locali dal carattere allegro.',
+    site: 'demo-sottosopra', image: 'sottosopra', place: 'Sottosopra, pizzeria', background: '#e8452f', color: '#2b0d08',
   },
 ]
 export interface Style { template: TemplateKey, name: string, text: string, fits: string, site: string, image: string, place: string, background: string, color: string }
