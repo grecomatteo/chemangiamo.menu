@@ -65,13 +65,13 @@ Crea `clienti/<nome>/cliente.json`. L'esempio più semplice è `clienti/demo-ost
 
 ### Foto da chiedere o da scattare
 
-- **Verticali, 3:4 o 9:16**, almeno 1080 px di larghezza. Con il telefono dritto e la fotocamera normale va già bene.
+- **Verticali, 9:16 per `storie`, 3:4 o 9:16 per gli altri**, almeno 1080 px di larghezza. Con il telefono dritto e la fotocamera normale va già bene.
 - **Piatto intero al centro**, con un po' di tavolo intorno: i bordi possono finire tagliati.
 - **Luce naturale**, vicino a una finestra, senza flash. Stesso tavolo e stessa angolazione per tutti i piatti.
 - **Niente scritte, loghi o cornici** sopra la foto.
 - **File originali**, non quelli ricevuti in chat su WhatsApp, che sono compressi. Si possono mandare come documento.
 
-Nel template `storie` le foto verticali rendono molto di più. Quelle orizzontali che il locale ha già si portano in verticale prima di caricarle:
+Nel template `storie` le foto verticali rendono molto di più, e in 9:16 riempiono tutto lo schermo senza sfumature, come in `demo-brinami`: è il formato da preferire. Quelle orizzontali che il locale ha già si portano in verticale prima di caricarle:
 
 - **Scattate dall'alto** (pizze, taglieri, piatti tondi): girale di 90°, tenendo in basso il lato con più tavolo libero.
 - **Con scritte o loghi leggibili:** non girarle, ritaglia in verticale attorno al piatto.

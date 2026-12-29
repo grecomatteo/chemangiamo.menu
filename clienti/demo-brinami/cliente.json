@@ -32,6 +32,16 @@
           "photo": "foto/cono.webp"
         },
         {
+          "name": "Coppa pistacchio",
+          "description": "Pistacchio tostato e un pizzico di sale.",
+          "price": "4,50",
+          "allergens": [
+            "latte",
+            "frutta-a-guscio"
+          ],
+          "photo": "foto/pistacchio.webp"
+        },
+        {
           "name": "Mini coni",
           "description": "Sei assaggi con frutta fresca.",
           "price": "8,00",
@@ -40,6 +50,16 @@
             "glutine"
           ],
           "photo": "foto/mini.webp"
+        },
+        {
+          "name": "Coni al cacao",
+          "description": "Cacao amaro, granella di cialda.",
+          "price": "3,50",
+          "allergens": [
+            "latte",
+            "glutine"
+          ],
+          "photo": "foto/cacao.webp"
         },
         {
           "name": "Vaschetta",

@@ -6,14 +6,16 @@ import type { Photo } from '#shared/types'
  *
  * Con `extend` la foto non riempie lo spazio a forza, perché taglierebbe il piatto: sta in mezzo, sopra
  * il posto del testo (`--room`), e prosegue oltre i bordi con la sua immagine riflessa e sfocata.
+ * Una foto nata per le storie, in 9:16, riempie invece tutto lo schermo, senza sfumature.
  */
-const { photo, alt = '' } = defineProps<{ photo: Photo, alt?: string, sizes: string, eager?: boolean, extend?: boolean }>()
+const { photo, alt = '', extend = false } = defineProps<{ photo: Photo, alt?: string, sizes: string, eager?: boolean, extend?: boolean }>()
+const beyond = computed(() => extend && photo.width / photo.height > .6)
 </script>
 
 <template>
-  <div class="live" :class="{ extend }" :style="{ '--ratio': photo.width / photo.height }">
+  <div class="live" :class="{ extend: beyond }" :style="{ '--ratio': photo.width / photo.height }">
     <div class="box">
-      <div v-if="extend" class="beyond" aria-hidden="true"><MenuPhoto v-for="part in 3" :key="part" :photo="photo" :sizes="sizes" /></div>
+      <div v-if="beyond" class="beyond" aria-hidden="true"><MenuPhoto v-for="part in 3" :key="part" :photo="photo" :sizes="sizes" /></div>
       <MenuPhoto class="photo" :photo="photo" :alt="alt" :sizes="sizes" :eager="eager" />
     </div>
   </div>
