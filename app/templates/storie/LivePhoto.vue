@@ -37,11 +37,11 @@ img { width: 100%; height: 100%; object-fit: cover; }
 .extend .box { --free: calc(100cqh - var(--room, 0px)); --height: min(var(--free), var(--zoom, 160cqw) / var(--ratio)); inset: calc((var(--free) - var(--height)) * var(--align, .5)) 0 auto; height: var(--height); }
 .extend .frame { -webkit-mask-image: linear-gradient(transparent, #000 var(--fade-in, 14%) var(--fade-out, 84%), transparent); mask-image: linear-gradient(transparent, #000 var(--fade-in, 14%) var(--fade-out, 84%), transparent); }
 /* Disegnata piccola e poi ingrandita: così la sfocatura costa poco anche ai telefoni economici. */
-.beyond { position: absolute; inset: 43.75% 43.2%; filter: blur(2.5px) saturate(1.2) brightness(.8); transform: scale(8); }
+.beyond { position: absolute; inset: 43.75% 43.2%; filter: blur(6px) saturate(1.2) brightness(.8); transform: scale(8); }
 .beyond img { position: absolute; inset: 0; }
-/* Riflette e allunga solo il bordo, di solito il tavolo: del piatto non deve comparire una seconda copia. */
-.beyond img:nth-child(1) { transform: scaleY(-3); transform-origin: 50% 0; }
-.beyond img:nth-child(2) { transform: scaleY(-3); transform-origin: 50% 100%; }
+/* Riflette e allunga solo il bordo, di solito il tavolo: del piatto non deve comparire una seconda copia. Più larga dello schermo, così la sfocatura non scurisce i lati. */
+.beyond img:nth-child(1) { transform: scale(1.5, -3); transform-origin: 50% 0; }
+.beyond img:nth-child(2) { transform: scale(1.5, -3); transform-origin: 50% 100%; }
 
 /*
  * Si muove come una ripresa a mano: la camera si sposta e gira piano, e il centro del piatto si avvicina
