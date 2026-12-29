@@ -1,4 +1,6 @@
-/** Tutto ciò che cambia spesso nella landing: prezzi, clienti, passi e domande. */
+import type { TemplateKey } from '../../shared/theme'
+
+/** Tutto ciò che cambia spesso nella landing: prezzi, clienti, template, passi e domande. */
 
 /** Diventa true il giorno del lancio: da quel momento Google e le AI possono mostrare il sito. Cosa serve prima: docs/piano.md. */
 export const launched = false
@@ -60,7 +62,7 @@ export const plans: Plan[] = [
       'Sistemiamo noi logo e copertina',
       'I colori del tuo locale, controllati perché si leggano bene',
       'Caratteri scelti per il tuo stile',
-      'Due stili tra cui scegliere, Vetrina e Storie',
+      'Scegli tra i nostri stili pronti, come Vetrina e Storie',
       'Con Storie i piatti scorrono a tutto schermo, come i video sui social',
       'Lo proviamo noi su telefono e computer',
       'Lo guardi e lo approvi prima che vada online',
@@ -101,6 +103,23 @@ export const clients = [
   { site: 'demo-grano-storto', image: 'grano-storto', logo: 'svg', width: 594, height: 74, name: 'Grano Storto', kind: 'Forno', city: 'Matera', background: '#e3cda9', color: '#2c1a0c' },
 ]
 export type Client = (typeof clients)[number]
+
+/**
+ * Template mostrati nella landing e nella pagina /template. Solo quelli già costruiti.
+ * Per aggiungerne uno: una voce qui e, in public/landing, <image>-copertina.webp e <image>-menu.webp della sua demo.
+ * `site` è un locale inventato in clienti/ che usa quel template, anche se non è nell'elenco dei clienti.
+ */
+export const styles: Style[] = [
+  {
+    template: 'vetrina', name: 'Vetrina', text: 'I piatti in una griglia di schede, con le categorie sempre in alto.', fits: 'Per menu lunghi, anche con poche foto.',
+    site: 'demo-hamburgeria', image: 'hamburgeria', place: 'Panmatto, hamburgeria', background: '#1f5b3a', color: '#ffffff',
+  },
+  {
+    template: 'storie', name: 'Storie', text: 'Un piatto per schermata, da scorrere come i video sui social.', fits: 'Per chi ha una bella foto di quasi tutti i piatti.',
+    site: 'demo-brinami', image: 'brinami', place: 'Brinamì, gelateria', background: '#ffb3c8', color: '#3a0d20',
+  },
+]
+export interface Style { template: TemplateKey, name: string, text: string, fits: string, site: string, image: string, place: string, background: string, color: string }
 
 export const steps = [
   { title: 'Ci mandi il menu', text: 'Con il logo e gli allergeni. Le foto anche dopo.' },

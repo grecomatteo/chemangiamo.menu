@@ -1,5 +1,6 @@
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { launched, samplePrices } from '../app/landing/content'
+import { launched, samplePrices, styles } from '../app/landing/content'
 import { fitLine, lineWidth } from '../app/landing/letters'
 import { addressName, signLines, syllables } from '../app/landing/sign'
 
@@ -18,6 +19,11 @@ describe('lettere del marchio', () => {
 
 it('non si va online con i prezzi di esempio', () => {
   expect(launched && samplePrices).toBe(false)
+})
+
+it.each(styles)('il template $name ha la sua demo e le sue schermate', ({ template, site, image }) => {
+  expect(JSON.parse(readFileSync(`clienti/${site}/cliente.json`, 'utf8')).template).toBe(template)
+  for (const screen of ['copertina', 'menu']) expect(existsSync(`public/landing/${image}-${screen}.webp`)).toBe(true)
 })
 
 describe('insegna', () => {

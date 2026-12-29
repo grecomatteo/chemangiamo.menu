@@ -6,7 +6,7 @@ Come sono fatte le pagine di Che Mangiamo. Logo, tono e immagini per i social st
 
 | Dove | Aspetto | File |
 | --- | --- | --- |
-| Landing, `/clienti`, pagine di errore | Un cartello: giallo pieno, lettere enormi | `app/landing/brand.css`, `app/components/landing` |
+| Landing, `/clienti`, `/template`, pagine di errore | Un cartello: giallo pieno, lettere enormi | `app/landing/brand.css`, `app/components/landing` |
 | Admin | Uno strumento: fondo neutro, giallo con misura | `app/assets/admin.css`, `app/components/admin` |
 | Menu dei clienti | Colori e font del locale, mai i nostri | `app/templates`, regole in [nuovo-template.md](nuovo-template.md) |
 
