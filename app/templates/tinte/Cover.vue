@@ -89,6 +89,7 @@ footer a { text-underline-offset: 4px; }
 footer p { color: var(--muted); }
 .note { white-space: pre-line; }
 
+@media (max-width: 350px) { .bite:not(.ritaglio) { right: -46px; } }
 @media (min-width: 900px) {
   .home { --edge: 48px; }
   .hero { flex-direction: row; align-items: center; min-height: min(86svh, 860px); }

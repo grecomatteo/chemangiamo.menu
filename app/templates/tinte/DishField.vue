@@ -35,8 +35,8 @@ const size = computed(() => item.name.length > 48 ? 'longer' : item.name.length 
 
 <style scoped>
 /* Le misure seguono la larghezza del campo (--u è un centesimo), così il disegno è lo stesso da telefono e su tre colonne. */
-.dish { --u: min(1cqw, 5.4px); --edge: max(5.5 * var(--u), var(--side, 0px)); --photo: calc(78 * var(--u)); --out: calc(-25 * var(--u)); position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: calc(8 * var(--u)) var(--edge) calc(5.5 * var(--u)); }
-.dish.ritaglio { --photo: calc(62 * var(--u)); --out: calc(-9 * var(--u)); --stand: 0 100%; }
+.dish { --u: min(1cqw, 5.4px); --edge: max(5.5 * var(--u), var(--side, 0px)); --photo: calc(78 * var(--u)); --out: calc(-19.5 * var(--u) - var(--edge)); position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: calc(8 * var(--u)) var(--edge) calc(5.5 * var(--u)); }
+.dish.ritaglio { --photo: calc(62 * var(--u)); --out: calc(-3.5 * var(--u) - var(--edge)); --stand: 0 100%; }
 /* Un nome di più parole va a capo prima della foto; una parola sola può passarle sopra. */
 h3 { position: relative; text-box: normal; z-index: 1; align-self: flex-start; min-width: min-content; max-width: calc(66 * var(--u)); font-size: min(calc(14.4 * var(--u)), calc(134 * var(--u)) / var(--letters)); }
 h3.long { font-size: min(calc(11 * var(--u)), calc(134 * var(--u)) / var(--letters)); }
@@ -49,7 +49,7 @@ h3 button::after { content: ''; position: absolute; inset: -100rem; }
 .ritaglio .body { min-height: calc(56 * var(--u)); }
 .photo { position: absolute; right: var(--out); bottom: calc(-10 * var(--u)); width: var(--photo); aspect-ratio: 1; }
 .ritaglio .photo { bottom: calc(-1 * var(--u)); aspect-ratio: auto; height: calc(56 * var(--u)); }
-.words { position: relative; width: calc(43.5 * var(--u) - var(--edge)); font-size: clamp(1rem, calc(4.4 * var(--u)), 1.1875rem); font-weight: 600; line-height: 1.3; }
+.words { position: relative; width: calc(41 * var(--u) - var(--edge)); font-size: clamp(1rem, calc(4.4 * var(--u)), 1.1875rem); font-weight: 600; line-height: 1.3; }
 .words > * + * { margin-top: 10px; }
 .words p { overflow-wrap: break-word; }
 /* Per intero nella scheda che si apre. */
