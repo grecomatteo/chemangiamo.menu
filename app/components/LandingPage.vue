@@ -16,6 +16,7 @@ useSearchData(siteData)
       <LandingClientsBand />
       <LandingExamplesSection />
       <LandingPriceDemo />
+      <LandingStylesSection />
       <LandingSignSection v-model="place" />
       <LandingStepsSection />
       <LandingPricesSection @choose="plan = $event" />

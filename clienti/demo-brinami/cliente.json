@@ -4,8 +4,8 @@
   "address": "Lungomare Est 40, Rimini",
   "hours": "Tutti i giorni, 11:00 – 24:00",
   "cover": "foto/copertina.webp",
-  "plan": "assaggio",
-  "template": "vetrina",
+  "plan": "degustazione",
+  "template": "storie",
   "theme": {
     "colors": {
       "background": "#ffe4ec",
