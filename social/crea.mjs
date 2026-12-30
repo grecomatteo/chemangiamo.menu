@@ -115,7 +115,8 @@ for (const [name, video] of videos.filter(([name]) => name.startsWith(only))) {
     writeFileSync(`${out}${name}.wav`, soundtrack(video, voices))
     const encoder = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', `${out}${name}.wav`,
       '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-      '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', `${out}${name}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] })
+      // Il volume a cui le app portano tutti i video: più basso, in mezzo agli altri sembra spento.
+      '-af', 'loudnorm=I=-14:TP=-1.5:LRA=7', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', `${out}${name}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] })
     const total = video.length * FPS
     for (let i = 0; i < Math.round(total); i += TABS) {
       const images = await Promise.all(tabs.slice(0, total - i).map((tab, n) => draw(tab, (i + n) / FPS)))

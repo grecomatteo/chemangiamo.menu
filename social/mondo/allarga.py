@@ -2,8 +2,8 @@
 
     node social/crea.mjs 12 voci                        scrive quando parla chi, e quanto forte
     <python con bpy> social/mondo/allarga.py            fa i fotogrammi (circa mezz'ora la prima volta)
-    <python con bpy> social/mondo/allarga.py finale     gli stessi, più nitidi e molto più lenti
-    <python con bpy> social/mondo/allarga.py prova      un fotogramma piccolo per inquadratura
+    <python con bpy> social/mondo/allarga.py finale     gli stessi, più nitidi: circa un'ora
+    <python con bpy> social/mondo/allarga.py prova      un fotogramma piccolo per inquadratura, a metà; con `prova 0.9` quasi alla fine
 
 Dodici pose al secondo, come un pupazzo animato a passo uno. Una posa già fatta non si rifà: nome del file = pose e inquadratura.
 """
@@ -21,18 +21,24 @@ from bpy_extras.object_utils import world_to_camera_view
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 import trattoria as t  # noqa: E402
+from telefono import Phone  # noqa: E402
 
 FPS = 12
 TRY = 'prova' in sys.argv
-only = [arg for arg in sys.argv[1:] if arg not in ('prova', 'finale')]
-WIDTH, HEIGHT, SAMPLES = (270, 480, 12) if TRY else (810, 1440, 24) if 'finale' in sys.argv else (648, 1152, 12)
+MOMENT = next((float(arg) for arg in sys.argv[1:] if arg[0].isdigit()), 0.5)
+only = [arg for arg in sys.argv[1:] if arg not in ('prova', 'finale') and not arg[0].isdigit()]
+WIDTH, HEIGHT, SAMPLES = (810, 1440, 12) if 'finale' in sys.argv else (270, 480, 12) if TRY else (648, 1152, 12)
 OUT = os.path.join(t.HERE, '..', '.uscita', 'mondo', 'allarga')
 os.makedirs(OUT, exist_ok=True)
 VOICES = json.load(open(os.path.join(OUT, 'voci.json')))
 
 
+began = 0
+
+
 def talk(who, now):
-    """Quanto è aperta la bocca, a scatti: poche posizioni, come le bocche di ricambio dei pupazzi."""
+    """Quanto è aperta la bocca, a scatti: poche posizioni, come le bocche di ricambio dei pupazzi. `now` parte dall'inizio della ripresa."""
+    now += began
     for line in VOICES:
         if line['who'] == who and line['from'] <= now < line['to']:
             level = line['level'][int((now - line['from']) * 30): int((now - line['from']) * 30) + 3]
@@ -65,24 +71,16 @@ def apre(now):
 
 def formiche(now):
     near = ease(now, 0, 0.35)
-    return dict(mo=dict(look=(0.9, 0.55), mouth=talk('mo', now + 1.5), mood='scettico', arms=(-0.8, 0.35), lean=11 * near), mo_move=(-1.2 * (1 - near), 0, 0),
+    return dict(mo=dict(look=(0.9, 0.55), mouth=talk('mo', now), mood='scettico', arms=(-0.8, 0.35), lean=11 * near), mo_move=(-1.2 * (1 - near), 0, 0),
                 pi=dict(look=(-0.8, 0.1), mood='scettico', arms=(-0.8, -0.6), blink=blink(now, 0.9)))
 
 
 def rag(now):
-    return dict(mo=dict(look=(-0.75 + 0.5 * ease(now, 0.2, 0.3), 0.15), mouth=talk('mo', now + 5) * 0.8, mood='scettico', arms=(-0.8, -0.8), nod=7, blink=blink(now, 0.7)))
+    return dict(mo=dict(look=(-0.75 + 0.5 * ease(now, 0.2, 0.3), 0.15), mouth=talk('mo', now) * 0.8, mood='scettico', arms=(-0.8, -0.8), nod=7, blink=blink(now, 0.7)))
 
 
 def u(now):
-    return dict(mo=dict(look=(0.8, 0.1), mouth=max(0.25, talk('mo', now + 6.85)), mood='stupito', arms=(-0.8, -0.2), nod=3))
-
-
-def ragu(now):
-    glad = now < 0.95
-    up = hop(now, 0, 0.45)
-    return dict(mo=dict(look=(0.2, -0.3) if glad else (0.9, -0.1), mouth=max(0.35 if glad else 0, talk('mo', now + 7.5)), mood='contento' if glad else 'scettico', arms=(0.95, 0.95) if glad else (-0.7, 0.45),
-                        squash=1 + 0.1 * up - (0.08 if 0.45 <= now < 0.55 else 0), lean=0 if glad else 7), mo_move=(0, 0, 0.9 * up),
-                pi=dict(look=(-0.8, -0.3 * up), mood='scettico', arms=(-0.8, -0.6), blink=blink(now, 1.2)))
+    return dict(mo=dict(look=(0.8, 0.1), mouth=max(0.25, talk('mo', now)), mood='stupito', arms=(-0.8, -0.2), nod=3))
 
 
 def piatto(now):
@@ -93,19 +91,54 @@ def piatto(now):
     slow = ease(now, 2.3, 0.5)
     proud = 1.5 <= now < 2.9
     return dict(plate=(x, 3.4, 5.1 + 0.08 * math.sin(now * 9)),
-                mo=dict(look=((0.9, -0.2) if now < 2.3 else (0.9 - 0.9 * slow, -0.2 + 0.2 * slow)) if after else (here, -0.85), mouth=max(talk('mo', now + 10.7), 0.3 if 0.5 < now < 1.7 else 0), mood='scettico' if now > 2.3 else 'contento',
+                mo=dict(look=((0.9, -0.2) if now < 2.3 else (0.9 - 0.9 * slow, -0.2 + 0.2 * slow)) if after else (here, -0.85), mouth=max(talk('mo', now), 0.3 if 0.5 < now < 1.7 else 0), mood='scettico' if now > 2.3 else 'contento',
                         arms=(-0.6, 0.7) if now < 1.6 else (-0.8, -0.8), nod=-7 if not after else 0, blink=blink(now, 2.9)), mo_turn=-0.42 * slow,
-                pi=dict(look=(there, -0.8) if not proud and not after else (-0.75, 0), mouth=talk('pidieffe', now + 10.7), arms=(-0.7, 0.9 if proud else -0.6), nod=-4 if proud else 0, mood='contento' if proud else 'scettico', blink=blink(now, 2.0)))
+                pi=dict(look=(there, -0.8) if not proud and not after else (-0.75, 0), mouth=talk('pidieffe', now), arms=(-0.7, 0.9 if proud else -0.6), nod=-4 if proud else 0, mood='contento' if proud else 'scettico', blink=blink(now, 2.0)))
 
+
+def telefono(now):
+    """Il telefono cade dall'alto, si accende, e tutti e due si girano a guardarlo."""
+    fall = min(1, now / 0.25)
+    jolt = hop(now, 0.25, 0.25)
+    on = now >= 0.42
+    return dict(phone=(0, -1.6, 7 * (1 - fall ** 2), 0), screen=dict(on=1.0 if on else 0.0, scroll=0.0),
+                mo=dict(look=(0.8, 0.25 if fall == 1 else -0.8), mouth=0.45 if on else 0, mood='stupito' if on else 'scettico', arms=(-0.5, 0.2 if on else -0.7), lean=6 * ease(now, 0.4, 0.3)), mo_move=(0, 0, 0.35 * jolt),
+                pi=dict(look=(-0.85, 0.2 if fall == 1 else -0.8), mood='scettico' if not on else 'stupito', arms=(-0.7, -0.7), lean=-5 * ease(now, 0.4, 0.3)), pi_move=(0, 0, 0.35 * jolt))
+
+
+def schermo(now):
+    slow = min(1, max(0, (now - 0.15) / 0.65))
+    return dict(phone=(0, 0, 0, 0), screen=dict(on=1.0, scroll=slow * slow * (3 - 2 * slow)))
+
+
+def tocca(now):
+    up = ease(now, 0.1, 0.25)
+    away = ease(now, 0.75, 0.3)
+    joy = hop(now, 1.1, 0.4) + 0.6 * hop(now, 1.5, 0.35)
+    return dict(phone=(0.8, -0.22, 0, -0.1), screen=dict(on=1.0, card=ease(now, 0.42, 0.35)),
+                mo=dict(look=(0.9, -0.15) if now < 1.05 else (0.15, 0.05), mouth=max(talk('mo', now), 0.35 if 0.75 < now < 1.1 else 0), arms=(-0.4 + 1.3 * away, -0.7 + 1.65 * up - 0.75 * away), lean=6 * up - 6 * away, squash=1 + 0.08 * joy), mo_move=(0.12 * up - 0.3 * away, 0, 0.45 * joy))
+
+
+def foto(now):
+    near = ease(now, 0.05, 0.45)
+    return dict(phone=(-0.72, -0.5, 0, 0.1), screen=dict(on=1.0, card=1.0),
+                pi=dict(look=(-0.9, 0.05) if now < 1.25 else (0, 0), mouth=talk('pidieffe', now), mood='scettico' if now > 1.25 else 'contento', arms=(-0.2, -0.7), lean=-6 * near, blink=blink(now, 0.55, 1.4)), pi_move=(0.7 * (1 - near), 0, 0))
+
+
+SIDES = dict(mo_at=(-2.0, 0.2, 0, 0.42), pi_at=(2.0, 0.2, 0, -0.38))
+NOBODY = dict(mo_at=(-9, 6, 0, 0), pi_at=(9, 6, 0, 0))
 
 # nome: (inizio, durata, pose, dove stanno, inquadratura)
 SHOTS = {
-    'apre': (0, 1.5, apre, dict(mo_at=(-9, 6, 0, 0), pi_at=(0, 0, 0, 0.05)), dict(at=(0, -7.4, 2.5), aim=(0, 0, 2.2), focal=35, stop=0.13, focus=(0, -0.4, 2.1))),
+    'apre': (0, 1.5, apre, dict(mo_at=(-9, 6, 0, 0), pi_at=(0, 0, 0, 0.05)), dict(at=(0, -8.6, 2.9), aim=(0, 0, 2.35), focal=35, stop=0.13, focus=(0, -0.4, 2.1))),
     'formiche': (1.5, 1.5, formiche, dict(mo_at=(-1.1, -0.9, 0, 0.7), pi_at=(1.35, 0.3, 0, -0.35)), dict(at=(-0.4, -12.2, 3.2), aim=(0, 0, 2.35), focal=35, stop=0.14, focus=(-0.6, -1.2, 1.9))),
-    'rag': (5, 0.95, rag, dict(mo_at=(0, 0, 0, 0), pi_at=(9, 6, 0, 0)), dict(at=(0, -7.2, 1.7), aim=(0, 0, 1.8), focal=35, stop=0.11, focus=(0, -0.9, 1.9))),
-    'u': (6.85, 0.65, u, dict(mo_at=(0, 0, 0, 0), pi_at=(9, 6, 0, 0)), dict(at=(0, -6.6, 1.8), aim=(0, 0, 1.85), focal=35, stop=0.11, focus=(0, -0.9, 1.9))),
-    'ragu': (7.5, 1.7, ragu, SIDE, WIDE),
-    'piatto': (10.7, 3.3, piatto, SIDE, dict(WIDE, aim=(0, 0, 3.1))),
+    'rag': (4.3, 0.8, rag, dict(mo_at=(0, 0, 0, 0), pi_at=(9, 6, 0, 0)), dict(at=(0, -8.4, 2.3), aim=(0, 0, 2.2), focal=35, stop=0.11, focus=(0, -0.9, 1.9))),
+    'u': (6.05, 0.7, u, dict(mo_at=(0, 0, 0, 0), pi_at=(9, 6, 0, 0)), dict(at=(0, -7.6, 2.4), aim=(0, 0, 2.25), focal=35, stop=0.11, focus=(0, -0.9, 1.9))),
+    'piatto': (6.75, 2.95, piatto, SIDE, dict(WIDE, aim=(0, 0, 3.1))),
+    'telefono': (9.7, 1.25, telefono, SIDES, dict(at=(0, -14.4, 3.3), aim=(0, 0, 2.35), focal=35, stop=0.16, focus=(0, -1.6, 1.8))),
+    'schermo': (10.95, 1.35, schermo, NOBODY, dict(at=(0, -5.25, 2.35), aim=(0, 0, 2.2), focal=35, stop=0.12, focus=(0, 0, 1.8))),
+    'tocca': (12.3, 2.0, tocca, dict(mo_at=(-1.05, 0, 0, 0.12), pi_at=(9, 6, 0, 0)), dict(at=(-0.42, -10.6, 2.8), aim=(-0.42, 0, 2.3), focal=35, stop=0.16, focus=(0, -0.6, 1.9))),
+    'foto': (14.3, 1.7, foto, dict(mo_at=(-9, 6, 0, 0), pi_at=(1.28, 0.1, 0, -0.2)), dict(at=(0.2, -9.9, 2.7), aim=(0.2, 0, 2.25), focal=35, stop=0.15, focus=(0, -0.5, 1.9))),
 }
 
 scene = bpy.context.scene
@@ -113,7 +146,7 @@ t.setup(scene, WIDTH, HEIGHT, SAMPLES)
 mo, pidieffe, lens = t.make_mo(), t.make_pidieffe(), t.camera(scene)
 plate = t.build_room()
 t.build_light(scene)
-plate_parts = [item for item in plate.children]
+phone = Phone('nonna-dritta', 318)
 
 
 def put(who, at, move=(0, 0, 0), turn=0):
@@ -123,10 +156,13 @@ def put(who, at, move=(0, 0, 0), turn=0):
 
 def pose(state, places):
     put(mo, places['mo_at'], state.get('mo_move', (0, 0, 0)), state.get('mo_turn', 0))
-    put(pidieffe, places['pi_at'])
+    put(pidieffe, places['pi_at'], state.get('pi_move', (0, 0, 0)))
     mo.pose(**state.get('mo', {}))
     pidieffe.pose(**state.get('pi', {}))
     plate.location = state.get('plate', (0, 80, 0))
+    *phone.root.location, phone.root.rotation_euler[2] = state.get('phone', (0, 80, 0, 0))
+    if 'screen' in state:
+        phone.show(**state['screen'])
     bpy.context.view_layer.update()
 
 
@@ -134,7 +170,7 @@ def zone(state):
     """Il pezzo di schermo che questa posa può cambiare, ombre comprese."""
     spots = []
     depth = bpy.context.evaluated_depsgraph_get()
-    groups = [who.root for who in (mo, pidieffe)] + ([plate] if 'plate' in state else [])
+    groups = [who.root for who in (mo, pidieffe)] + ([plate] if 'plate' in state else []) + ([phone.root] if 'phone' in state else [])
     for group in groups:
         for item in group.children_recursive:
             if item.type == 'EMPTY' or item.hide_render:
@@ -153,7 +189,7 @@ def rounded(value):
     return round(value, 2) if isinstance(value, float) else value
 
 
-code = hashlib.sha1(open(os.path.join(t.HERE, 'trattoria.py'), 'rb').read()).hexdigest()[:6]
+code = hashlib.sha1(b''.join(open(os.path.join(t.HERE, f'{name}.py'), 'rb').read() for name in ('trattoria', 'telefono'))).hexdigest()[:6]
 
 
 def shoot(path, area=None):
@@ -161,9 +197,9 @@ def shoot(path, area=None):
     if area:
         scene.render.border_min_x, scene.render.border_max_x, scene.render.border_min_y, scene.render.border_max_y = area
     scene.render.filepath = path
-    began = time.time()
+    clock = time.time()
     bpy.ops.render.render(write_still=True)
-    print(f'{os.path.basename(path)} {time.time() - began:.0f} s', flush=True)
+    print(f'{os.path.basename(path)} {time.time() - clock:.0f} s', flush=True)
 
 
 index = {}
@@ -171,7 +207,8 @@ for name, (start, length, act, places, look) in SHOTS.items():
     if only and name not in only:
         continue
     t.frame(lens, **look)
-    times = [length / 2] if TRY else [i / FPS for i in range(math.ceil(length * FPS))]
+    began = start
+    times = [length * MOMENT] if TRY else [i / FPS for i in range(math.ceil(length * FPS))]
     states = [act(now) for now in times]
     base = None
     if not TRY:

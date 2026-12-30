@@ -59,11 +59,11 @@ Serve Python 3.13 con `pip install bpy`, più playwright e ffmpeg. Per un episod
 1. **Copione.** Si parte solo da un copione e da personaggi approvati.
 2. **Voci.** Si registrano su ElevenLabs con le voci qui sopra, tutte le battute di un personaggio in un file solo, separate da pause. Il file va in `social/voci/` e le parole con i loro secondi in `battute.json`.
 3. **Montaggio.** In `social/video.ts` si aggiunge il video, con battute, scene e suoni. `node social/crea.mjs 12 voci` scrive quando parla chi, così le bocche si muovono a tempo.
-4. **Prova.** `python social/mondo/allarga.py prova` fa una foto piccola per inquadratura; `personaggi.py` fotografa solo i personaggi, e con `ritagli` rifà Mo senza sfondo.
-5. **Fotogrammi.** `python social/mondo/allarga.py` impiega circa mezz'ora; con `finale` escono più nitidi e ci vuole molto di più. Quelli già pronti si riusano, ma toccando `trattoria.py` si rifanno tutti.
+4. **Prova.** `python social/mondo/allarga.py prova` fa una foto piccola per inquadratura (`prova 0.9` quasi alla fine); `bozza` fa tutti i fotogrammi in piccolo, in circa sei minuti: qui si correggono ritmo e sottotitoli. `personaggi.py` fotografa solo i personaggi, e con `ritagli` rifà Mo senza sfondo.
+5. **Fotogrammi.** `python social/mondo/allarga.py` impiega circa mezz'ora; con `finale` escono più nitidi, in circa un'ora, e servono quando si deve leggere uno schermo. Dopo una bozza si svuota prima `.uscita/mondo/allarga` (tranne `voci.json`). I fotogrammi già pronti si riusano, ma toccando `trattoria.py` o `telefono.py` si rifanno tutti.
 6. **Video.** `node social/crea.mjs 12 prova` dà un foglio per controllare in fretta, `node social/crea.mjs 12` il video in `social/.uscita/`.
 
-`.uscita` non sta nella repo: il video finito si copia nella libreria del progetto. Il video «Allarga» che c'è ora segue la prima storia, scartata perché non se ne capiva lo scopo: è un esempio di come si gira, non un video da usare.
+`.uscita` non sta nella repo: il video finito si copia nella libreria del progetto.
 
 ## Schede dei video
 
@@ -72,7 +72,7 @@ Battute, scene e secondi stanno in [social/copioni.md](../social/copioni.md); Tr
 | | Scopo: chi lo guarda capisce che | Secondi | Finale | Stato |
 | --- | --- | --- | --- | --- |
 | Trovata | Mo siamo noi, e rifacciamo i menu | Da misurare | Lungo | Proposta |
-| 1. Allarga, versione A | Il PDF fa faticare il cliente, il nostro menu no | 18 | Corto | Da provare in video, scelta di Matteo |
+| 1. Allarga, versione A | Il PDF fa faticare il cliente, il nostro menu no | 18 | Corto | Video di prova fatto, da confrontare con la B |
 | 1. Due tavoli, versione B | Lo stesso, con i due menu a confronto | 18 | Corto | Da provare in video, scelta di Matteo |
 | 2. Fermo al 2019 | Con noi il prezzo si cambia dal telefono | 16 | Corto | Proposta |
 | 3. Ottima scelta | Con noi un piatto finito si toglie con un tocco | 16 | Corto | Proposta |

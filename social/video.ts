@@ -25,7 +25,7 @@ export interface Line {
   /** Quanto in basso sta il sottotitolo, se quello solito copre una faccia. */
   y?: number
 }
-export interface Video { length: number, scenes: Scene[], sounds: Sound[], /** Quando suona la base ritmica. */ music: [number, number][], voice?: Line[] }
+export interface Video { length: number, scenes: Scene[], sounds: Sound[], /** Quando suona la base ritmica. */ music: [number, number][], voice?: Line[], /** Una scritta che resta sopra le scene. */ over?: (time: number) => string }
 
 /** Quanto è forte la voce in ogni fotogramma: la scrive crea.mjs, e muove la bocca di chi parla. */
 type Word = [word: string, start: number, end: number]
@@ -272,33 +272,42 @@ const closeUp = (width: number, slide = 0) => {
 }
 /** Tra uno zoom e l'altro la misura cambia in proporzione, come con due dita. */
 const pinch = (from: number, to: number, amount: number) => from * (to / from) ** amount
-const mo = (at: number, from: number, to: number, more: Partial<Line> = {}): Line => ({ at, who: 'mo', take: 'allarga-mo', from, to, ...more })
-const pidieffe = (at: number, from: number, to: number, more: Partial<Line> = {}): Line => ({ at, who: 'pidieffe', take: 'allarga-pidieffe', from, to, ...more })
-const ALLARGA_END = 14
-const HIGH = 270
+const say = (who: string, take: string) => (at: number, from: number, to: number, more: Partial<Line> = {}): Line => ({ at, who, take, from, to, ...more })
+const [mo, pidieffe] = [say('mo', 'allarga-mo'), say('pidieffe', 'allarga-pidieffe')]
+/** Di chi è il problema: resta in alto nei primi secondi, con la fascia della voce del marchio. */
+const about = (lines: string[], until: number) => (time: number) => time > until ? '' : lines.map((line, i) =>
+  `<div style="left:0;top:${262 + i * 104}px;width:1080px;display:flex;justify-content:center;opacity:${1 - ease(time, until - 0.2, 0.2)}"><span style="padding:8px 32px 16px;background:${INK};color:${YELLOW};font-size:80px;line-height:1;font-weight:850;letter-spacing:-.02em;white-space:nowrap">${line}</span></div>`).join('')
+const ALLARGA_END = 16
+/** In alto, o subito sotto la scritta iniziale: mai sulle facce. */
+const [HIGH, UNDER] = [270, 500]
 const allarga: Video = {
   length: ALLARGA_END + QUICK,
-  music: [[1.5, 5], [7.5, 9], [ALLARGA_END, ALLARGA_END + QUICK]],
+  music: [[1.5, 4.3], [9.7, ALLARGA_END + QUICK]],
+  over: about(['Il tuo menu in PDF,', 'visto da un cliente'], 3),
   voice: [
-    pidieffe(0.1, 0.18, 1.3, { y: HIGH }), mo(1.55, 0.1, 1.5, { y: HIGH }), pidieffe(3.05, 1.52, 2.25, { y: 1000 }), pidieffe(3.95, 2.64, 3.7, { y: 1000 }), mo(5.1, 2.2, 2.8, { y: HIGH }), pidieffe(5.9, 4.1, 5.05, { y: 1000 }), mo(6.9, 3.3, 3.75, { y: HIGH }),
-    mo(7.55, 4.1, 5.1, { written: true }), mo(8.5, 5.25, 5.95, { y: 620 }), pidieffe(9.3, 6.16, 7.5, { y: 1000 }), mo(10.9, 6.45, 7.76, { y: 240 }), pidieffe(12.25, 8.12, 9.3, { y: HIGH }), inviteVoice(ALLARGA_END, { to: 1.15 }),
+    pidieffe(0.1, 0.18, 1.3, { y: UNDER }), mo(1.55, 0.1, 1.5, { y: UNDER }), pidieffe(3.05, 1.52, 2.25, { y: 1000 }), mo(4.35, 2.2, 2.8, { y: HIGH }), pidieffe(5.1, 4.1, 5.03, { y: 1000 }), mo(6.1, 3.3, 3.94, { y: HIGH }),
+    mo(6.95, 6.45, 7.76, { y: 240 }), pidieffe(8.35, 8.12, 9.4, { y: HIGH }),
+    say('voce', 'allarga-voce')(9.85, 0.24, 2.6, { y: HIGH }), say('mo', 'allarga-mo-2')(12.4, 0.05, 1.9, { y: HIGH }), say('pidieffe', 'allarga-pidieffe-2')(14.35, 0.15, 1.7, { y: HIGH }), inviteVoice(ALLARGA_END, { to: 1.15, at: ALLARGA_END }),
   ],
   scenes: [
     { at: 0, html: shot('allarga', 'apre', 1.5, 0.09) },
     { at: 1.5, html: shot('allarga', 'formiche', 1.5) },
-    // Due «Di più», due zoom: dal foglio intero a tre lettere.
-    { at: 3, html: time => closeUp(time < 1 ? pinch(FAR, NEAR, glide(time, 0.15, 0.45)) : pinch(NEAR, LETTERS, glide(time, 1.1, 0.45))) },
-    { at: 5, html: shot('allarga', 'rag', 0.95) },
-    { at: 5.95, html: time => closeUp(LETTERS, 0.96 * glide(time, 0.25, 0.4)) },
-    { at: 6.85, html: shot('allarga', 'u', 0.65) },
-    { at: 7.5, html: time => shot('allarga', 'ragu', 1.7)(time) + block(['RAGÙ'], 760, { x: 160, y: 250, time, room: 330, color: YELLOW }).html },
-    { at: 9.2, html: time => closeUp(LETTERS, 0.96 - 1.9 * glide(time, 0.35, 0.3) - 1.05 * glide(time, 0.95, 0.35)) },
-    { at: 10.7, html: shot('allarga', 'piatto', 3.3, 0.07) },
+    // Un «Di più» solo, e dal foglio si finisce dentro tre lettere.
+    { at: 3, html: time => closeUp(pinch(1.2, LETTERS, glide(time, 0.2, 0.85))) },
+    { at: 4.3, html: shot('allarga', 'rag', 0.8) },
+    { at: 5.1, html: time => closeUp(LETTERS, 0.96 * glide(time, 0.3, 0.4)) },
+    { at: 6.05, html: shot('allarga', 'u', 0.7) },
+    { at: 6.75, html: shot('allarga', 'piatto', 2.95, 0.07) },
+    // La svolta: arriva il telefono con il menu fatto da noi.
+    { at: 9.7, html: shot('allarga', 'telefono', 1.25, 0.06) },
+    { at: 10.95, html: shot('allarga', 'schermo', 1.35, 0.04) },
+    { at: 12.3, html: shot('allarga', 'tocca', 2) },
+    { at: 14.3, html: shot('allarga', 'foto', 1.7, 0.08) },
     { at: ALLARGA_END, html: quick },
   ],
   sounds: [
-    { at: 0, kind: 'colpo' }, { at: 1.5, kind: 'colpo' }, { at: 3.2, kind: 'soffio' }, { at: 4.15, kind: 'soffio' }, { at: 5, kind: 'stop' }, { at: 6.2, kind: 'soffio' }, { at: 7.5, kind: 'colpo' }, { at: 9.2, kind: 'stop' },
-    { at: 9.55, kind: 'soffio' }, { at: 10.15, kind: 'soffio' }, { at: 10.8, kind: 'campanello' }, ...inviteSounds(ALLARGA_END, PACE),
+    { at: 0, kind: 'colpo' }, { at: 1.5, kind: 'colpo' }, { at: 3.3, kind: 'soffio' }, { at: 4.3, kind: 'stop' }, { at: 5.45, kind: 'soffio' }, { at: 6.85, kind: 'soffio' },
+    { at: 9.95, kind: 'colpo' }, { at: 10.12, kind: 'campanello' }, { at: 11.25, kind: 'soffio' }, { at: 12.7, kind: 'tocco' }, { at: 12.75, kind: 'soffio' }, { at: 13.4, kind: 'colpo' }, ...inviteSounds(ALLARGA_END, PACE),
   ],
 }
 
@@ -307,7 +316,7 @@ export const videos: Record<string, Video> = { '00-chiusura': chiusura, '12-alla
 /** Fascia e scritta di ogni voce, così si capisce chi parla anche senza audio. */
 const BANDS: Record<string, [back: string, ink: string]> = { voce: [INK, YELLOW], mo: [YELLOW, INK], pidieffe: [WHITE, INK] }
 /** Divide le parole in righe da leggere d'un fiato: si va a capo a ogni pausa, e una riga lunga si spezza dove non lascia in fondo un «è» o un «non». */
-const LONGEST = 20
+const LONGEST = 22
 export function captions(words: Word[]) {
   const lines: Word[] = []
   const say = (part: Word[]) => part.map(([word]) => word).join(' ')
@@ -339,10 +348,10 @@ function caption(who: string, words: Word[], time: number, y = CAPTION_Y) {
 }
 
 export function frame(name: string, time: number): string {
-  const { scenes, voice = [] } = videos[name]!
+  const { scenes, voice = [], over } = videos[name]!
   const spoken = (levels[name] ?? []).map((line, i) => ({ ...line, caption: voice[i]?.caption, written: voice[i]?.written, y: voice[i]?.y, say: voice[i]?.say })).filter(({ from, to }) => time >= from && time < to)
   talking = Object.fromEntries(spoken.map(({ who, from, level }) => [who, level[Math.floor((time - from) * 30)] ?? 0]))
   const scene = scenes.findLast(({ at }) => at <= time)!
-  return scene.html(time - scene.at) + spoken.filter(({ caption }) => caption).map(({ say, caption }) =>
+  return scene.html(time - scene.at) + (over?.(time) ?? '') + spoken.filter(({ caption }) => caption).map(({ say, caption }) =>
     `<div style="left:90px;top:${caption}px;width:900px;display:flex;justify-content:center"><span style="padding:14px 30px 18px;border-radius:18px;background:${INK};color:${WHITE};font-size:56px;font-weight:700">${say}</span></div>`).join('') + spoken.filter(({ words, written }) => words && !written).map(({ who, from, words, y }) => caption(who, words!, time - from, y)).join('')
 }
