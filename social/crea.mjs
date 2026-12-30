@@ -4,6 +4,7 @@
  *   node social/crea.mjs                  tutto
  *   node social/crea.mjs 02               solo ciò che comincia con 02
  *   node social/crea.mjs 03 prova         un foglio di fotogrammi, per controllare in fretta
+ *   node social/crea.mjs 12 voci          solo i tempi delle voci, che servono alle scene in tre dimensioni di mondo/
  */
 import { execFileSync, spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -90,8 +91,15 @@ await page.close()
 
 for (const [name, video] of videos.filter(([name]) => name.startsWith(only))) {
   const voices = video.voice ? record(video.voice) : []
+  if (mode === 'voci') {
+    mkdirSync(`${out}mondo/${name.slice(3)}`, { recursive: true })
+    writeFileSync(`${out}mondo/${name.slice(3)}/voci.json`, JSON.stringify(voices.map(({ line }) => line)))
+    continue
+  }
   const tabs = await Promise.all(Array.from({ length: TABS }, () => open(1920)))
   await Promise.all(tabs.map(tab => tab.evaluate(([name, lines]) => window.setLevels(name, lines), [name, voices.map(({ line }) => line)])))
+  const film = `${out}mondo/${name.slice(3)}/indice.json`
+  if (existsSync(film)) await Promise.all(tabs.map(tab => tab.evaluate(([name, film]) => window.setFilm(name, film), [name.slice(3), JSON.parse(readFileSync(film, 'utf8'))])))
   const draw = async (tab, time) => {
     await tab.evaluate(([name, time]) => window.drawFrame(name, time), [name, time])
     return shot(tab)

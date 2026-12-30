@@ -243,83 +243,54 @@ const mascotte: Video = {
   sounds: [{ at: 1, kind: 'tocco' }, { at: 1.7, kind: 'soffio' }, ...GLYPHS.map((_, i) => ({ at: 3 + i * 0.3, kind: 'tocco' as const })), { at: 6.5, kind: 'colpo' }, { at: 9, kind: 'colpo' }, { at: 10.9, kind: 'campanello' }, { at: 11.5, kind: 'colpo' }],
 }
 
-// --- Mo e Pidieffe: «Allarga». Mo prova a leggere una parola sola, e intanto il piatto passa.
-const FLOOR = 1330
-const SKY = '#8fb8ff'
-const ROOM = fill(SKY) + `<div style="left:0;top:${FLOOR - 60}px;width:1080px;height:700px;background:#79a6f5"></div>`
-const stand = (name: 'mo' | 'pidieffe', pose: Pose, center: number, size: number) => mascot(name, pose, center - size / 2, FLOOR - size * 0.96, size)
-/** Il foglio di Pidieffe, largo 1080 e scritto minuscolo. La camera inquadra `width` unità attorno a un punto. */
-const SHEET: [string, string[]][] = [
-  ['ANTIPASTI', ['Bruschetta al pomodoro', 'Tagliere della casa', 'Fiori di zucca', 'Insalata di mare', 'Polenta e funghi']],
-  ['PRIMI', ['Lasagna al forno', 'Penne al ragù', 'Spaghetti alle vongole', 'Gnocchi al pesto', 'Risotto alla zucca', 'Zuppa del giorno']],
-  ['SECONDI', ['Polpette al sugo', 'Tagliata e patate', 'Parmigiana', 'Orata al forno', 'Pollo alla griglia', 'Fritto misto']],
-  ['CONTORNI', ['Patate al forno', 'Insalata mista', 'Verdure grigliate', 'Cicoria']],
-  ['DOLCI', ['Tiramisù', 'Panna cotta', 'Crostata', 'Babà']],
-]
-const [RAGU_X, RAGU_Y] = [274, 484]
-const sheetText = (() => {
-  let y = 150
-  return SHEET.map(([name, dishes]) => {
-    y += 62
-    return `<text x="540" y="${y}" text-anchor="middle" font-size="24" letter-spacing="5">${name}</text>` + dishes.map((dish, i) => {
-      y += 30
-      const left = 'x="200" font-size="20"'
-      // «rag» e «ù» sono staccate: così si sa di preciso dove finisce lo schermo di chi legge.
-      const words = dish === 'Penne al ragù' ? `<text x="${RAGU_X - 6}" y="${y}" font-size="20" text-anchor="end">Penne al</text><text x="${RAGU_X}" y="${y}" font-size="20" textLength="26">rag</text><text x="${RAGU_X + 26.4}" y="${y}" font-size="20">ù</text>` : `<text ${left} y="${y}">${dish}</text>`
-      return `${words}<path d="M480 ${y}H840" stroke="#777" stroke-width="1.6" stroke-dasharray="1.6 5"/><text x="880" y="${y}" font-size="20" text-anchor="end">${8 + (i * 5 + dish.length) % 9},00</text>`
-    }).join('')
-  }).join('')
-})()
-function camera(x: number, y: number, width: number) {
-  const height = width * 1920 / 1080
-  // Il punto guardato sta a un terzo dello schermo: sotto ci sono il sottotitolo e Mo.
-  return `<svg viewBox="${x - width / 2} ${y - height * 0.33} ${width} ${height}" width="1080" height="1920" style="left:0;top:0"><rect x="-3000" y="-3000" width="7000" height="8000" fill="#6b6b6b"/><rect y="20" width="1080" height="1500" fill="#fff"/><g font-family="Liberation Serif, Times New Roman, serif" fill="#222"><text x="540" y="120" text-anchor="middle" font-size="44" letter-spacing="8">MENU</text>${sheetText}</g></svg>`
+// --- Mo e Pidieffe: «Allarga», in trattoria. Le scene sono in tre dimensioni: le fa mondo/allarga.py, qui si montano.
+interface Film { fps: number, shots: Record<string, { base: string, area: [left: number, right: number, bottom: number, top: number], frames: (string | null)[] }> }
+const films: Record<string, Film> = {}
+export const setFilm = (name: string, film: Film) => { films[name] = film }
+const still = (name: string, file: string, style: string) => `<img src=".uscita/mondo/${name}/${file}" style="${style}">`
+/** Una ripresa: la foto di base e sopra il pezzo che si muove. La camera avanza piano, di `push`, verso il punto guardato. */
+const shot = (name: string, take: string, length: number, push = 0.05) => (time: number) => {
+  const { fps, shots } = films[name]!
+  const { base, area: [left, right, bottom, top], frames } = shots[take]!
+  const piece = frames[Math.min(frames.length - 1, Math.floor(time * fps + 1e-6))]
+  return `<div style="inset:0;transform-origin:50% 48%;scale:${1.004 + push * time / length}">${still(name, base, 'left:0;top:0;width:1080px;height:1920px')}`
+    + (piece ? still(name, piece, `left:${left * 1080}px;top:${(1 - top) * 1920}px;width:${(right - left) * 1080}px;height:${(top - bottom) * 1920}px`) : '') + '</div>'
 }
-const RAG = RAGU_X + 13
-const reader = (pose: Pose) => mascot('mo', { mouth: talk('mo') * 0.7, arms: [-0.8, -0.8], ...pose }, 330, 1010, 440)
-/** Un piatto vero che attraversa la sala, visto dall'alto. */
-const plate = (x: number, y: number, size: number, turn: number) => `<div style="left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 9px ${INK};rotate:${turn}deg"><img src="../clienti/demo-nonna-dritta/foto/penne.webp" style="left:-5%;top:-4%;width:110%"></div>`
+/** Il foglio da vicino: `width` è quanto se ne vede, `slide` di quante schermate si è spostato chi legge. */
+const [FAR, NEAR, LETTERS] = [2.3, 0.42, 0.0675]
+const closeUp = (width: number, slide = 0) => {
+  const [file, full, wide] = width > NEAR ? ['foglio-1', FAR, 1] as const : width > LETTERS * 1.01 ? ['foglio-2', NEAR, 1] as const : ['foglio-3', LETTERS, 5] as const
+  return `<div style="inset:0;overflow:hidden"><div style="left:${-(wide - 1) * 540 - slide * 1080}px;top:0;width:${wide * 1080}px;height:1920px;transform-origin:50% 33%;scale:${full / width}">${still('allarga', `${file}.jpg`, `left:0;top:0;width:100%;height:100%`)}</div></div>`
+}
+/** Tra uno zoom e l'altro la misura cambia in proporzione, come con due dita. */
+const pinch = (from: number, to: number, amount: number) => from * (to / from) ** amount
 const mo = (at: number, from: number, to: number, more: Partial<Line> = {}): Line => ({ at, who: 'mo', take: 'allarga-mo', from, to, ...more })
 const pidieffe = (at: number, from: number, to: number, more: Partial<Line> = {}): Line => ({ at, who: 'pidieffe', take: 'allarga-pidieffe', from, to, ...more })
 const ALLARGA_END = 14
+const HIGH = 270
 const allarga: Video = {
   length: ALLARGA_END + QUICK,
   music: [[1.5, 5], [7.5, 9], [ALLARGA_END, ALLARGA_END + QUICK]],
   voice: [
-    pidieffe(0.1, 0.18, 1.3, { y: 270 }), mo(1.55, 0.1, 1.5, { y: 270 }), pidieffe(3.05, 1.52, 2.25), pidieffe(3.95, 2.64, 3.7), mo(5.1, 2.2, 2.8), pidieffe(5.9, 4.1, 5.05), mo(6.95, 3.3, 3.75),
-    mo(7.55, 4.1, 5.1, { written: true }), mo(8.5, 5.25, 5.95, { y: 700 }), pidieffe(9.3, 6.16, 7.5), mo(10.9, 6.45, 7.76, { y: 270 }), pidieffe(12.25, 8.12, 9.3, { y: 270 }), inviteVoice(ALLARGA_END, { to: 1.15 }),
+    pidieffe(0.1, 0.18, 1.3, { y: HIGH }), mo(1.55, 0.1, 1.5, { y: HIGH }), pidieffe(3.05, 1.52, 2.25, { y: 1000 }), pidieffe(3.95, 2.64, 3.7, { y: 1000 }), mo(5.1, 2.2, 2.8, { y: HIGH }), pidieffe(5.9, 4.1, 5.05, { y: 1000 }), mo(6.9, 3.3, 3.75, { y: HIGH }),
+    mo(7.55, 4.1, 5.1, { written: true }), mo(8.5, 5.25, 5.95, { y: 620 }), pidieffe(9.3, 6.16, 7.5, { y: 1000 }), mo(10.9, 6.45, 7.76, { y: 240 }), pidieffe(12.25, 8.12, 9.3, { y: HIGH }), inviteVoice(ALLARGA_END, { to: 1.15 }),
   ],
   scenes: [
-    { at: 0, html: time => fill(SKY) + mascot('pidieffe', { mouth: talk('pidieffe'), look: [0, 0.3], arms: [-0.7, -0.7], squash: 1 + hop(time, 0, 0.3) * 0.04 }, -170, mix(420, 290, ease(time, 0, 0.3)), 1420) },
-    { at: 1.5, html: time => ROOM + stand('pidieffe', { arms: [-0.7, 0.3], look: [-0.8, 0.1], blink: blinks(time, [0.9]) }, 760, 820)
-      + stand('mo', { mood: 'scettico', mouth: talk('mo') * 0.8, look: [0.9, 0], arms: [-0.8, 0.5], lean: 10 * ease(time, 0, 0.5) }, mix(-200, 250, ease(time, 0, 0.35)), 560) },
-    // Due «Di più», due zoom: dal foglio intero a tre lettere. Poi lo schermo scorre di una lettera.
-    { at: 3, html: (time) => {
-      const width = mix(mix(1300, 330, glide(time, 0.15, 0.45)), 27, glide(time, 1.2, 0.45))
-      const near = glide(time, 0.15, 0.45)
-      const right = glide(time, 3.2, 0.5)
-      return camera(mix(mix(540, 430, near), RAG, glide(time, 1.2, 0.45)) + right * 26.5, mix(760, RAGU_Y, near), width)
-        + reader({ look: [mix(-0.2, 0.7, right), -0.9], mood: time > 3.9 ? 'stupito' : 'contento', blink: blinks(time, [2.8]) })
-    } },
-    { at: 7.5, html: time => fill(YELLOW) + block(['RAGÙ'], 900, { y: 270, time, room: 400 }).html
-      + stand('mo', time < 0.95 ? { mouth: Math.max(talk('mo'), 0.4), arms: [0.9, 0.9], squash: 1 + hop(time, 0, 0.5) * 0.12, wide: 1.05 } : { mood: 'scettico', mouth: talk('mo') * 0.7, look: [0.6, -0.5], arms: [-0.8, 0.4], lean: 5 }, 540, 560) },
-    { at: 9.2, html: (time) => {
-      const left = glide(time, 0.35, 0.3) * 52 + glide(time, 0.95, 0.35) * 60
-      return camera(RAG + 26.5 - left, RAGU_Y, 27) + reader({ mood: 'scettico', look: [mix(0.8, -0.9, ease(time, 0.3, 0.6)), -0.8] })
-    } },
-    { at: 10.7, html: (time) => {
-      const x = mix(-300, 1500, clamp(time / 2.3))
-      const watch = (from: number): [number, number] => [clamp((x - from) / 380, -1, 1), -0.8]
-      const tired = time > 2.35
-      return ROOM + plate(x, 660 + Math.sin(time * 9) * 8, 330, time * 22)
-        + stand('pidieffe', { mouth: talk('pidieffe'), arms: [-0.7, time > 1.7 ? 0.9 : -0.6], look: time > 1.6 ? [-0.7, 0] : watch(790) }, 790, 560)
-        + stand('mo', { mouth: Math.max(talk('mo'), time > 0.7 && time < 1.7 ? 0.35 : 0), arms: [-0.6, time < 1.7 ? 0.8 : -0.8], look: tired ? [0, 0] : watch(280), mood: tired ? 'scettico' : 'contento', blink: blinks(time, [2.9]) }, 280, 520)
-    } },
+    { at: 0, html: shot('allarga', 'apre', 1.5, 0.09) },
+    { at: 1.5, html: shot('allarga', 'formiche', 1.5) },
+    // Due «Di più», due zoom: dal foglio intero a tre lettere.
+    { at: 3, html: time => closeUp(time < 1 ? pinch(FAR, NEAR, glide(time, 0.15, 0.45)) : pinch(NEAR, LETTERS, glide(time, 1.1, 0.45))) },
+    { at: 5, html: shot('allarga', 'rag', 0.95) },
+    { at: 5.95, html: time => closeUp(LETTERS, 0.96 * glide(time, 0.25, 0.4)) },
+    { at: 6.85, html: shot('allarga', 'u', 0.65) },
+    { at: 7.5, html: time => shot('allarga', 'ragu', 1.7)(time) + block(['RAGÙ'], 760, { x: 160, y: 250, time, room: 330, color: YELLOW }).html },
+    { at: 9.2, html: time => closeUp(LETTERS, 0.96 - 1.9 * glide(time, 0.35, 0.3) - 1.05 * glide(time, 0.95, 0.35)) },
+    { at: 10.7, html: shot('allarga', 'piatto', 3.3, 0.07) },
     { at: ALLARGA_END, html: quick },
   ],
   sounds: [
-    { at: 0, kind: 'colpo' }, { at: 1.5, kind: 'colpo' }, { at: 3.2, kind: 'soffio' }, { at: 4.25, kind: 'soffio' }, { at: 5, kind: 'stop' }, { at: 6.25, kind: 'soffio' }, { at: 7.5, kind: 'colpo' }, { at: 9.2, kind: 'stop' },
-    { at: 9.6, kind: 'soffio' }, { at: 10.2, kind: 'soffio' }, { at: 10.8, kind: 'campanello' }, ...inviteSounds(ALLARGA_END, PACE),
+    { at: 0, kind: 'colpo' }, { at: 1.5, kind: 'colpo' }, { at: 3.2, kind: 'soffio' }, { at: 4.15, kind: 'soffio' }, { at: 5, kind: 'stop' }, { at: 6.2, kind: 'soffio' }, { at: 7.5, kind: 'colpo' }, { at: 9.2, kind: 'stop' },
+    { at: 9.55, kind: 'soffio' }, { at: 10.15, kind: 'soffio' }, { at: 10.8, kind: 'campanello' }, ...inviteSounds(ALLARGA_END, PACE),
   ],
 }
 

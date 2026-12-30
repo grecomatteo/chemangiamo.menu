@@ -3,7 +3,7 @@ import { teasers } from './attesa'
 import { posts as ready } from './post'
 import { proposals } from './proposte'
 import { singles, variants } from './varianti'
-import { frame, setLevels, videos } from './video'
+import { frame, setFilm, setLevels, videos } from './video'
 
 const posts = { ...ready, ...teasers, ...proposals, ...variants }
 const sheet = document.querySelector('#foglio')!
@@ -12,7 +12,7 @@ async function draw(html: string) {
   await Promise.all([...sheet.querySelectorAll('img')].map(image => image.decode()))
 }
 Object.assign(window, {
-  posts, videos, setLevels,
+  posts, videos, setFilm, setLevels,
   drawSlide: (name: string, slide: number) => draw(posts[name]![slide]!),
   singles, drawSingle: (name: string) => draw(singles[name]!),
   drawFrame: (name: string, time: number) => draw(frame(name, time)),
