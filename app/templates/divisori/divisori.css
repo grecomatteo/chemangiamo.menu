@@ -1,0 +1,7 @@
+/* Comuni a copertina e menu. --sheet e --ink sono il colore del foglio e quello per scriverci sopra (shared/palette.ts). */
+.divisori { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; -webkit-tap-highlight-color: transparent; }
+.divisori :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.divisori button { padding: 0; border: 0; background: none; }
+.divisori .sheet-color { background: var(--sheet); color: var(--ink); }
+.divisori .display { font-family: var(--font-heading); font-weight: 800; line-height: 1; letter-spacing: -.015em; }
+.divisori .display > span { display: block; white-space: nowrap; }

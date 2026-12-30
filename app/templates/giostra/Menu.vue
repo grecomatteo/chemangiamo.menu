@@ -26,45 +26,14 @@ const from = ({ prices }: MenuItem) => Math.min(...prices.map(({ cents }) => cen
 
 const scroller = useTemplateRef('scroller')
 const tabs = useTemplateRef('tabs')
-const current = ref(0)
-const slideAt = (index: number) => scroller.value?.querySelectorAll<HTMLElement>('.slide')[index]
-const middle = (slide: HTMLElement) => slide.offsetLeft - (scroller.value!.clientWidth - slide.offsetWidth) / 2
-
-let frame = 0
-function onScroll() {
-  frame ||= requestAnimationFrame(readPlace)
-}
-function readPlace() {
-  frame = 0
-  const [start, next] = [slideAt(0), slideAt(1)]
-  if (start && next) current.value = Math.min(slides.value.length - 1, Math.max(0, Math.round(scroller.value!.scrollLeft / (next.offsetLeft - start.offsetLeft))))
-}
-function show(index: number, instant = false) {
-  const slide = slideAt(index)
-  if (!slide) return
-  // Da lontano si arriva subito: far passare trenta piatti davanti agli occhi stanca.
-  const jump = instant || Math.abs(index - current.value) > 3 || window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  scroller.value!.scrollTo({ left: middle(slide), behavior: jump ? 'instant' : 'smooth' })
-}
-function goTo(id: string, instant = false) {
-  const index = findSlide(slides.value, id)
-  show(index, instant)
+const { current, show, onScroll } = useSideScroll(scroller, '.slide', id => findSlide(slides.value, id))
+function goTo(id: string) {
+  show(findSlide(slides.value, id))
   const row = document.getElementById(id)
   if (row?.closest('.rows')) row.closest('.rows')!.scrollTop = row.offsetTop
 }
 const active = computed(() => slides.value[current.value]?.section.id)
-watch(active, async () => {
-  await nextTick()
-  const tab = tabs.value?.querySelector<HTMLElement>('[aria-current]')
-  if (tab) tabs.value!.scrollTo({ left: tab.offsetLeft - (tabs.value!.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' })
-})
-const route = useRoute()
-onMounted(() => {
-  if (route.hash) goTo(route.hash.slice(1), true)
-  // Chi scorre prima che la pagina sia pronta è già su un altro piatto.
-  readPlace()
-})
-onBeforeUnmount(() => cancelAnimationFrame(frame))
+useActiveInView(tabs, () => active.value)
 
 const listing = ref(false)
 const detail = ref<MenuItem | null>(null)
@@ -186,7 +155,7 @@ nav :focus-visible { outline-offset: -3px; }
 .more { margin-right: 10px; }
 .more { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .price { flex: none; color: var(--price); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
-.price.display { font-size: 2.625rem; }
+.price.display { font-size: min(2.625rem, 10.6cqw); }
 .price.small { font-size: 1.375rem; font-weight: 800; }
 .prices { flex: none; text-align: right; }
 .prices span { font-size: .9375rem; }

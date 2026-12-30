@@ -40,11 +40,11 @@ Altre sfumature si ricavano con `color-mix()`, senza colori fissi.
 
 **Firma:** ogni `Menu.vue` finisce con `<MenuSignature :menu="menu" />`, dopo tutto il resto. Sceglie da sola tra fascia e firma in base al pacchetto (`shared/plans.ts`): nel template non serve nessuna condizione.
 
-**Pezzi pronti:** `<MenuPhoto>` per le foto, `<MenuSheet>` per i pannelli dal basso, `<MenuItemInfo>` per la scheda di un piatto con gli allergeni, `<MenuIndex>` per tutto il menu con la ricerca, `useSectionNav` per la barra delle categorie, `fitLines` per i titoli che riempiono la riga (`shared/lettering.ts`), `searchSections`, `formatPrice`, `ALLERGENS`, `TAGS`.
+**Pezzi pronti:** `<MenuPhoto>` per le foto, `<MenuSheet>` per i pannelli dal basso, `<MenuItemInfo>` per la scheda di un piatto con gli allergeni, `<MenuIndex>` per tutto il menu con la ricerca, `useSectionNav` per la barra delle categorie, `useSideScroll` per le schermate che scorrono di lato, `fitLines` per i titoli che riempiono la riga (`shared/lettering.ts`), `searchSections`, `formatPrice`, `ALLERGENS`, `TAGS`.
 
 **Forma delle foto:** `photo.shape` dice se è `piena` (normale), `ritaglio` (senza sfondo) o `tonda` (ritaglio di un piatto rotondo visto dall'alto). La riconosce il server al caricamento.
 
-**Deve reggere anche:** nessuna foto, nessun logo, nomi lunghi, 30 sezioni, piatto senza prezzo o con sei, piatto esaurito, allergeni non indicati (`null`: "chiedi al personale"), menu vuoto, sfondo scuro. Provalo con i colori di almeno due clienti, a 320, 390 e 1440 px.
+**Deve reggere anche:** nessuna foto, nessun logo, nomi lunghi, 30 sezioni, piatto senza prezzo o con sei, piatto esaurito, allergeni non indicati (`null`: "chiedi al personale"), menu vuoto, sfondo scuro. Provalo con i colori di almeno due clienti, a 320, 390 e 1440 px, e guardalo anche dopo `npm run build`: i fogli di stile possono arrivare in un altro ordine e, a parità di selettore, vince l'ultimo.
 
 ## I template pronti
 
@@ -55,12 +55,15 @@ Altre sfumature si ricavano con `color-mix()`, senza colori fissi.
 | `storie` | Categorie come storie, poi un piatto per schermata da scorrere come i reel | Locali con foto di quasi tutti i piatti | `demo-brinami`, `demo-due-fratelli` |
 | `tinte` | Ogni piatto su un colore pieno, nome enorme, foto che esce dal bordo | Pizzerie, hamburgerie, pub, gelaterie; anche con foto normali | `demo-sottosopra` |
 | `giostra` | Un piatto gigante per schermata, da scorrere di lato su un bancone a scacchi | Hamburgerie e street food con 10-20 piatti con foto | `demo-mordilungo` |
+| `divisori` | Ogni categoria è un foglio colorato, con le linguette in basso sotto il pollice | Ristoranti e bar con menu lunghi e tanti vini, con o senza foto | `demo-pinnagialla` |
 
 In `storie` i piatti senza foto stanno insieme in un elenco, in fondo alla loro categoria. Una categoria tutta senza foto, per esempio le bibite, è solo un elenco. Sul telefono il piatto sta al centro, sopra il testo, con qualunque foto: quelle orizzontali e quelle corte proseguono oltre i bordi con il loro riflesso sfocato, così non si taglia il piatto per riempire lo schermo. Una foto in 9:16 (larga al massimo 0,6 volte l'altezza) riempie invece tutto lo schermo, nitida, come una storia: sui telefoni lunghi si perde un po' ai lati, quindi il piatto va al centro. Sopra le foto i testi sono bianchi e il colore del locale non le copre: si vede in copertina, negli elenchi e sul computer. Il formato da chiedere ai locali è in [nuovo-cliente.md](nuovo-cliente.md#foto-da-chiedere-o-da-scattare).
 
 In `tinte` ogni piatto con foto è un campo di colore; gli altri della stessa categoria stanno in un elenco. I colori sono accento e sfondo del locale più tre tinte da tavola lontane dall'accento (`shared/palette.ts`). Se il locale ha già i suoi, da 4 a 6, si scrivono in `theme.colors.fields`. Il testo sopra è leggibile con qualunque colore. I piatti senza sfondo escono dal bordo, quelli tondi girano mentre si scorre, le foto normali entrano in un cerchio.
 
 In `giostra` si scorre di lato: una schermata per ogni piatto con foto, poi una con l'elenco dei piatti senza foto della categoria. "Vedi tutti" apre il menu intero. Il bancone usa sfondo e testo del locale al contrario, gli scacchi l'accento: serve uno sfondo pieno e deciso. Oltre 20-25 foto diventa lungo da sfogliare: meglio `vetrina` o `tinte`.
+
+In `divisori` ogni categoria è un foglio che scorre in su e in giù; di lato, o con le linguette, si cambia foglio. I colori sono l'accento del locale e quattro tinte lontane dall'accento (`dividerColors` in `shared/palette.ts`), oppure quelli in `theme.colors.fields`. Un accento scuro o pieno viene meglio di uno pastello, perché apre il menu.
 
 **Colori di `storie`.** Due combinazioni approvate, da copiare in `theme.colors`:
 
@@ -77,5 +80,4 @@ Scelti da Matteo tra cinque proposte. Si costruiscono uno alla volta, dopo che h
 
 | Nome | Idea | Adatto a |
 | --- | --- | --- |
-| `divisori` | Ogni categoria è un foglio colorato, con le linguette in basso sempre sotto il pollice | Ristoranti e bar con menu lunghi, con o senza foto |
 | `manifesto` | Solo lettere e due colori, titoli larghi quanto lo schermo, descrizione al tocco | Wine bar e cocktail bar senza foto |

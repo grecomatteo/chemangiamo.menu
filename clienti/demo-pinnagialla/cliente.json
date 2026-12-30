@@ -1,0 +1,317 @@
+{
+  "name": "Pinnagialla",
+  "tagline": "Pesce del giorno, vini di costa.",
+  "address": "Molo Vecchio 7, Camogli",
+  "phone": "+39 0185 000000",
+  "hours": "Da mercoledì a lunedì, 12:30 – 14:30 e 19:30 – 22:30",
+  "coverCharge": "3,00",
+  "cover": "foto/copertina.webp",
+  "plan": "degustazione",
+  "template": "divisori",
+  "theme": {
+    "colors": {
+      "background": "#f6f1e6",
+      "text": "#1b1a22",
+      "accent": "#0f5563"
+    },
+    "fonts": {
+      "heading": "gloock",
+      "body": "hanken-grotesk"
+    }
+  },
+  "sections": [
+    {
+      "name": "Antipasti",
+      "description": "Per cominciare, da soli o in mezzo al tavolo.",
+      "items": [
+        {
+          "name": "Gamberoni arrosto",
+          "description": "Limone, sale grosso, olio ligure.",
+          "price": "16,00",
+          "allergens": [
+            "crostacei"
+          ],
+          "photo": "foto/gamberi-arrosto.webp"
+        },
+        {
+          "name": "Bruschette di mare",
+          "description": "Pomodoro, olive, cipolla, prezzemolo.",
+          "price": "9,00",
+          "allergens": [
+            "glutine"
+          ],
+          "photo": "foto/bruschette.webp"
+        },
+        {
+          "name": "Acciughe ripiene",
+          "description": "Fritte, con pane e maggiorana.",
+          "price": "11,00",
+          "allergens": [
+            "glutine",
+            "latte",
+            "uova",
+            "pesce"
+          ]
+        },
+        {
+          "name": "Polpo e patate",
+          "description": "Tiepido, con olive taggiasche.",
+          "price": "14,00",
+          "allergens": [
+            "molluschi"
+          ]
+        },
+        {
+          "name": "Muscoli alla marinara",
+          "description": "Aglio, vino bianco, crostini.",
+          "price": "12,00",
+          "allergens": [
+            "glutine",
+            "molluschi",
+            "solfiti"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Primi",
+      "description": "Pasta trafilata al bronzo, sughi fatti al momento.",
+      "items": [
+        {
+          "name": "Spaghetti allo scoglio",
+          "description": "Vongole, pomodorini, pane croccante.",
+          "price": "17,00",
+          "allergens": [
+            "glutine",
+            "molluschi",
+            "pesce"
+          ],
+          "photo": "foto/spaghetti-scoglio.webp"
+        },
+        {
+          "name": "Spaghetti ai gamberi",
+          "description": "Gamberi, pomodorini, prezzemolo.",
+          "price": "18,00",
+          "allergens": [
+            "glutine",
+            "crostacei"
+          ],
+          "photo": "foto/spaghetti-gamberi.webp"
+        },
+        {
+          "name": "Trofie al pesto",
+          "description": "Patate e fagiolini.",
+          "price": "12,00",
+          "allergens": [
+            "glutine",
+            "latte",
+            "frutta-a-guscio"
+          ],
+          "tags": [
+            "vegetariano"
+          ]
+        },
+        {
+          "name": "Risotto al nero",
+          "description": "Seppie e scorza di limone.",
+          "price": "16,00",
+          "allergens": [
+            "molluschi",
+            "latte",
+            "sedano"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Secondi",
+      "description": "Quello che c’è in barca, cotto semplice.",
+      "items": [
+        {
+          "name": "Salmone alla brace",
+          "description": "Verdure saltate e lime.",
+          "price": "19,00",
+          "allergens": [
+            "pesce"
+          ],
+          "photo": "foto/salmone.webp"
+        },
+        {
+          "name": "Filetto dorato in padella",
+          "description": "Orzo alle erbe, crema di zucca.",
+          "price": "21,00",
+          "allergens": [
+            "pesce",
+            "glutine",
+            "latte"
+          ],
+          "photo": "foto/filetto.webp"
+        },
+        {
+          "name": "Fritto misto",
+          "description": "Calamari, gamberi, paranza.",
+          "price": "18,00",
+          "allergens": [
+            "glutine",
+            "crostacei",
+            "molluschi",
+            "pesce"
+          ]
+        },
+        {
+          "name": "Pescato al sale",
+          "description": "Al chilo, chiedi cosa è arrivato.",
+          "price": "65,00",
+          "allergens": [
+            "pesce"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vini",
+      "description": "Al calice o in bottiglia.",
+      "items": [
+        {
+          "name": "Vermentino",
+          "description": "Riviera di Ponente, sapido.",
+          "prices": [
+            {
+              "label": "Calice",
+              "price": "5,00"
+            },
+            {
+              "label": "Bottiglia",
+              "price": "22,00"
+            }
+          ],
+          "allergens": [
+            "solfiti"
+          ]
+        },
+        {
+          "name": "Pigato",
+          "description": "Erbe e mandorla.",
+          "prices": [
+            {
+              "label": "Calice",
+              "price": "5,50"
+            },
+            {
+              "label": "Bottiglia",
+              "price": "24,00"
+            }
+          ],
+          "allergens": [
+            "solfiti"
+          ]
+        },
+        {
+          "name": "Bianco delle Cinque Terre",
+          "description": "Viti a picco sul mare.",
+          "prices": [
+            {
+              "label": "Calice",
+              "price": "6,00"
+            },
+            {
+              "label": "Bottiglia",
+              "price": "28,00"
+            }
+          ],
+          "allergens": [
+            "solfiti"
+          ]
+        },
+        {
+          "name": "Rossese",
+          "description": "Rosso leggero, anche fresco.",
+          "prices": [
+            {
+              "label": "Calice",
+              "price": "6,00"
+            },
+            {
+              "label": "Bottiglia",
+              "price": "27,00"
+            }
+          ],
+          "allergens": [
+            "solfiti"
+          ]
+        },
+        {
+          "name": "Ciliegiolo",
+          "description": "Frutto rosso e pepe.",
+          "prices": [
+            {
+              "label": "Calice",
+              "price": "5,50"
+            },
+            {
+              "label": "Bottiglia",
+              "price": "23,00"
+            }
+          ],
+          "allergens": [
+            "solfiti"
+          ]
+        },
+        {
+          "name": "Spumante brut",
+          "description": "Metodo classico.",
+          "price": "32,00",
+          "allergens": [
+            "solfiti"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dolci",
+      "items": [
+        {
+          "name": "Tiramisù",
+          "description": "Fatto stamattina.",
+          "price": "6,50",
+          "allergens": [
+            "glutine",
+            "latte",
+            "uova"
+          ],
+          "tags": [
+            "vegetariano"
+          ],
+          "photo": "foto/tiramisu.webp"
+        },
+        {
+          "name": "Panna cotta alle fragole",
+          "description": "Nel vasetto.",
+          "price": "6,00",
+          "allergens": [
+            "latte"
+          ],
+          "photo": "foto/panna-cotta.webp"
+        },
+        {
+          "name": "Sorbetto al limone",
+          "price": "5,00",
+          "allergens": [],
+          "tags": [
+            "vegano"
+          ]
+        },
+        {
+          "name": "Canestrelli e vino dolce",
+          "price": "7,00",
+          "allergens": [
+            "glutine",
+            "latte",
+            "uova",
+            "solfiti"
+          ]
+        }
+      ]
+    }
+  ]
+}

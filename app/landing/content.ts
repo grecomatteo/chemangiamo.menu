@@ -62,7 +62,7 @@ export const plans: Plan[] = [
       'Sistemiamo noi logo e copertina',
       'I colori del tuo locale, controllati perché si leggano bene',
       'Caratteri scelti per il tuo stile',
-      'Scegli tra i nostri stili pronti, come Vetrina, Tinte e Giostra',
+      'Scegli tra i nostri stili pronti, come Tinte, Giostra e Divisori',
       'Con Storie i piatti scorrono a tutto schermo, come i video sui social',
       'Lo proviamo noi su telefono e computer',
       'Lo guardi e lo approvi prima che vada online',
@@ -125,6 +125,10 @@ export const styles: Style[] = [
   {
     template: 'giostra', name: 'Giostra', text: 'Un piatto alla volta, gigante, da sfogliare di lato sul bancone.', fits: 'Per hamburgerie e street food con le foto dei piatti forti.',
     site: 'demo-mordilungo', image: 'mordilungo', place: 'Mordilungo, hamburgeria', background: '#2242bd', color: '#fff3dd',
+  },
+  {
+    template: 'divisori', name: 'Divisori', text: 'Ogni categoria è un foglio colorato, con le linguette sotto il pollice.', fits: 'Per ristoranti e bar con tante categorie, con o senza foto.',
+    site: 'demo-pinnagialla', image: 'pinnagialla', place: 'Pinnagialla, ristorante di pesce', background: '#0f5563', color: '#f6f1e6',
   },
 ]
 export interface Style { template: TemplateKey, name: string, text: string, fits: string, site: string, image: string, place: string, background: string, color: string }

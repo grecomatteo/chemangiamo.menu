@@ -1,7 +1,7 @@
 import type { Theme } from './theme'
 import { contrast } from './theme'
 
-/* I campi di colore del template `tinte`: accento e sfondo del cliente, più tre tinte da tavola che ci stanno bene accanto. */
+/* I campi di colore dei template `tinte` e `divisori`: i colori del cliente, più qualche tinta che ci sta bene accanto. */
 
 export interface Field { background: string, text: string }
 
@@ -50,9 +50,23 @@ export function fieldColors({ colors }: Theme): Field[] {
   const apart = (other: number) => Math.abs((other - hue + 540) % 360 - 180) >= 24
   const [first, second] = LIGHT.filter(apart) as [number, number]
   const fields = colors.fields ?? [accent, color(0.87, 0.14, first), color(0.82, 0.1, second), color(0.45, 0.09, DARK.find(apart)!), background]
-  return fields.map((field) => {
-    const own = [text, background].sort((a, b) => contrast(b, field) - contrast(a, field))[0]!
-    const plain = contrast('#ffffff', field) > contrast('#000000', field) ? '#ffffff' : '#000000'
-    return { background: field, text: contrast(own, field) >= 4.5 ? own : plain }
-  })
+  return fields.map(field => readable(field, text, background))
+}
+
+/** Chiarezza, forza e tinta dei divisori: corallo, ocra, melanzana, rosa, petrolio, bosco. */
+const DIVIDERS: [number, number, number][] = [[0.54, 0.17, 33], [0.79, 0.14, 82], [0.32, 0.09, 340], [0.79, 0.09, 15], [0.42, 0.08, 215], [0.42, 0.08, 155]]
+
+/** I colori dei fogli del template `divisori`: accento del cliente e quattro tinte da cartoleria lontane dall'accento. */
+export function dividerColors({ colors }: Theme): Field[] {
+  const { background, text, accent } = colors
+  const hue = hueOf(accent)
+  const others = DIVIDERS.filter(([, , other]) => Math.abs((other - hue + 540) % 360 - 180) >= 24).slice(0, 4)
+  return (colors.fields ?? [accent, ...others.map(tint => color(...tint))]).map(field => readable(field, text, background))
+}
+
+/** Sopra un colore si scrive con il testo o lo sfondo del cliente; se non si legge, in bianco o in nero. */
+function readable(field: string, text: string, background: string): Field {
+  const own = [text, background].sort((a, b) => contrast(b, field) - contrast(a, field))[0]!
+  const plain = contrast('#ffffff', field) > contrast('#000000', field) ? '#ffffff' : '#000000'
+  return { background: field, text: contrast(own, field) >= 4.5 ? own : plain }
 }
