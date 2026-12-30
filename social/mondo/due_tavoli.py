@@ -6,6 +6,7 @@
     <python con bpy> social/mondo/due_tavoli.py prova sporge a=0.2,1   solo quell'inquadratura, a quei secondi
 
 Come «Allarga»: dodici pose al secondo, e una posa già fatta non si rifà.
+Se cambi il cestino o il telefono, cancella da .uscita le foto delle inquadrature dove si vedono: solo trattoria.py le fa rifare da sé.
 """
 import hashlib
 import json
@@ -73,15 +74,16 @@ def make_bread():
         ring = t.turned(f'vimini{i}', [(0.78 + i * 0.045, i * 0.115), (0.86 + i * 0.045, i * 0.115 + 0.055), (0.78 + i * 0.045, i * 0.115 + 0.12)], wicker, basket)
         ring.rotation_euler = (0, 0, i * 0.4)
     t.turned('fondo', [(0, 0.02), (0.8, 0.02), (1.0, 0.72), (0, 0.55)], t.material('tovagliolo-cestino', 'f3ead8', 0.9), basket)
-    # Sfilatini infarinati, con i tagli di traverso sulla crosta.
-    crust, cut = t.material('crosta', 'a8642a', 0.85, bump=0.9, bump_scale=4), t.material('taglio', 'f0d9a6', 0.95, bump=1.0, bump_scale=14)
-    for i, (x, y, z, turn, tilt) in enumerate([(-0.3, 0.3, 0.95, 0.35, -0.45), (0.35, 0.25, 0.98, -0.3, 0.4), (0.0, -0.3, 0.92, 0.06, 0.08)]):
-        loaf = t.empty(f'pane{i}', basket, (x, y, z))
-        loaf.rotation_euler = (0, tilt, turn)
-        t.ball(f'pane-crosta{i}', 0.5, crust, loaf, scale=(1.95, 0.8, 0.74))
-        for k in (-1, 0, 1):
-            slash = t.ball(f'pane-taglio{i}{k}', 0.3, cut, loaf, (k * 0.42, -0.2, 0.245 - 0.05 * abs(k)), (0.3, 0.75, 0.25))
-            slash.rotation_euler = (0.75, 0.1 * k, 0.5)
+    # Filoncini in piedi nel cestino, con i tagli di traverso sulla crosta.
+    crust, cut = t.material('crosta', 'b06a2a', 0.85, bump=0.9, bump_scale=4), t.material('taglio', 'f0d9a6', 0.95, bump=1.0, bump_scale=14)
+    for i, (x, y, tilt, turn, tall) in enumerate([(-0.5, 0.2, -0.5, 0.1, 1.0), (0.02, 0.3, -0.04, 0.5, 1.2), (0.5, 0.18, 0.46, -0.2, 1.05), (-0.18, -0.3, -0.2, 0.0, 0.85), (0.32, -0.32, 0.24, 0.3, 0.8)]):
+        loaf = t.empty(f'pane{i}', basket, (x, y, 0.95))
+        loaf.rotation_euler = (-0.12, tilt, 0)
+        t.ball(f'pane-crosta{i}', 0.3, crust, loaf, scale=(1.0, 0.95, 3.1 * tall))
+        for k in (0, 1, 2):
+            up = 0.12 + k * 0.27
+            slash = t.ball(f'pane-taglio{i}{k}', 0.2, cut, loaf, (0, -0.265 * math.sqrt(1 - (up / (0.93 * tall)) ** 2), up), (1.0, 0.25, 0.26))
+            slash.rotation_euler = (0, 0.6, 0)
     return basket
 
 
@@ -121,7 +123,7 @@ def sporge(now):
     step = ease(now, 0.05, 0.5)
     back = ease(now, 3.3, 0.3)
     glare = now >= 3.3
-    loud = talk('mo', now + 9.9) if now < 1.9 else 0
+    loud = talk('mo', now + 9.9) if 0.6 < now < 1.98 else 0
     look = (-0.9, -0.1) if glare else (0.1 * math.sin(now * 2.4), 0.62 * step)
     mood = 'scettico' if glare else 'stupito' if 0.2 < now < 0.5 else 'contento'
     drool = 0.3 if 1.75 < now < 2.0 or 2.95 < now < 3.3 else 0
@@ -152,7 +154,7 @@ def tocca(now):
     glad = now > 1.25
     up = hop(now, 1.3, 0.45)
     return dict(mo=dict(look=(0.85, 0.05) if not glad else (0.25, -0.05), mouth=loud, arms=(0.0 if not glad else 0.9, -0.6 + 1.55 * reach if not glad else 0.8), lean=4 * reach, squash=1 + 0.08 * up - (0.07 if 1.75 <= now < 1.85 else 0), blink=blink(now, 2.05)),
-                mo_move=(0.62 * reach, -0.15 * reach, 0.6 * up), phone=(HALF, ease(now, 0.6, 0.35)))
+                mo_move=(0.62 * reach, -0.15 * reach, 0.28 * up), phone=(HALF, ease(now, 0.6, 0.35)))
 
 
 FED = dict(mo_at=(-1.35, 0.3, 0, 0.12), phone_at=(2.5, 1.7, 0, -0.3))
@@ -185,7 +187,7 @@ def mangia(now):
             fork, loaded = tuple(mix(a, b, ease(x, 0.27, 0.25)) for a, b in zip(DIP, BITE)), True
         else:
             fork, loaded, chew = tuple(mix(a, b, ease(x, 0.65, 0.3)) for a, b in zip(BITE, REST)), False, x < 1.5
-    loud = talk('mo', now + 8.8) if now > 2 else 0
+    loud = talk('mo', now + 8.8) if now > 3.2 else 0
     wide = any(0.32 <= now - start < 0.68 for start in FORKFULS)
     up = 1.75 < now < 4.35
     beat = int(now * 6) % 2
@@ -208,7 +210,7 @@ SHOTS = {
     'destra': (6.95, 1.05, destra, SIDE, HIGH, TOP, ()),
     'sporge': (9.9, 3.85, sporge, SIDE, dict(HIGH, stop=0.45, focus=(0, -2.4, 1.8)), OVER, ()),
     'sfoglia': (0, 4, sfoglia, NEAR, LOW, BOTTOM, ('phone',)),
-    'tocca': (4, 2.4, tocca, NEAR, dict(LOW, at=(0.35, -11, 3.3), aim=(0.35, 0, 2.05), focus=(0.6, -0.6, 1.8)), BOTTOM, ('phone',)),
+    'tocca': (4, 2.4, tocca, NEAR, dict(LOW, at=(0.35, -11, 3.3), aim=(0.35, 0, 2.4), focus=(0.6, -0.6, 1.8)), BOTTOM, ('phone',)),
     'pane': (6.4, 2.4, pane, FED, LOW, BOTTOM, ('phone', 'bread')),
     'mangia': (8.8, 4.95, mangia, FED, dict(LOW, at=(-0.1, -13, 4.4), aim=(0, 0, 1.85)), BOTTOM, ('plate',)),
     'finale': (13.75, 2.1, finale, dict(mo_at=(-1.5, 0.9, 0, 0.35), phone_at=(0.62, -2.4, 0, -0.05)), dict(at=(0, -9.6, 2.9), aim=(0, -2.4, 2.08), focal=43, stop=0.4, focus=(0.6, -2.5, 1.8)), FULL, ('phone',)),

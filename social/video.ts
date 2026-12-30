@@ -332,10 +332,10 @@ const above = (time: number) => time < 3 ? panel('cerca', 0, time)
         : time < 9.9 ? sheet(SHEET[2], 0.96 * glide(time, 8.15, 0.35) + 0.95 * glide(time, 8.75, 0.3) - 3.2 * glide(time, 9.3, 0.4))
           : panel('sporge', 9.9, time)
 const below = (time: number) => time < 4 ? panel('sfoglia', 0, time) : time < 6.4 ? panel('tocca', 4, time) : time < 8.8 ? panel('pane', 6.4, time) : panel('mangia', 8.8, time)
-/** L'etichetta di un riquadro, con i secondi che passano davvero. Quando Mo ha ordinato il cronometro si ferma e diventa verde. */
+/** L'etichetta di un riquadro, con i secondi che passano davvero. Quando Mo ha ordinato il cronometro si ferma e diventa verde; la parola sparisce prima che l'altro Mo scavalchi il bordo, per non coprirgli la bocca. */
 const label = (say: string, style: string, time: number, done = false) => {
   const pop = done ? 1 + 0.14 * hop(time, ORDERED, 0.35) : 1
-  return `<div style="left:36px;${style};height:76px;display:flex;align-items:center;gap:20px;padding:0 10px 4px 26px;border-radius:20px;background:${INK};color:${WHITE};font-size:44px;font-weight:750;letter-spacing:-.01em;white-space:nowrap"><span>${say}</span><span style="padding:3px 18px 7px;border-radius:13px;background:${done ? '#1d9a52' : WHITE};color:${done ? WHITE : INK};font-variant-numeric:tabular-nums;font-weight:850;scale:${pop}">0:${String(Math.floor(done ? ORDERED : time)).padStart(2, '0')}${done ? ' Ordinato' : ''}</span></div>`
+  return `<div style="left:36px;${style};height:76px;display:flex;align-items:center;gap:20px;padding:0 10px 4px 26px;border-radius:20px;background:${INK};color:${WHITE};font-size:44px;font-weight:750;letter-spacing:-.01em;white-space:nowrap"><span>${say}</span><span style="padding:3px 18px 7px;border-radius:13px;background:${done ? '#1d9a52' : WHITE};color:${done ? WHITE : INK};font-variant-numeric:tabular-nums;font-weight:850;scale:${pop}">0:${String(Math.floor(done ? ORDERED : time)).padStart(2, '0')}${done && time < 9.9 ? ' Ordinato' : ''}</span></div>`
 }
 const tables = (time: number) => {
   const open = glide(time, REVEAL - 0.05, 0.35)
