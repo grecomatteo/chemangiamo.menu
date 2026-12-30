@@ -11,3 +11,4 @@ dist
 deploy/backup
 *.tsbuildinfo
 __pycache__
+social/.uscita

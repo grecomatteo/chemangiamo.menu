@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Che Mangiamo"; src: url("../public/fonts/che-mangiamo.woff2"); font-stretch: 100% 300%; }
+  @font-face { font-family: "Hanken Grotesk"; src: url("../public/fonts/hanken-grotesk.woff2"); font-weight: 100 900; }
+  * { margin: 0; }
+  html, body { height: 100%; }
+  body { position: relative; overflow: hidden; font-family: "Hanken Grotesk"; }
+  #foglio, #foglio div, #foglio p, #foglio img { position: absolute; display: block; }
+  #foglio { inset: 0; }
+  #foglio div { box-sizing: border-box; }
+  #foglio p { line-height: 1.25; letter-spacing: -.01em; text-wrap: pretty; }
+  #foglio svg { position: absolute; }
+  #foglio .block div { position: relative; }
+  #foglio .row { display: flex; margin-inline: -.024em; font-family: "Che Mangiamo"; line-height: .7; white-space: pre; }
+  .row span { position: relative; top: -.05em; flex: none; }
+</style>
+<div id="foglio"></div>
+<script src=".uscita/pagina.js"></script>
