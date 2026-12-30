@@ -57,7 +57,7 @@ Il menu sul telefono è quello della demo `demo-nonna-dritta`, che ha le penne a
 
 ### 1. Due tavoli, versione B
 
-Schermo diviso in due, uno sopra l'altro, con due scritte fisse: **Con il PDF** e **Con il nostro menu**. Parla un riquadro per volta, mai due sottotitoli insieme.
+Schermo diviso in due, uno sopra l'altro, con due scritte fisse: **Con il PDF** e **Con il nostro menu**. Accanto a ogni scritta corre lo stesso cronometro: sotto si ferma e diventa verde quando Mo ha ordinato, sopra va avanti. Parla un riquadro per volta, mai due sottotitoli insieme.
 
 | Secondo | Sopra, con il PDF | Sotto, con il nostro menu | Si dice |
 | --- | --- | --- | --- |
