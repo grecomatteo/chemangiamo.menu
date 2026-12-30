@@ -55,6 +55,10 @@ const dish = (sx: number, sy: number, center: number, y: number, tilt: number, t
 }
 /** L'invito che chiude ogni video: qualcuno scrive MENU, Mo porta i primi piatti. La voce dice la stessa frase, ma si capisce anche senza. */
 export const INVITE = 4.1
+/** Finale corto delle scenette: la voce dice solo «Scrivici MENU», il resto si legge, e tutto va un po' più svelto. */
+const QUICK = 2.5
+const PACE = 1.25
+const quick = (time: number) => invite(time * PACE)
 const invite = (time: number) => {
   // Al primo istante il fumetto è già aperto e la M è scritta: chi guarda non aspetta.
   const t = time + 0.55
@@ -76,8 +80,8 @@ const invite = (time: number) => {
     + '</div>'
 }
 /** La voce e i suoni dell'invito, da aggiungere a un video che lo mette a `at`. La voce attacca sull'ultima scena. */
-const inviteVoice = (at: number): Line => ({ at: Math.max(0, at - 0.35), who: 'voce', take: 'invito', written: true })
-const inviteSounds = (at: number): Sound[] => [{ at, kind: 'campanello' }, ...[1, 2, 3].map(i => ({ at: at + i * 0.13, kind: 'tocco' as const })), { at: at + 0.65, kind: 'soffio' }, ...[1.05, 1.2, 1.35].map(wait => ({ at: at + wait, kind: 'tocco' as const }))]
+const inviteVoice = (at: number, more: Partial<Line> = {}): Line => ({ at: Math.max(0, at - 0.35), who: 'voce', take: 'invito', written: true, ...more })
+const inviteSounds = (at: number, pace = 1): Sound[] => ([[0, 'campanello'], [0.13, 'tocco'], [0.26, 'tocco'], [0.39, 'tocco'], [0.65, 'soffio'], [1.05, 'tocco'], [1.2, 'tocco'], [1.35, 'tocco']] as [number, Sound['kind']][]).map(([wait, kind]) => ({ at: at + wait / pace, kind }))
 const chiusura: Video = { length: INVITE, music: [[0.5, INVITE]], voice: [inviteVoice(0)], scenes: [{ at: 0, html: invite }], sounds: inviteSounds(0) }
 
 const demo = (color: string) => text('Locali inventati per la demo.', { x: 0, width: 1080, y: 210, size: 30, align: 'center', color })
@@ -279,11 +283,11 @@ const mo = (at: number, from: number, to: number, more: Partial<Line> = {}): Lin
 const pidieffe = (at: number, from: number, to: number, more: Partial<Line> = {}): Line => ({ at, who: 'pidieffe', take: 'allarga-pidieffe', from, to, ...more })
 const ALLARGA_END = 14
 const allarga: Video = {
-  length: ALLARGA_END + INVITE,
-  music: [[1.5, 5], [7.5, 9], [ALLARGA_END, ALLARGA_END + INVITE]],
+  length: ALLARGA_END + QUICK,
+  music: [[1.5, 5], [7.5, 9], [ALLARGA_END, ALLARGA_END + QUICK]],
   voice: [
     pidieffe(0.1, 0.18, 1.3, { y: 270 }), mo(1.55, 0.1, 1.5, { y: 270 }), pidieffe(3.05, 1.52, 2.25), pidieffe(3.95, 2.64, 3.7), mo(5.1, 2.2, 2.8), pidieffe(5.9, 4.1, 5.05), mo(6.95, 3.3, 3.75),
-    mo(7.55, 4.1, 5.1, { written: true }), mo(8.5, 5.25, 5.95, { y: 700 }), pidieffe(9.3, 6.16, 7.5), mo(10.9, 6.45, 7.76, { y: 270 }), pidieffe(12.25, 8.12, 9.3, { y: 270 }), inviteVoice(ALLARGA_END),
+    mo(7.55, 4.1, 5.1, { written: true }), mo(8.5, 5.25, 5.95, { y: 700 }), pidieffe(9.3, 6.16, 7.5), mo(10.9, 6.45, 7.76, { y: 270 }), pidieffe(12.25, 8.12, 9.3, { y: 270 }), inviteVoice(ALLARGA_END, { to: 1.15 }),
   ],
   scenes: [
     { at: 0, html: time => fill(SKY) + mascot('pidieffe', { mouth: talk('pidieffe'), look: [0, 0.3], arms: [-0.7, -0.7], squash: 1 + hop(time, 0, 0.3) * 0.04 }, -170, mix(420, 290, ease(time, 0, 0.3)), 1420) },
@@ -311,11 +315,11 @@ const allarga: Video = {
         + stand('pidieffe', { mouth: talk('pidieffe'), arms: [-0.7, time > 1.7 ? 0.9 : -0.6], look: time > 1.6 ? [-0.7, 0] : watch(790) }, 790, 560)
         + stand('mo', { mouth: Math.max(talk('mo'), time > 0.7 && time < 1.7 ? 0.35 : 0), arms: [-0.6, time < 1.7 ? 0.8 : -0.8], look: tired ? [0, 0] : watch(280), mood: tired ? 'scettico' : 'contento', blink: blinks(time, [2.9]) }, 280, 520)
     } },
-    { at: ALLARGA_END, html: invite },
+    { at: ALLARGA_END, html: quick },
   ],
   sounds: [
     { at: 0, kind: 'colpo' }, { at: 1.5, kind: 'colpo' }, { at: 3.2, kind: 'soffio' }, { at: 4.25, kind: 'soffio' }, { at: 5, kind: 'stop' }, { at: 6.25, kind: 'soffio' }, { at: 7.5, kind: 'colpo' }, { at: 9.2, kind: 'stop' },
-    { at: 9.6, kind: 'soffio' }, { at: 10.2, kind: 'soffio' }, { at: 10.8, kind: 'campanello' }, ...inviteSounds(ALLARGA_END),
+    { at: 9.6, kind: 'soffio' }, { at: 10.2, kind: 'soffio' }, { at: 10.8, kind: 'campanello' }, ...inviteSounds(ALLARGA_END, PACE),
   ],
 }
 

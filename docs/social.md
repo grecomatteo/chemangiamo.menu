@@ -44,7 +44,7 @@ Fatte con ElevenLabs, piano gratis, modello `eleven_v4`. Sempre la stessa voce p
 
 - Ogni voce ha la sua fascia nei sottotitoli: marchio giallo su nero, Mo nero su giallo, Pidieffe nero su bianco.
 - Nella repo stanno solo le registrazioni usate, in `social/voci/`, con i tempi delle parole in `battute.json`.
-- Il piano gratis non dà la licenza commerciale. Prima di pubblicare serve un mese a pagamento, oppure un'altra scelta: decide Matteo.
+- Le registrazioni fatte con il piano gratis sono solo prove: per usarle in pubblico vanno rifatte con un abbonamento attivo, e quelle poi restano utilizzabili ([regole di ElevenLabs](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform)). Se e quando pagare lo decide Matteo.
 
 ## Da scegliere
 
