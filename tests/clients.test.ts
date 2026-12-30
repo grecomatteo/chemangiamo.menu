@@ -1,10 +1,10 @@
 import { existsSync, readdirSync } from 'node:fs'
-import { cp, mkdtemp, writeFile } from 'node:fs/promises'
+import { cp, mkdtemp, readdir, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { restaurants } from '../server/db/schema'
-import { createClient, readClient, setPlan, setStatus } from '../server/services/clients'
+import { restaurants, users } from '../server/db/schema'
+import { createClient, grantAccess, importPhotos, readClient, recreateDemo, setPlan, setStatus } from '../server/services/clients'
 import { findRestaurant, publicMenu } from '../server/services/restaurants'
 import { testDb } from './db'
 
@@ -49,5 +49,24 @@ describe('creazione di un cliente', () => {
     await writeFile(join(broken, 'foto/caffe.png'), 'non è una foto')
     await expect(createClient(ctx.db, ctx.dataDir, 'rotto', broken)).rejects.toThrow('foto')
     expect(await ctx.db.select().from(restaurants)).toHaveLength(1)
+  })
+
+  it('rifà una demo dalla scheda e tiene gli accessi, ma non tocca un cliente vero', async () => {
+    await createClient(ctx.db, ctx.dataDir, 'demo-prova', 'clienti/demo-pizzeria')
+    await grantAccess(ctx.db, 'demo-prova', 'demo@example.com')
+    await recreateDemo(ctx.db, ctx.dataDir, 'demo-prova', 'clienti/demo-osteria')
+    const demo = (await findRestaurant(ctx.db, 'demo-prova'))!
+    expect(demo.name).toBe('Osteria Demo')
+    expect((await ctx.db.select().from(users)).map(user => user.restaurantId)).toEqual([demo.id])
+    await expect(recreateDemo(ctx.db, ctx.dataDir, 'pizzeria', 'clienti/demo-osteria')).rejects.toThrow('non è una demo')
+    expect((await findRestaurant(ctx.db, 'pizzeria'))!.name).toBe('Pizzeria Demo')
+  })
+
+  it('porta le foto originali nella cartella del cliente con nomi semplici', async () => {
+    const source = await mkdtemp(join(tmpdir(), 'foto-'))
+    await cp('clienti/demo-pizzeria/foto/caffe.png', join(source, 'Caffè dell’Orto 2.PNG'))
+    const target = await mkdtemp(join(tmpdir(), 'cliente-'))
+    expect(await importPhotos(source, target)).toEqual(['caffe-dellorto-2.webp'])
+    expect(await readdir(join(target, 'foto'))).toEqual(['caffe-dellorto-2.webp'])
   })
 })
