@@ -11,7 +11,7 @@
 - Landing con prezzi, pagina dei clienti e richiesta di consulenza gratuita.
 - Pubblicazione sulla VPS con Docker, tunnel Cloudflare e copie di sicurezza.
 
-**Dopo.** Social, menu in più lingue, lettura automatica di un menu in PDF o foto, statistiche, dominio proprio del cliente.
+**Dopo.** Social, menu in più lingue, lettura automatica di un menu in PDF o foto, statistiche, dominio proprio del cliente, tante foto caricate insieme e abbinate ai piatti dal nome del file.
 
 **Fuori per ora.** Ordini al tavolo, prenotazioni, pagamenti.
 
@@ -27,6 +27,14 @@
 - Modulo di contatto collegato: oggi controlla i campi ma non spedisce nulla. Servono il recapito di chi riceve le richieste e l'informativa privacy.
 - Dati legali in fondo alla pagina, poi `launched` a `true` in `app/landing/content.ts`: toglie `noindex` e accende la sitemap.
 - Clienti veri, con il loro consenso, in `app/landing/content.ts` (oggi sono inventati), poi `sampleClients` a `false`. Compaiono nella fascia, negli esempi e in `/clienti`. Le schermate in `public/landing` sono fatte a 390 × 844 dai template veri; le foto vengono da Unsplash.
+
+**Appena il sito è online, da provare su telefoni veri**
+
+Nel browser del computer queste cose non si possono controllare: servono `https`, una fotocamera e una stampante.
+
+1. **Installare l'admin** su un iPhone e su un Android, seguendo Account → Installa sul telefono. Si apre dall'icona del locale e l'accesso resta attivo.
+2. **Scattare la foto di un piatto** dal menu dell'admin. Si salva dritta e si vede nel menu pubblico.
+3. **Stampare il QR code** e inquadrarlo con i due telefoni. Apre il menu giusto.
 
 **Il giorno del lancio, per farsi trovare**
 
