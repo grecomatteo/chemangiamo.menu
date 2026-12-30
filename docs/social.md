@@ -48,7 +48,7 @@ Fatte con ElevenLabs, piano gratis, modello `eleven_v4`. Sempre la stessa voce p
 
 - Ogni voce ha la sua fascia nei sottotitoli: marchio giallo su nero, Mo nero su giallo, Pidieffe nero su bianco.
 - Nella repo stanno solo le registrazioni usate, in `social/voci/`, con i tempi delle parole in `battute.json`.
-- Le registrazioni fatte con il piano gratis sono solo prove: per usarle in pubblico vanno rifatte con un abbonamento attivo, e quelle poi restano utilizzabili ([regole di ElevenLabs](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform)). Se e quando pagare lo decide Matteo.
+- Si usa il piano gratis: lo ha deciso Matteo il 30 dicembre, e non si richiede. Sa che per ElevenLabs quell'audio [non è per uso commerciale](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform). Per mettersi in regola basta un mese pagato, rifacendo le battute in quel mese.
 
 ## Come si gira un video in 3D
 
@@ -91,7 +91,7 @@ Si va avanti così, ma Matteo non ha ancora confermato.
 - **Finale corto per le scenette e lungo per gli altri**, per vedere quale porta più messaggi.
 - **Nome dei profili:** `chemangiamo.menu`.
 
-Mancano: i prezzi veri, chi risponde ai messaggi, un locale vero da filmare, il diritto di usare le voci.
+Mancano: i prezzi veri, chi risponde ai messaggi, un locale vero da filmare.
 
 ## Scartato
 

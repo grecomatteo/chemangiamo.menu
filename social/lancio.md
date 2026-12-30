@@ -6,7 +6,7 @@ La data proposta è lunedì 1 febbraio 2027. Se cambia, si spostano tutte le alt
 
 ## Prima di partire
 
-- La voce scelta, con il diritto di usarla. L'audio fatto con il piano gratis di ElevenLabs [non si può usare per lavoro](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform), nemmeno abbonandosi dopo: per ora le voci sono solo prove. Decide Matteo tra un mese pagato in cui registrare tutto, voci nostre o niente voce.
+- Le voci: scelte, con il piano gratis di ElevenLabs. Che cosa comporta sta in [docs/social.md](../docs/social.md#voci).
 - La chiusura animata pronta, lunga e corta.
 - I prezzi veri: è la prima domanda di chi scrive.
 - Una persona che risponde ai messaggi ogni giorno.
@@ -46,15 +46,17 @@ I più forti stanno nei primi cinque giorni. Orario di partenza le 16, tra i due
 | Quando | Contenuto | Strada |
 | --- | --- | --- |
 | Lunedì 1 febbraio, ore 16 | Trovata: Mo si sveglia nel logo | Presentazione |
-| Lunedì 1 febbraio, ore 19 | Allarga | Scenetta |
+| Lunedì 1 febbraio, ore 19 | Due tavoli o Allarga, si decide a video finiti | Scenetta |
 | Martedì 2 | Nessuno odia il QR | QR e PDF |
 | Mercoledì 3 | Trova il doppio cheddar | Menu rifatto |
 | Venerdì 5 | Ottima scelta | Scenetta |
 | Lunedì 8 | Il QR non ha colpe, carosello | QR e PDF |
 | Mercoledì 10 | Neanche un piatto | Menu rifatto |
-| Venerdì 12 | Fermo al 2019 | Scenetta |
-| Lunedì 15 | Lui non lo sa. Appena c'è un locale vero, passa nella prima settimana | Menu rifatto |
+| Venerdì 12 | Due cuori e due dita, per San Valentino (domenica 14) | Attualità |
+| Lunedì 15 | Lui non lo sa. Appena c'è un locale vero, passa nella prima settimana. Se manca, Fermo al 2019 | Menu rifatto |
 | Mercoledì 17 | Non buttare la carta, carosello | QR e PDF |
+
+Le alternative di ogni giorno, con anteprime, pro e contro, stanno nella pagina «Calendario del lancio» del progetto: Matteo sceglie lì. I suoi file sono nella libreria, in `social/calendario/pagina/`. I post nati per il calendario sono in `calendario.ts`.
 
 La scenetta esce il primo giorno perché di QR e PDF parlano già tutti ([confronto](copioni.md#con-chi-ci-confrontiamo)).
 

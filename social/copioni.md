@@ -165,13 +165,13 @@ Didascalia: «Il QR non ha colpe.»
 
 ### 8. Il QR non ha colpe
 
-È il carosello `02-carosello-qr`, già buono. L'ultima slide diventa «SCRIVICI MENU», con «Ti mostriamo i tuoi primi piatti già pronti.»
+È il carosello `02-carosello-qr`, pronto. L'ultima slide è «SCRIVICI MENU», con «Ti mostriamo i tuoi primi piatti già pronti.»
 
 Didascalia: «Mandalo a chi ha ancora il PDF. Con affetto.»
 
 ### 9. Non buttare la carta
 
-Carosello.
+Carosello `30-carosello-carta`, pronto.
 
 1. **NON BUTTARE IL MENU DI CARTA.** Lo dice chi fa menu digitali.
 2. **C'È CHI LO VUOLE IN MANO.** E ha ragione. Tieni qualche copia per chi la chiede.
