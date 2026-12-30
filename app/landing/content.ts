@@ -111,31 +111,60 @@ export type Client = (typeof clients)[number]
  */
 export const styles: Style[] = [
   {
-    template: 'vetrina', name: 'Vetrina', text: 'I piatti in una griglia di schede, con le categorie sempre in alto.', fits: 'Per menu lunghi, anche con poche foto.',
-    site: 'demo-hamburgeria', image: 'hamburgeria', place: 'Panmatto, hamburgeria', background: '#1f5b3a', color: '#ffffff',
+    template: 'vetrina', name: 'Vetrina', text: 'I piatti in una griglia di schede, con le categorie sempre in alto.', needs: 'Va bene anche con poche foto.',
+    site: 'demo-sushimaro', image: 'sushimaro', place: 'Sushimarò, sushi bar', background: '#bfe3e0', color: '#10202b',
   },
   {
-    template: 'storie', name: 'Storie', text: 'Un piatto per schermata, da scorrere come i video sui social.', fits: 'Per chi ha una bella foto di quasi tutti i piatti.',
+    template: 'storie', name: 'Storie', text: 'Un piatto per schermata, da scorrere come i video sui social.', needs: 'Serve una bella foto di quasi tutti i piatti.',
     site: 'demo-brinami', image: 'brinami', place: 'Brinamì, gelateria', background: '#ffb3c8', color: '#3a0d20',
   },
   {
-    template: 'tinte', name: 'Tinte', text: 'Ogni piatto su un colore pieno, con la foto che esce dal bordo.', fits: 'Per pizze, panini e locali dal carattere allegro.',
+    template: 'tinte', name: 'Tinte', text: 'Ogni piatto su un colore pieno, con la foto che esce dal bordo.', needs: 'Meglio con le foto, anche semplici.',
     site: 'demo-sottosopra', image: 'sottosopra', place: 'Sottosopra, pizzeria', background: '#e8452f', color: '#2b0d08',
   },
   {
-    template: 'giostra', name: 'Giostra', text: 'Un piatto alla volta, gigante, da sfogliare di lato sul bancone.', fits: 'Per hamburgerie e street food con le foto dei piatti forti.',
+    template: 'giostra', name: 'Giostra', text: 'Un piatto alla volta, gigante, da sfogliare di lato sul bancone.', needs: 'Servono le foto dei piatti forti.',
     site: 'demo-mordilungo', image: 'mordilungo', place: 'Mordilungo, hamburgeria', background: '#2242bd', color: '#fff3dd',
   },
   {
-    template: 'divisori', name: 'Divisori', text: 'Ogni categoria è un foglio colorato, con le linguette sotto il pollice.', fits: 'Per ristoranti e bar con tante categorie, con o senza foto.',
+    template: 'divisori', name: 'Divisori', text: 'Ogni categoria è un foglio colorato, con le linguette sotto il pollice.', needs: 'Con o senza foto.',
     site: 'demo-pinnagialla', image: 'pinnagialla', place: 'Pinnagialla, ristorante di pesce', background: '#0f5563', color: '#f6f1e6',
   },
   {
-    template: 'manifesto', name: 'Manifesto', text: 'Solo lettere e due colori. Tocchi un nome e si apre la descrizione.', fits: 'Per wine bar e cocktail bar. Funziona anche senza foto.',
+    template: 'manifesto', name: 'Manifesto', text: 'Solo lettere e due colori. Tocchi un nome e si apre la descrizione.', needs: 'Le foto non servono.',
     site: 'demo-tirabuio', image: 'tirabuio', place: 'Tirabuio, wine bar', background: '#f6b9d3', color: '#64092a',
   },
 ]
-export interface Style { template: TemplateKey, name: string, text: string, fits: string, site: string, image: string, place: string, background: string, color: string }
+export interface Style { template: TemplateKey, name: string, text: string, needs: string, site: string, image: string, place: string, background: string, color: string }
+
+export const styleOf = (template: TemplateKey) => styles.find(style => style.template === template)!
+
+/**
+ * Lo stile consigliato per ogni tipo di locale, e l'alternativa quando le foto o il menu sono diversi dal solito.
+ * `name` completa "Ho", `many` completa "Ideale per". Vale anche per noi quando prepariamo un cliente nuovo.
+ */
+export interface Venue { name: string, many: string, best: TemplateKey, why: string, when: string, other: TemplateKey }
+export const venues: Venue[] = [
+  { name: 'una pizzeria', many: 'pizzerie', best: 'tinte', why: 'La pizza esce dal bordo e si riconosce subito.', when: 'Se le pizze sono tantissime', other: 'vetrina' },
+  { name: 'un’hamburgeria', many: 'hamburgerie', best: 'giostra', why: 'Un panino alla volta, grande quanto lo schermo.', when: 'Se il menu è lungo', other: 'vetrina' },
+  { name: 'un ristorante', many: 'ristoranti', best: 'divisori', why: 'Antipasti, primi e vini hanno un foglio ciascuno.', when: 'Se hai belle foto di quasi tutto', other: 'storie' },
+  { name: 'una trattoria', many: 'trattorie', best: 'divisori', why: 'Va bene anche senza foto, e dai primi ai dolci basta un tocco.', when: 'Se il menu è corto', other: 'manifesto' },
+  { name: 'un sushi bar', many: 'sushi bar', best: 'vetrina', why: 'Tanti pezzi piccoli si scelgono meglio in una griglia.', when: 'Se hai pochi piatti e foto molto belle', other: 'storie' },
+  { name: 'uno street food', many: 'street food', best: 'giostra', why: 'Pochi piatti forti, da sfogliare in piedi con una mano.', when: 'Se le foto sono semplici', other: 'tinte' },
+  { name: 'un bar', many: 'bar', best: 'divisori', why: 'Colazioni, panini e aperitivi restano separati.', when: 'Se hai le foto dei prodotti', other: 'vetrina' },
+  { name: 'una gelateria', many: 'gelaterie', best: 'storie', why: 'Coni e coppe si vedono a tutto schermo.', when: 'Se vuoi un menu più colorato', other: 'tinte' },
+  { name: 'una pasticceria', many: 'pasticcerie', best: 'vetrina', why: 'I dolci stanno in fila, come nel banco.', when: 'Se ogni dolce ha una bella foto', other: 'storie' },
+  { name: 'un forno', many: 'forni', best: 'vetrina', why: 'Pane, focacce e biscotti si confrontano a colpo d’occhio.', when: 'Se non hai foto', other: 'divisori' },
+  { name: 'un cocktail bar', many: 'cocktail bar', best: 'manifesto', why: 'I nomi sono grandi e si leggono anche a luci basse.', when: 'Se fotografi ogni drink', other: 'storie' },
+  { name: 'un’enoteca', many: 'enoteche', best: 'manifesto', why: 'Contano i nomi e i calici, non le foto.', when: 'Se la carta dei vini è lunga', other: 'divisori' },
+  { name: 'un pub', many: 'pub', best: 'tinte', why: 'Panini e birre su colori accesi.', when: 'Se le birre sono tante', other: 'divisori' },
+  { name: 'una braceria', many: 'bracerie', best: 'storie', why: 'Un taglio per schermata, con la foto grande.', when: 'Se non hai foto', other: 'divisori' },
+  { name: 'un hotel', many: 'hotel', best: 'divisori', why: 'Colazione, bar e cena stanno in un menu solo.', when: 'Se servi soprattutto snack', other: 'vetrina' },
+  { name: 'un lido', many: 'lidi', best: 'vetrina', why: 'Panini, insalate e bibite si scelgono in fretta.', when: 'Se fai anche ristorante', other: 'divisori' },
+]
+/** "Ideale per pizzerie e pub." */
+export const idealFor = (template: TemplateKey) =>
+  `Ideale per ${new Intl.ListFormat('it').format(venues.filter(({ best }) => best === template).map(({ many }) => many))}.`
 
 export const steps = [
   { title: 'Ci mandi il menu', text: 'Con il logo e gli allergeni. Le foto anche dopo.' },
