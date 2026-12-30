@@ -169,11 +169,10 @@ def letters(name, say, size, mat, parent, at, font=SERIF, align='LEFT'):
 class Character:
     """Le parti che si muovono. pose() accetta le stesse parole di mascotte.ts."""
 
-    def __init__(self, name, half, eyes, eye_size, mouth, arms, front, skin=None):
+    def __init__(self, name, half, eyes, eye_size, mouth, arms, front):
         self.root, self.name, self.half = empty(name), name, half
         self.body = empty(f'{name}-corpo', self.root)
-        self.rubber = skin or material('gomma', INK, 0.38, Coat_Weight=0.25, Coat_Roughness=0.3, bump=0.05, bump_scale=9)
-        self.slot = None
+        self.rubber = material('gomma', INK, 0.38, Coat_Weight=0.25, Coat_Roughness=0.3, bump=0.05, bump_scale=9)
         self.eye_spots, self.eye_size, self.mouth_spot, self.arm_spots, self.front = eyes, eye_size, mouth, arms, front
         white, black = material('occhio', 'fbf9f4', 0.12, Coat_Weight=1.0), material('pupilla', '080706', 0.08, Coat_Weight=1.0)
         self.eyes, self.pupils, self.lids = [], [], []
@@ -185,16 +184,23 @@ class Character:
         self.hands = [ball(f'{name}-mano{i}', 0.175, self.rubber, self.body) for i in (0, 1)]
 
     def lid(self, i, x, z):
-        """Mezza buccia nera sopra l'occhio: scende girando."""
+        """Una buccia sopra l'occhio: scende girando, e quando è alzata sta nascosta nella testa."""
         size = self.eye_size * 1.06
-        rings, around = 14, 40
+        rings, around = 20, 40
         mesh = bpy.data.meshes.new(f'{self.name}-palpebra')
-        points = [(size * math.cos(math.pi * i_ / around), 0.62 * size * -math.sin(math.pi * i_ / around) * math.cos(math.pi * j / rings / 2 * 1.0), size * math.sin(math.pi * i_ / around) * math.sin(math.pi / 2 * j / rings)) for j in range(rings + 1) for i_ in range(around + 1)]
+        points = self.lid_points(90, size, rings, around)
         mesh.from_pydata(points, [], [(j * (around + 1) + k, j * (around + 1) + k + 1, (j + 1) * (around + 1) + k + 1, (j + 1) * (around + 1) + k) for j in range(rings) for k in range(around)])
         item = add(mesh.name, mesh, self.rubber, self.body, (x, self.front, z))
         thick = item.modifiers.new('spessore', 'SOLIDIFY')
         thick.thickness, thick.offset = 0.03, 1
         return item
+
+    @staticmethod
+    def lid_points(edge, size, rings=20, around=40):
+        """La buccia segue l'occhio da dietro fino al bordo, che sta a `edge` gradi: 90 in cima, 0 a metà, negativo sotto."""
+        rows = [math.radians(168 + (edge - 168) * j / rings) for j in range(rings + 1)]
+        cols = [math.pi * i / around for i in range(around + 1)]
+        return [(size * math.cos(a), -0.62 * size * math.sin(a) * math.cos(row), size * math.sin(a) * math.sin(row)) for row in rows for a in cols]
 
     def carve(self, target, width, height, depth):
         """La bocca è scavata davvero nel corpo: dentro ci sono denti e lingua."""
@@ -232,26 +238,18 @@ class Character:
             self.pupils[i].scale = (small / 0.56, 0.3, small / 0.56)
             self.pupils[i].rotation_euler = (math.atan2(dz, size) * -0.55, 0, math.atan2(dx, size) * 0.55)
             shut = max(blink, 0.52 if mood == 'scettico' else 0.0)
-            # A zero la palpebra sta dietro, a uno copre tutto l'occhio.
             self.lids[i].hide_render = shut < 0.04
-            self.lids[i].rotation_euler = (math.radians(-90 + 100 * shut), 0, 0)
+            mesh = self.lids[i].data
+            for vertex, point in zip(mesh.vertices, self.lid_points(90 - 100 * shut if shut < 0.6 else 30 - 220 * (shut - 0.6), size * 1.06)):
+                vertex.co = point
+            mesh.update()
         width, height = self.mouth_size
         x, z = self.mouth_spot
         opened = mouth > 0.06
         for part in (self.teeth, self.tongue):
             part.hide_render = not opened
-        self.smile.hide_render = opened or bool(self.slot)
-        if self.slot:
-            # La fessura della lettera è sempre aperta: parlando si allarga e mostra denti e lingua.
-            wide, tall = self.slot[0] + (width - self.slot[0]) * mouth, self.slot[1] + (height - self.slot[1]) * mouth
-            self.set_hole(wide, tall)
-            self.hole.location = (x, self.front, z)
-            for part in (self.teeth, self.tongue):
-                part.hide_render = mouth < 0.2
-            self.light.hide_render = mouth >= 0.2
-            self.teeth.scale, self.teeth.location = (wide * 0.68, 1, tall * 0.16), (x, self.front + 0.14, z + tall * 0.42)
-            self.tongue.scale, self.tongue.location = (wide * 0.38, self.depth * 0.6, tall * 0.24), (x, self.front + self.depth * 0.62, z - tall * 0.38)
-        elif opened:
+        self.smile.hide_render = opened
+        if opened:
             wide = width * (0.42 + 0.58 * mouth) if mood != 'stupito' else width * 0.45
             tall = 0.14 + (height - 0.14) * mouth
             self.set_hole(wide, tall)
@@ -285,46 +283,24 @@ class Character:
         self.hole.data.update()
 
 
-LOOKS = ('tovagliolo', 'giallo', 'lettera')
-
-
-def make_mo(look='tovagliolo'):
-    """Tre vestiti in prova: nero col tovagliolo giallo, corpo giallo, oppure la O del logo col bordo giallo."""
-    front = -0.86
-    name = f'mo-{look}'
-    ink = material('gomma', INK, 0.38, Coat_Weight=0.25, Coat_Roughness=0.3, bump=0.05, bump_scale=9)
-    # La luce calda della sala tira il giallo verso l'arancio: qui è più freddo, così sullo schermo torna quello del marchio.
-    gold = material('gomma-gialla', 'ffda00', 0.4, Coat_Weight=0.2, Coat_Roughness=0.35, bump=0.05, bump_scale=9)
-    skin = gold if look == 'giallo' else ink
-    letter = look == 'lettera'
-    # Col tovagliolo la faccia sale, per lasciargli posto sul petto.
-    apart, eyes, mouth, side = {'lettera': (0.5, 3.0, 1.62, 1.35), 'tovagliolo': (0.5, 3.0, 2.1, 1.3), 'giallo': (0.5, 2.36, 1.28, 1.22)}[look]
-    tall = {'lettera': 2.6, 'tovagliolo': 2.68, 'giallo': 2.06}[look]
-    who = Character(name, 1.18, [(-apart, eyes), (apart, eyes)], 0.35 if letter else 0.33, (0, mouth), [(-1.04, side), (1.04, side)], front, skin)
-    who.line_mat = ink if skin == gold else material('linea-chiara', 'f7f4ee', 0.4)
-    trunk = box(f'{name}-tronco', (2.36, 1.72, tall), skin, who.body, (0, 0, 0.38 + tall / 2), 0.68, 14)
+def make_mo():
+    """Mo: nero come il logo, col tovagliolo giallo che porta il suo nome e la forchetta in mano."""
+    front, tall = -0.86, 2.68
+    who = Character('mo', 1.18, [(-0.5, 3.0), (0.5, 3.0)], 0.33, (0, 2.1), [(-1.04, 1.3), (1.04, 1.3)], front)
+    who.line_mat = material('linea-chiara', 'f7f4ee', 0.4)
+    trunk = box('mo-tronco', (2.36, 1.72, tall), who.rubber, who.body, (0, 0, 0.38 + tall / 2), 0.68, 14)
     for i, (x, z) in enumerate(who.eye_spots):
-        ball(f'{name}-gobba{i}', 0.48 if letter else 0.46, skin, who.body, (x, front + 0.38, z), (1, 1, 1))
-        if letter:
-            turned(f'{name}-bordo-occhio{i}', [(0, -0.3), (0.58, -0.3), (0.62, -0.2), (0.62, 0.2), (0.58, 0.3), (0, 0.3)], gold, who.body, (x, 0.3, z)).rotation_euler = (math.pi / 2, 0, 0)
-    if letter:
-        box(f'{name}-bordo', (2.68, 0.7, 2.92), gold, who.body, (0, 0.42, 1.68), 0.34, 12)
+        ball(f'mo-gobba{i}', 0.46, who.rubber, who.body, (x, front + 0.38, z), (1, 1, 1))
     for x in (-0.54, 0.54):
-        box(f'{name}-gamba{x}', (0.44, 0.5, 0.8), ink, who.root, (x, 0, 0.4), 0.09)
-    for part in who.arms + who.hands:
-        part.data.materials[0] = ink
-    who.carve(trunk, 1.4 if letter else 1.5, {'lettera': 1.45, 'tovagliolo': 0.98, 'giallo': 1.12}[look], 0.62)
-    if letter:
-        who.slot = (0.36, 1.2)
-        # A bocca chiusa dalla fessura si vede il giallo, come nel logo.
-        who.light = box(f'{name}-fessura', (0.5, 0.05, 1.3), gold, who.body, (0, front + 0.3, mouth), 0)
-    if look == 'tovagliolo':
-        dress(who)
+        box(f'mo-gamba{x}', (0.44, 0.5, 0.8), who.rubber, who.root, (x, 0, 0.4), 0.09)
+    who.carve(trunk, 1.5, 0.98, 0.62)
+    dress(who)
     return who
 
 
 def dress(who):
     """Il tovagliolo al collo e la forchetta in mano: chi lo vede sa già che ha fame."""
+    # La luce calda della sala tira il giallo verso l'arancio: qui è più freddo, così sullo schermo torna quello del marchio.
     cloth = material('tovagliolo', 'ffda00', 0.85, bump=0.35, bump_scale=30, Sheen_Weight=0.4)
     rows, cols = 26, 30
     points = []

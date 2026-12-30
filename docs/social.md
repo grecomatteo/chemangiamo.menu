@@ -21,6 +21,7 @@ Le scelte confermate da Matteo per Instagram e TikTok, in un posto solo. Chi scr
 
 ## Come lavoriamo
 
+- Prima di mostrare una proposta a Matteo si fa una revisione critica, con pro e contro di ogni alternativa.
 - Ogni video ha una conversazione tutta sua e parte solo quando Matteo ha approvato i personaggi e il copione. Strategia, calendario e copioni si decidono in una, personaggi, mondo, voci e grafica in un'altra.
 - Grafiche, video e voce si fanno con l'AI, in alta qualità. La voce è in italiano, pronunciata bene.
 - Nessuna spesa per strumenti e skill.
@@ -32,7 +33,8 @@ Le scelte confermate da Matteo per Instagram e TikTok, in un posto solo. Chi scr
 - Più di un personaggio, non una mascotte sola.
 - Si parte con due: **Mo**, il cliente affamato al tavolo che non vuole aspettare, e **Pidieffe**, il vecchio menu in PDF, testardo e affezionato al locale. Quadro, il codice QR, può entrare dopo il primo mese. Din resta solo come suono del campanello. Esclusi: Boh e Seggiola.
 - **Il mondo è confermato:** personaggi in 3D in un mondo quasi vero, in piedi sul tavolo di una trattoria, con tovaglia a quadri, bottiglie dietro e luce calda.
-- **L'aspetto di Mo è provvisorio.** Nella prima prova non si riconosceva abbastanza. Matteo sta scegliendo tra tre versioni: nero con tovagliolo giallo, nome e forchetta (consigliata), giallo, oppure la O del logo in piedi. Pidieffe ora ha la fascia rossa con «PDF» grande.
+- **Mo e Pidieffe sono confermati** il 30 dicembre. Mo è nero come il logo, con il tovagliolo giallo che porta scritto MO e la forchetta in mano. Pidieffe è un menu plastificato con la fascia rossa «PDF» in cima. Non si cambiano da un video all'altro.
+- Sulle grafiche si usa lo stesso Mo senza sfondo, in `social/mondo/ritagli/`. Nella chiusura «Scrivici MENU» c'è già, con tre piatti di tre locali demo diversi (Cornicetto, Nonna Dritta e Panmatto): la didascalia deve dire che i locali sono inventati.
 - I personaggi si devono riconoscere anche in mezzo schermo, circa 1080×900.
 - Loghi colorati, poster e adesivi sono approvati e già pronti: [marchio](marchio.md#varianti-poster-e-adesivi-già-pronti).
 
@@ -57,7 +59,7 @@ Serve Python 3.13 con `pip install bpy`, più playwright e ffmpeg. Per un episod
 1. **Copione.** Si parte solo da un copione e da personaggi approvati.
 2. **Voci.** Si registrano su ElevenLabs con le voci qui sopra, tutte le battute di un personaggio in un file solo, separate da pause. Il file va in `social/voci/` e le parole con i loro secondi in `battute.json`.
 3. **Montaggio.** In `social/video.ts` si aggiunge il video, con battute, scene e suoni. `node social/crea.mjs 12 voci` scrive quando parla chi, così le bocche si muovono a tempo.
-4. **Prova.** `python social/mondo/allarga.py prova` fa una foto piccola per inquadratura; `personaggi.py` fotografa solo i personaggi.
+4. **Prova.** `python social/mondo/allarga.py prova` fa una foto piccola per inquadratura; `personaggi.py` fotografa solo i personaggi, e con `ritagli` rifà Mo senza sfondo.
 5. **Fotogrammi.** `python social/mondo/allarga.py` impiega circa mezz'ora; con `finale` escono più nitidi e ci vuole molto di più. Quelli già pronti si riusano, ma toccando `trattoria.py` si rifanno tutti.
 6. **Video.** `node social/crea.mjs 12 prova` dà un foglio per controllare in fretta, `node social/crea.mjs 12` il video in `social/.uscita/`.
 
@@ -104,6 +106,7 @@ Mancano: i prezzi veri, chi risponde ai messaggi, un locale vero da filmare, il 
 | Competere sul prezzo | Leggimenu ha un piano gratis per sempre: noi puntiamo sul menu fatto da noi, e bello |
 | Personaggi disegnati e piatti nei video | Matteo vuole scene quasi vere, più credibili. I disegni restano per logo, adesivi e immagini |
 | Mo tutto nero, senza niente addosso | Poco riconoscibile |
+| Mo giallo, e Mo come la O del logo in piedi | Matteo ha preferito quello col tovagliolo |
 | Boh e Seggiola | Non piacciono a Matteo |
 | Le cinque voci gratuite Supertonic | Scartate dopo l'ascolto, sostituite da ElevenLabs. `social/voce.py` serve solo ai vecchi video `mascotte` e `tiramisu`, finché non si rifanno |
 
