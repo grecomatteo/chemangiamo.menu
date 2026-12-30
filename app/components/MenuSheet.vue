@@ -16,6 +16,8 @@ watch(() => open, async (now) => {
   await nextTick()
   if (dialog.value?.open) return
   dialog.value?.showModal()
+  // Chiudendo si resta dove si era o si va al piatto scelto: il browser non deve rimettere la pagina com'era.
+  history.scrollRestoration = 'manual'
   history.pushState({ ...history.state, [STEP]: true }, '')
 })
 

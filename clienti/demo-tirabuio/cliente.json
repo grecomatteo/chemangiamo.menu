@@ -1,0 +1,251 @@
+{
+  "name": "Tirabuio",
+  "tagline": "Vino, piatti piccoli, luci basse.",
+  "address": "Via dei Mercanti 9, Torino",
+  "phone": "+39 011 000 0000",
+  "hours": "Da martedì a domenica, 18:00 – 01:00",
+  "coverCharge": "2,00",
+  "plan": "degustazione",
+  "template": "manifesto",
+  "theme": {
+    "colors": {
+      "background": "#f6b9d3",
+      "text": "#64092a",
+      "accent": "#64092a"
+    },
+    "fonts": {
+      "heading": "shrikhand",
+      "body": "oswald"
+    }
+  },
+  "sections": [
+    {
+      "name": "Vino",
+      "description": "Quasi tutto da piccoli produttori. Se non sai cosa scegliere, chiedi.",
+      "items": [
+        {
+          "name": "Freisa",
+          "description": "Rosso vivace, un po’ ruvido, da merenda.",
+          "prices": [
+            {
+              "label": "Calice",
+              "price": "5,00"
+            },
+            {
+              "label": "Bottiglia",
+              "price": "22,00"
+            }
+          ],
+          "allergens": [
+            "solfiti"
+          ]
+        },
+        {
+          "name": "Nebbiolo giovane",
+          "description": "Rosa, lampone, tannino gentile.",
+          "prices": [
+            {
+              "label": "Calice",
+              "price": "7,00"
+            },
+            {
+              "label": "Bottiglia",
+              "price": "32,00"
+            }
+          ],
+          "allergens": [
+            "solfiti"
+          ]
+        },
+        {
+          "name": "Erbaluce",
+          "description": "Bianco teso, agrume e fieno.",
+          "prices": [
+            {
+              "label": "Calice",
+              "price": "5,50"
+            },
+            {
+              "label": "Bottiglia",
+              "price": "25,00"
+            }
+          ],
+          "allergens": [
+            "solfiti"
+          ]
+        },
+        {
+          "name": "Rosato di Nerello",
+          "description": "Fragolina e sale.",
+          "prices": [
+            {
+              "label": "Calice",
+              "price": "5,50"
+            },
+            {
+              "label": "Bottiglia",
+              "price": "24,00"
+            }
+          ],
+          "allergens": [
+            "solfiti"
+          ]
+        },
+        {
+          "name": "Macerato di Malvasia",
+          "description": "Arancione, tè e albicocca secca.",
+          "prices": [
+            {
+              "label": "Calice",
+              "price": "6,50"
+            },
+            {
+              "label": "Bottiglia",
+              "price": "29,00"
+            }
+          ],
+          "allergens": [
+            "solfiti"
+          ]
+        },
+        {
+          "name": "Bollicine col fondo",
+          "description": "Torbide, secche, rifermentate in bottiglia.",
+          "price": "26,00",
+          "allergens": [
+            "solfiti"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cucina",
+      "description": "Piatti piccoli, da dividere.",
+      "items": [
+        {
+          "name": "Acciughe al verde",
+          "description": "Prezzemolo, aglio, pane tostato.",
+          "price": "8,00",
+          "allergens": [
+            "pesce",
+            "glutine"
+          ]
+        },
+        {
+          "name": "Vitello tonnato",
+          "description": "Girello rosa, salsa come una volta.",
+          "price": "12,00",
+          "allergens": [
+            "pesce",
+            "uova",
+            "senape"
+          ]
+        },
+        {
+          "name": "Tomini elettrici",
+          "description": "Formaggio fresco, olio piccante.",
+          "price": "7,00",
+          "allergens": [
+            "latte"
+          ],
+          "tags": [
+            "vegetariano",
+            "piccante"
+          ]
+        },
+        {
+          "name": "Gnocchi alla toma",
+          "description": "Fatti a mano ogni giorno.",
+          "price": "11,00",
+          "allergens": [
+            "glutine",
+            "latte",
+            "uova"
+          ],
+          "tags": [
+            "vegetariano"
+          ]
+        },
+        {
+          "name": "Cavolfiore arrosto",
+          "description": "Nocciole, limone, capperi.",
+          "price": "9,00",
+          "allergens": [
+            "frutta-a-guscio"
+          ],
+          "tags": [
+            "vegano"
+          ]
+        },
+        {
+          "name": "Bonet",
+          "description": "Cacao, amaretti, rum.",
+          "price": "6,00",
+          "allergens": [
+            "latte",
+            "uova",
+            "frutta-a-guscio"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cocktail",
+      "items": [
+        {
+          "name": "Negroni",
+          "description": "Gin, vermut rosso, bitter.",
+          "price": "8,00",
+          "allergens": [
+            "solfiti"
+          ]
+        },
+        {
+          "name": "Vermut e soda",
+          "description": "Con scorza d’arancia.",
+          "price": "6,00",
+          "allergens": [
+            "solfiti"
+          ]
+        },
+        {
+          "name": "Americano amaro",
+          "description": "Bitter, vermut, rabarbaro.",
+          "price": "7,00",
+          "allergens": [
+            "solfiti"
+          ]
+        },
+        {
+          "name": "Buio pesto",
+          "description": "Rum scuro, basilico, lime. È il nostro.",
+          "price": "9,00",
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "name": "Senza alcol",
+      "items": [
+        {
+          "name": "Chinotto",
+          "description": "In vetro.",
+          "price": "3,50",
+          "allergens": []
+        },
+        {
+          "name": "Kombucha allo zenzero",
+          "description": "Fatta in città.",
+          "price": "5,00",
+          "allergens": []
+        },
+        {
+          "name": "Acqua",
+          "description": "Naturale o frizzante.",
+          "price": "2,00",
+          "allergens": []
+        }
+      ]
+    }
+  ]
+}

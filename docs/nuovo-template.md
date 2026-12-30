@@ -56,6 +56,7 @@ Altre sfumature si ricavano con `color-mix()`, senza colori fissi.
 | `tinte` | Ogni piatto su un colore pieno, nome enorme, foto che esce dal bordo | Pizzerie, hamburgerie, pub, gelaterie; anche con foto normali | `demo-sottosopra` |
 | `giostra` | Un piatto gigante per schermata, da scorrere di lato su un bancone a scacchi | Hamburgerie e street food con 10-20 piatti con foto | `demo-mordilungo` |
 | `divisori` | Ogni categoria è un foglio colorato, con le linguette in basso sotto il pollice | Ristoranti e bar con menu lunghi e tanti vini, con o senza foto | `demo-pinnagialla` |
+| `manifesto` | Solo lettere e due colori, titoli larghi quanto lo schermo, descrizione al tocco | Wine bar e cocktail bar, anche senza foto | `demo-tirabuio` |
 
 In `storie` i piatti senza foto stanno insieme in un elenco, in fondo alla loro categoria. Una categoria tutta senza foto, per esempio le bibite, è solo un elenco. Sul telefono il piatto sta al centro, sopra il testo, con qualunque foto: quelle orizzontali e quelle corte proseguono oltre i bordi con il loro riflesso sfocato, così non si taglia il piatto per riempire lo schermo. Una foto in 9:16 (larga al massimo 0,6 volte l'altezza) riempie invece tutto lo schermo, nitida, come una storia: sui telefoni lunghi si perde un po' ai lati, quindi il piatto va al centro. Sopra le foto i testi sono bianchi e il colore del locale non le copre: si vede in copertina, negli elenchi e sul computer. Il formato da chiedere ai locali è in [nuovo-cliente.md](nuovo-cliente.md#foto-da-chiedere-o-da-scattare).
 
@@ -65,6 +66,8 @@ In `giostra` si scorre di lato: una schermata per ogni piatto con foto, poi una 
 
 In `divisori` ogni categoria è un foglio che scorre in su e in giù; di lato, o con le linguette, si cambia foglio. I colori sono l'accento del locale e quattro tinte lontane dall'accento (`dividerColors` in `shared/palette.ts`), oppure quelli in `theme.colors.fields`. Un accento scuro o pieno viene meglio di uno pastello, perché apre il menu.
 
+`manifesto` usa solo `background` e `text`, che si scambiano di blocco in blocco: servono due colori di carattere, molto diversi tra loro. Un nome lungo di una parola sola va su due righe sul telefono. Le foto, se ci sono, si vedono aprendo il piatto, stampate con i due colori.
+
 **Colori di `storie`.** Due combinazioni approvate, da copiare in `theme.colors`:
 
 | Combinazione | `background` | `text` | `accent` | Quando |
@@ -73,11 +76,3 @@ In `divisori` ogni categoria è un foglio che scorre in su e in giù; di lato, o
 | Chiaro | `#fffdfa` | `#241513` | `#c8232c` | Logo su fondo bianco, marchio leggero o con più colori, foto molto scure |
 
 Al posto del rosso metti il colore del logo: scuro e poco acceso, perché accanto ci sono già i colori forti delle foto. Nel chiaro il colore del logo va in `accent`.
-
-## I template previsti
-
-Scelti da Matteo tra cinque proposte. Si costruiscono uno alla volta, dopo che ha visto il precedente.
-
-| Nome | Idea | Adatto a |
-| --- | --- | --- |
-| `manifesto` | Solo lettere e due colori, titoli larghi quanto lo schermo, descrizione al tocco | Wine bar e cocktail bar senza foto |

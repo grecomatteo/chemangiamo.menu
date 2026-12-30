@@ -1,0 +1,9 @@
+/* Comuni a copertina e menu. Solo due colori: --paper e --ink si scambiano di blocco in blocco. */
+.manifesto { --paper: var(--bg); --ink: var(--text); overflow-x: clip; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 1.125rem; -webkit-tap-highlight-color: transparent; }
+.manifesto .turned { --paper: var(--text); --ink: var(--bg); }
+.manifesto .block { background: var(--paper); color: var(--ink); }
+.manifesto :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.manifesto button { padding: 0; border: 0; background: none; }
+.manifesto .poster { font-family: var(--font-heading); font-weight: 800; letter-spacing: 0; }
+/* La riga riempie --measure. I nomi cortissimi si fermano prima di diventare più alti che larghi. */
+.manifesto .poster > span { display: block; font-size: min(var(--measure) * .97 / var(--w), var(--tallest, 60cqw)); line-height: .98; white-space: nowrap; }

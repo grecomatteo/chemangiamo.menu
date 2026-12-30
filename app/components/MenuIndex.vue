@@ -12,11 +12,19 @@ const query = ref('')
 const found = computed(() => searchSections(sections, query.value))
 /** Miniature solo dove le hanno quasi tutti, così i nomi restano allineati. */
 const mostlyPhotos = (items: MenuItem[]) => items.filter(({ photo }) => photo).length * 2 > items.length
+let picked: string | undefined
 function pick(id: string) {
+  picked = id
   sheet.value?.requestClose()
-  emit('pick', id)
 }
-watch(() => open, () => { query.value = '' })
+// Si va al piatto solo a pannello chiuso: finché è aperto la pagina sotto è ferma.
+watch(() => open, async (now) => {
+  query.value = ''
+  const id = picked
+  picked = undefined
+  await nextTick()
+  if (!now && id) emit('pick', id)
+})
 </script>
 
 <template>
