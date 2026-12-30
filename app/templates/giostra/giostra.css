@@ -1,0 +1,8 @@
+/* Comuni a copertina e menu. Il bancone usa i colori del locale al contrario; --check e --price arrivano da counter.ts. */
+.giostra { overflow-x: clip; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; -webkit-tap-highlight-color: transparent; }
+.giostra :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.giostra button { padding: 0; border: 0; background: none; }
+.giostra .display { font-family: var(--font-heading); font-weight: 800; line-height: 1; letter-spacing: 0; text-transform: uppercase; text-wrap: nowrap; }
+.giostra .display > span { display: block; }
+.giostra .counter { background: var(--text); color: var(--bg); }
+.giostra .checks { background: conic-gradient(var(--check) 25%, var(--text) 0 50%, var(--check) 0 75%, var(--text) 0) 0 0 / var(--tile) var(--tile); }
