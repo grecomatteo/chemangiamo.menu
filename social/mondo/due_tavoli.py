@@ -1,7 +1,7 @@
 """«Due tavoli»: lo schermo è diviso in due, sopra Mo con Pidieffe, sotto Mo con il nostro menu sul telefono.
 
     node social/crea.mjs 13 voci                       scrive quando parla chi, e quanto forte
-    <python con bpy> social/mondo/due_tavoli.py        fa i fotogrammi (circa un'ora la prima volta)
+    <python con bpy> social/mondo/due_tavoli.py        fa i fotogrammi (tre quarti d'ora la prima volta)
     <python con bpy> social/mondo/due_tavoli.py prova  tre fotogrammi piccoli per inquadratura
     <python con bpy> social/mondo/due_tavoli.py prova sporge a=0.2,1   solo quell'inquadratura, a quei secondi
 
@@ -17,22 +17,21 @@ import time
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
-from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 import trattoria as t  # noqa: E402
+from telefono import Phone  # noqa: E402
 
 FPS = 12
 TRY = 'prova' in sys.argv
 only = [arg for arg in sys.argv[1:] if arg != 'prova' and not arg.startswith('a=')]
 MOMENTS = [float(part) for arg in sys.argv if arg.startswith('a=') for part in arg[2:].split(',')]
 # Quanti pixel del fotogramma per ogni pixel del video, e quanto è pulita la luce.
-SCALE, SAMPLES = (0.3, 8) if TRY else (0.75, 14)
+SCALE, SAMPLES = (0.3, 8) if TRY else (0.75, 10)
 # I due riquadri: le misure sono quelle di video.ts.
 TOP, BOTTOM, OVER, FULL = (1080, 940), (1080, 980), (1080, 1400), (1080, 1920)
 OUT = os.path.join(t.HERE, '..', '.uscita', 'mondo', 'due-tavoli')
-SCREENS = os.path.join(t.HERE, '..', 'schermate')
 os.makedirs(OUT, exist_ok=True)
 VOICES = json.load(open(os.path.join(OUT, 'voci.json')))
 
@@ -67,68 +66,6 @@ def mix(a, b, amount):
 
 # --- Gli oggetti del tavolo di sotto -------------------------------------------------------------
 
-def slab(name, width, height, radius, depth, mat, parent, y=0.0):
-    """Una lastra con gli angoli tondi, in piedi: il telefono, o solo il suo schermo se `depth` è zero."""
-    outline = []
-    for cx, cz, start in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)):
-        for i in range(13):
-            a = math.radians(start + i * 7.5)
-            outline.append((cx * (width / 2 - radius) + radius * math.cos(a), cz * (height / 2 - radius) + radius * math.sin(a)))
-    count = len(outline)
-    mesh = bpy.data.meshes.new(name)
-    if depth:
-        mesh.from_pydata([(x, side * depth / 2, z) for side in (-1, 1) for x, z in outline], [],
-                         [tuple(range(count)), tuple(range(2 * count - 1, count - 1, -1))] + [(i, i + count, (i + 1) % count + count, (i + 1) % count) for i in range(count)])
-    else:
-        mesh.from_pydata([(x, 0, z) for x, z in outline], [], [tuple(range(count))])
-        uv = mesh.uv_layers.new()
-        for corner in mesh.polygons[0].loop_indices:
-            x, z = outline[mesh.loops[corner].vertex_index]
-            uv.data[corner].uv = (x / width + 0.5, z / height + 0.5)
-    item = t.add(name, mesh, mat, parent, (0, y, 0), smooth=False)
-    if depth:
-        soft = item.modifiers.new('bordo', 'BEVEL')
-        soft.width, soft.segments, soft.limit_method = 0.035, 4, 'ANGLE'
-    return item
-
-
-def make_phone():
-    """Un telefono in piedi contro la bottiglia. Lo schermo è una schermata vera del menu di prova."""
-    phone = t.empty('telefono')
-    body = t.empty('telefono-corpo', phone, (0, 0, 1.72))
-    body.rotation_euler = (math.radians(-9), 0, 0)
-    slab('scocca', 1.72, 3.44, 0.27, 0.17, t.material('scocca', '0d0c0b', 0.25, Coat_Weight=0.8), body)
-    lit = bpy.data.materials.new('schermo')
-    lit.use_nodes = True
-    nodes, links = lit.node_tree.nodes, lit.node_tree.links
-    shader, picture = nodes['Principled BSDF'], nodes.new('ShaderNodeTexImage')
-    shader.inputs['Base Color'].default_value = (0.004, 0.004, 0.004, 1)
-    shader.inputs['Roughness'].default_value = 0.12
-    # La sala schiarisce i neri: un po' di contrasto in più rende i colori veri del menu.
-    curve = nodes.new('ShaderNodeGamma')
-    curve.inputs['Gamma'].default_value = 1.35
-    links.new(picture.outputs['Color'], curve.inputs['Color'])
-    links.new(curve.outputs['Color'], shader.inputs['Emission Color'])
-    slab('schermo', 1.6, 1.6 * 844 / 390, 0.21, 0, lit, body, -0.0875)
-    phone['light'] = 1.0
-    return phone, picture, shader
-
-
-def screen(scroll=0.0, sheet=0.0):
-    """La schermata del telefono: il menu scorre sotto la barra fissa, poi sale la scheda del piatto."""
-    file = os.path.join(OUT, f'schermo-{round(scroll)}-{round(sheet * 100)}.png')
-    if not os.path.exists(file):
-        page, open_ = (Image.open(os.path.join(SCREENS, f'nonna-dritta-{name}.webp')).convert('RGB') for name in ('menu', 'penne'))
-        made = Image.new('RGB', page.size, page.getpixel((770, 900)))
-        made.paste(page.crop((0, 270, 780, 1688)), (0, 270 - round(scroll * 2)))
-        made.paste(page.crop((0, 0, 780, 270)), (0, 0))
-        if sheet:
-            made = Image.blend(made, Image.new('RGB', page.size, '#0a0805'), 0.5 * sheet)
-            made.paste(open_.crop((0, 572, 780, 1688)), (0, round(1688 - 1116 * sheet)))
-        made.save(file)
-    return bpy.data.images.load(file, check_existing=True)
-
-
 def make_bread():
     basket = t.empty('cestino')
     wicker = t.wood('vimini', '6b3f17', 'c08a4a', 3.0, 0.8)
@@ -136,13 +73,15 @@ def make_bread():
         ring = t.turned(f'vimini{i}', [(0.78 + i * 0.045, i * 0.115), (0.86 + i * 0.045, i * 0.115 + 0.055), (0.78 + i * 0.045, i * 0.115 + 0.12)], wicker, basket)
         ring.rotation_euler = (0, 0, i * 0.4)
     t.turned('fondo', [(0, 0.02), (0.8, 0.02), (1.0, 0.72), (0, 0.55)], t.material('tovagliolo-cestino', 'f3ead8', 0.9), basket)
-    # Quattro panini con la crosta dorata e il taglio in cima.
-    crust, cut = t.material('crosta', 'b06a26', 0.62, bump=0.55, bump_scale=5, Coat_Weight=0.15), t.material('taglio', 'ecca8c', 0.9, bump=0.8, bump_scale=16)
-    for i, (x, y, z, turn) in enumerate([(-0.45, 0.25, 0.86, 0.5), (0.5, 0.28, 0.86, -0.6), (0.02, -0.32, 0.92, 0.1), (0.05, 0.2, 1.3, 1.2)]):
-        roll = t.empty(f'panino{i}', basket, (x, y, z))
-        roll.rotation_euler = (-0.2, 0.1 * (i - 1), turn)
-        t.ball(f'panino-crosta{i}', 0.54, crust, roll, scale=(1.15, 0.86, 0.72))
-        t.ball(f'panino-taglio{i}', 0.42, cut, roll, (0, -0.16, 0.1), (1.05, 0.28, 0.7)).rotation_euler = (0.75, 0.25, 0)
+    # Sfilatini infarinati, con i tagli di traverso sulla crosta.
+    crust, cut = t.material('crosta', 'a8642a', 0.85, bump=0.9, bump_scale=4), t.material('taglio', 'f0d9a6', 0.95, bump=1.0, bump_scale=14)
+    for i, (x, y, z, turn, tilt) in enumerate([(-0.3, 0.3, 0.95, 0.35, -0.45), (0.35, 0.25, 0.98, -0.3, 0.4), (0.0, -0.3, 0.92, 0.06, 0.08)]):
+        loaf = t.empty(f'pane{i}', basket, (x, y, z))
+        loaf.rotation_euler = (0, tilt, turn)
+        t.ball(f'pane-crosta{i}', 0.5, crust, loaf, scale=(1.95, 0.8, 0.74))
+        for k in (-1, 0, 1):
+            slash = t.ball(f'pane-taglio{i}{k}', 0.3, cut, loaf, (k * 0.42, -0.2, 0.245 - 0.05 * abs(k)), (0.3, 0.75, 0.25))
+            slash.rotation_euler = (0.75, 0.1 * k, 0.5)
     return basket
 
 
@@ -194,9 +133,13 @@ def sporge(now):
 NEAR = dict(mo_at=(-1.55, -0.2, 0, 0.36), phone_at=(1.45, 0.1, 0, -0.16))
 
 
+# Il menu si ferma con le penne a metà schermo, dove arriva la mano di Mo.
+HALF = 0.45
+
+
 def sfoglia(now):
     """Sotto: Mo scorre il nostro menu con un dito."""
-    scroll = 158 * ease(now, 1.5, 0.7)
+    scroll = HALF * ease(now, 1.5, 0.7)
     swipe = hop(now, 1.4, 0.5)
     return dict(mo=dict(look=(0.85, 0.05 + 0.25 * math.sin(now * 2)), arms=(-0.3 + 0.12 * math.sin(now * 5), 0.15 + 0.8 * swipe), lean=5 * ease(now, 0.3, 0.4), blink=blink(now, 0.9, 2.7), mouth=0.35 if 2.3 < now < 2.9 else 0,
                         squash=1 + 0.05 * hop(now, 2.3, 0.35)), mo_move=(0.3 * swipe, 0, 0.35 * hop(now, 2.3, 0.35)),
@@ -208,8 +151,8 @@ def tocca(now):
     loud = talk('mo', now + 4)
     glad = now > 1.25
     up = hop(now, 1.3, 0.45)
-    return dict(mo=dict(look=(0.85, 0.05) if not glad else (0.25, -0.05), mouth=loud, arms=(0.0 if not glad else 0.9, -0.6 + 1.25 * reach if not glad else 0.8), lean=4 * reach, squash=1 + 0.08 * up - (0.07 if 1.75 <= now < 1.85 else 0), blink=blink(now, 2.05)),
-                mo_move=(0.62 * reach, -0.15 * reach, 0.6 * up), phone=(158, ease(now, 0.6, 0.35)))
+    return dict(mo=dict(look=(0.85, 0.05) if not glad else (0.25, -0.05), mouth=loud, arms=(0.0 if not glad else 0.9, -0.6 + 1.55 * reach if not glad else 0.8), lean=4 * reach, squash=1 + 0.08 * up - (0.07 if 1.75 <= now < 1.85 else 0), blink=blink(now, 2.05)),
+                mo_move=(0.62 * reach, -0.15 * reach, 0.6 * up), phone=(HALF, ease(now, 0.6, 0.35)))
 
 
 FED = dict(mo_at=(-1.35, 0.3, 0, 0.12), phone_at=(2.5, 1.7, 0, -0.3))
@@ -220,7 +163,7 @@ def pane(now):
     slide = ease(now, 0.55, 0.55)
     munch = now > 1.35
     return dict(mo=dict(look=(0.8, 0.1) if now < 0.5 else (0.9 - 0.4 * slide, 0.1 + 0.6 * slide), mouth=(0.55 if 1.0 < now < 1.35 else 0.12 + 0.22 * (int(now * 6) % 2)) if now > 1.0 else 0, arms=(-0.2 + 0.7 * hop(now, 1.0, 0.5), -0.5 + 0.9 * hop(now, 1.0, 0.5)), blink=blink(now, 0.35, 1.8),
-                        squash=1 - (0.03 * (int(now * 6) % 2) if munch else 0)), phone=(158, 1) if now < 0.25 else None,
+                        squash=1 - (0.03 * (int(now * 6) % 2) if munch else 0)), phone=(HALF, 1) if now < 0.25 else None,
                 bread=(mix(7.5, 1.55, slide), -1.55, 0.25 * hop(now, 1.1, 0.2)))
 
 
@@ -255,20 +198,20 @@ def finale(now):
     """Il nostro menu a tutto schermo; dietro, Mo ha quasi finito."""
     beat = int(now * 6) % 2
     return dict(mo=dict(look=(0.75, 0.35) if now < 1.2 else (0.1, 0), mouth=0.1 + 0.2 * beat if now < 1.3 else 0, arms=(0.5 + 0.2 * math.sin(now * 8), 0.75 * ease(now, 1.2, 0.25) - 0.4), squash=1 - 0.03 * beat * (now < 1.3), blink=blink(now, 1.15)),
-                phone=(158 * ease(now, 0.15, 0.45), ease(now, 0.95, 0.35)))
+                phone=(ease(now, 0.15, 0.45), ease(now, 0.95, 0.35)))
 
 
 # nome: (inizio, durata, pose, dove stanno, inquadratura, misura, che cosa si muove oltre a Mo e Pidieffe)
 SHOTS = {
     'cerca': (0, 3, cerca, SIDE, HIGH, TOP, ()),
-    'allarga': (3, 1.25, allarga, dict(mo_at=(3.0, 0.6, 0, -0.55), pi_at=(-0.35, -0.6, 0, 0.05)), dict(HIGH, at=(-0.2, -10.5, 3.2), aim=(-0.2, 0, 2.6), focus=(-0.3, -1, 2)), TOP, ()),
+    'allarga': (3, 1.25, allarga, dict(mo_at=(3.0, 0.6, 0, -0.55), pi_at=(-0.35, -0.6, 0, 0.05)), dict(HIGH, at=(-0.2, -10.5, 3.2), aim=(-0.2, 0, 2.98), focus=(-0.3, -1, 2)), TOP, ()),
     'destra': (6.95, 1.05, destra, SIDE, HIGH, TOP, ()),
     'sporge': (9.9, 3.85, sporge, SIDE, dict(HIGH, stop=0.45, focus=(0, -2.4, 1.8)), OVER, ()),
     'sfoglia': (0, 4, sfoglia, NEAR, LOW, BOTTOM, ('phone',)),
     'tocca': (4, 2.4, tocca, NEAR, dict(LOW, at=(0.35, -11, 3.3), aim=(0.35, 0, 2.05), focus=(0.6, -0.6, 1.8)), BOTTOM, ('phone',)),
     'pane': (6.4, 2.4, pane, FED, LOW, BOTTOM, ('phone', 'bread')),
     'mangia': (8.8, 4.95, mangia, FED, dict(LOW, at=(-0.1, -13, 4.4), aim=(0, 0, 1.85)), BOTTOM, ('plate',)),
-    'finale': (13.75, 2.1, finale, dict(mo_at=(-1.5, 0.9, 0, 0.35), phone_at=(0.62, -2.4, 0, -0.05)), dict(at=(0, -9.6, 2.9), aim=(0, -2.4, 1.72), focal=43, stop=0.4, focus=(0.6, -2.5, 1.8)), FULL, ('phone',)),
+    'finale': (13.75, 2.1, finale, dict(mo_at=(-1.5, 0.9, 0, 0.35), phone_at=(0.62, -2.4, 0, -0.05)), dict(at=(0, -9.6, 2.9), aim=(0, -2.4, 2.08), focal=43, stop=0.4, focus=(0.6, -2.5, 1.8)), FULL, ('phone',)),
 }
 
 scene = bpy.context.scene
@@ -277,7 +220,9 @@ mo, pidieffe, lens = t.make_mo(), t.make_pidieffe(), t.camera(scene)
 lens.data.sensor_fit, lens.data.sensor_width = 'HORIZONTAL', 24
 plate = t.build_room()
 t.build_light(scene)
-(phone, picture, glow), bread = make_phone(), make_bread()
+phone, bread = Phone('nonna-dritta', 318), make_bread()
+# Grande quasi quanto Mo: si deve leggere anche in mezzo schermo.
+phone.root.scale = (1.18,) * 3
 plate.scale = (0.62,) * 3
 for item in plate.children:
     # Qui il piatto si posa sul tavolo: il cameriere non serve.
@@ -291,7 +236,7 @@ morsel.parent, morsel.location, morsel.rotation_euler = mo.hands[0], (0, -0.1, 1
 oil = bpy.data.objects['olio']
 OIL = oil.location.copy()
 AWAY = (0, 80, 0)
-groups = {'phone': phone, 'bread': bread, 'plate': plate}
+groups = {'phone': phone.root, 'bread': bread, 'plate': plate}
 
 
 def put(who, at, move=(0, 0, 0), turn=0):
@@ -316,16 +261,15 @@ def pose(state, places):
         elbow = shoulder.lerp(where, 0.55) + Vector((-0.35, 0, -0.25))
         for spot, point in zip(arm.data.splines[0].points, (shoulder, shoulder.lerp(elbow, 0.5), elbow, where)):
             spot.co = (*point, 1)
-    put(phone, places.get('phone_at', (*AWAY, 0)))
+    put(phone.root, places.get('phone_at', (*AWAY, 0)))
     if 'phone_at' in places:
         x, y, *_ = places['phone_at']
         oil.location = (x + 0.15, y + 1.15, 0)
     else:
         oil.location = OIL
     shown = state.get('phone')
-    glow.inputs['Emission Strength'].default_value = 2.6 if shown else 0
-    if shown:
-        picture.image = screen(*shown)
+    if 'phone_at' in places:
+        phone.show(1, *shown) if shown else phone.show(0)
     bread.location = state.get('bread', AWAY)
     plate.location = state.get('plate', AWAY)
     bpy.context.view_layer.update()
