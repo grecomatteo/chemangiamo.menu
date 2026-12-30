@@ -1,5 +1,6 @@
-/* Esporta i loghi in ogni colore e gli adesivi di Mo, in SVG e PNG trasparenti, dentro social/.uscita/pacchetto. */
+/* Esporta i loghi in ogni colore, le pose di Mo e gli adesivi con il bordo, dentro social/.uscita/pacchetto. Prima va lanciato crea.mjs, che prepara la pagina. */
 import { mkdirSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
 import sharp from 'sharp'
@@ -19,3 +20,16 @@ await Promise.all([
   ...Object.entries(inks).flatMap(([name, ink]) => [save('scritta', name, logoSvg('scritta', ink), 4000), save('blocco', name, logoSvg('blocco', ink), 3000)]),
   ...Object.entries(STICKERS).flatMap(([name, pose]) => [save('mo-nero', name, stickerSvg(pose, '#15120e'), 2000), save('mo-giallo', name, stickerSvg(pose, '#ffcd12'), 2000)]),
 ])
+
+// Gli adesivi con il bordo bianco: PNG trasparenti da 2160 px, buoni per le storie e per la stampa.
+const { chromium } = createRequire(import.meta.url)('playwright')
+const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] })
+const page = await browser.newPage({ viewport: { width: 1080, height: 1080 }, deviceScaleFactor: 2 })
+await page.goto(new URL('pagina.html', import.meta.url).href)
+await page.evaluate(() => window.loadFonts())
+mkdirSync(`${out}pacchetto/adesivi`, { recursive: true })
+for (const name of await page.evaluate(() => Object.keys(window.singles))) {
+  await page.evaluate(name => window.drawSingle(name), name)
+  writeFileSync(`${out}pacchetto/adesivi/${name}.png`, await page.screenshot({ omitBackground: true }))
+}
+await browser.close()
