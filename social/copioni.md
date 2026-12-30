@@ -145,11 +145,7 @@ Didascalia: «Carta e QR vanno d'accordo. È il PDF che litiga con tutti.»
 
 ## Ordine di uscita
 
-| | Scenetta | Menu rifatto | QR e PDF |
-| --- | --- | --- | --- |
-| Primo giorno | Allarga | Trova il doppio cheddar | Nessuno odia il QR |
-| Seconda settimana | Fermo al 2019 | Neanche un piatto | Il QR non ha colpe |
-| Terza settimana | Ottima scelta | Lui non lo sa | Non buttare la carta |
+Calendario, attesa e risposte ai messaggi stanno in [lancio.md](lancio.md).
 
 ## Che cosa guardiamo
 

@@ -16,7 +16,8 @@ Le scelte confermate da Matteo per Instagram e TikTok, in un posto solo. Chi scr
 - Un mix di tre strade, provate alla pari per capire quale rende di più: scenette animate, menu rifatti, QR e PDF scomodi.
 - Il filo conduttore è sempre Che Mangiamo. In ogni post l'invito è: «Scrivici MENU e ti mostriamo i tuoi primi piatti già pronti.» Nei video lo accompagnano la nostra grafica e la voce.
 - La cosa più importante di un video è che la gente resti a guardarlo. I sottotitoli ci sono sempre, con un carattere curato e credibile.
-- I testi stanno in [social/copioni.md](../social/copioni.md): proposta, Matteo deve ancora approvarli.
+- I primi contenuti devono essere i più forti e i più divertenti: sono quelli che la gente vede per primi. Prima si crea attesa, con un'immagine di presentazione.
+- Copioni in [social/copioni.md](../social/copioni.md) e lancio in [social/lancio.md](../social/lancio.md): proposte, Matteo deve ancora approvarle.
 
 ## Come lavoriamo
 
