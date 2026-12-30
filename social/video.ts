@@ -252,7 +252,7 @@ const mascotte: Video = {
 }
 
 // --- Mo e Pidieffe: «Allarga», in trattoria. Le scene sono in tre dimensioni: le fa mondo/allarga.py, qui si montano.
-interface Film { fps: number, shots: Record<string, { base: string, area: [left: number, right: number, bottom: number, top: number], frames: (string | null)[] }> }
+interface Film { fps: number, shots: Record<string, { base: string, area: [left: number, right: number, bottom: number, top: number], frames: (string | null)[], /** Misura del riquadro, se non è lo schermo intero. */ size?: [number, number], /** Ritagli senza sfondo che escono dal riquadro. */ over?: string[] }> }
 const films: Record<string, Film> = {}
 export const setFilm = (name: string, film: Film) => { films[name] = film }
 const still = (name: string, file: string, style: string) => `<img src=".uscita/mondo/${name}/${file}" style="${style}">`
@@ -302,7 +302,67 @@ const allarga: Video = {
   ],
 }
 
-export const videos: Record<string, Video> = { '00-chiusura': chiusura, '12-allarga': allarga, '10-mascotte': mascotte, '03-video-sedie': sedie, '06-video-doppio-cheddar': cheddar, '08-video-tiramisu': tiramisu }
+// --- Mo contro Mo: «Due tavoli». Sopra il PDF, sotto il nostro menu, con lo stesso cronometro. Le scene le fa mondo/due_tavoli.py.
+/** Dove si dividono i due riquadri. Le misure ripetono quelle di due_tavoli.py. */
+const SPLIT = 940
+const [ORDERED, REVEAL, TAVOLI_END] = [5.45, 13.75, 15.85]
+/** Una ripresa dentro il suo riquadro; `part` 'over' è solo la striscia di Mo che scavalca il bordo. */
+const panel = (take: string, from: number, time: number, part: 'panel' | 'over' = 'panel') => {
+  const { fps, shots } = films['due-tavoli']!
+  const { base, area: [left, right, bottom, top], frames, size = [1080, 1920], over } = shots[take]!
+  const now = Math.min(frames.length - 1, Math.floor((time - from) * fps + 1e-6))
+  const [width, height] = size
+  const image = (file: string, style: string) => still('due-tavoli', file, style)
+  if (part === 'over') return over ? image(over[now]!, `left:0;top:${SPLIT}px;width:${width}px;height:${height - SPLIT}px`) : ''
+  const piece = frames[now]
+  return image(base, `left:0;top:0;width:${width}px;height:${height}px`)
+    + (piece ? image(piece, `left:${left * width}px;top:${(1 - top) * height}px;width:${(right - left) * width}px;height:${(top - bottom) * height}px`) : '')
+}
+/** Il foglio nel riquadro di sopra: come in «Allarga», ma la parola sta più in basso, sotto ai sottotitoli. */
+const SHEET = [2.3, 0.42, 0.07766] as const
+const sheet = (width: number, slide = 0) => {
+  const near = width > SHEET[1] ? 0 : width > SHEET[2] * 1.01 ? 1 : 2
+  const wide = near === 2 ? 5 : 1
+  return `<div style="left:${-(wide - 1) * 540 - slide * 1080}px;top:0;width:${wide * 1080}px;height:${SPLIT}px;transform-origin:50% 62%;scale:${SHEET[near]! / width}">${still('due-tavoli', `foglio-${near + 1}.jpg`, 'left:0;top:0;width:100%;height:100%')}</div>`
+}
+const above = (time: number) => time < 3 ? panel('cerca', 0, time)
+  : time < 4.25 ? panel('allarga', 3, time)
+    : time < 6.95 ? sheet(time < 5.6 ? pinch(SHEET[0], SHEET[1], glide(time, 4.5, 0.5)) : pinch(SHEET[1], SHEET[2], glide(time, 5.7, 0.45)))
+      : time < 8 ? panel('destra', 6.95, time)
+        : time < 9.9 ? sheet(SHEET[2], 0.96 * glide(time, 8.15, 0.35) + 0.95 * glide(time, 8.75, 0.3) - 3.2 * glide(time, 9.3, 0.4))
+          : panel('sporge', 9.9, time)
+const below = (time: number) => time < 4 ? panel('sfoglia', 0, time) : time < 6.4 ? panel('tocca', 4, time) : time < 8.8 ? panel('pane', 6.4, time) : panel('mangia', 8.8, time)
+/** L'etichetta di un riquadro, con i secondi che passano davvero. Quando Mo ha ordinato il cronometro si ferma e diventa verde. */
+const label = (say: string, style: string, time: number, done = false) => {
+  const pop = done ? 1 + 0.14 * hop(time, ORDERED, 0.35) : 1
+  return `<div style="left:36px;${style};height:76px;display:flex;align-items:center;gap:20px;padding:0 10px 4px 26px;border-radius:20px;background:${INK};color:${WHITE};font-size:44px;font-weight:750;letter-spacing:-.01em;white-space:nowrap"><span>${say}</span><span style="padding:3px 18px 7px;border-radius:13px;background:${done ? '#1d9a52' : WHITE};color:${done ? WHITE : INK};font-variant-numeric:tabular-nums;font-weight:850;scale:${pop}">0:${String(Math.floor(done ? ORDERED : time)).padStart(2, '0')}${done ? ' Ordinato' : ''}</span></div>`
+}
+const tables = (time: number) => {
+  const open = glide(time, REVEAL - 0.05, 0.35)
+  return `<div style="left:0;top:0;width:1080px;height:${SPLIT}px;overflow:hidden">${above(Math.min(time, REVEAL - 0.02))}</div><div style="left:0;top:${SPLIT}px;width:1080px;height:${1920 - SPLIT}px;overflow:hidden">${below(Math.min(time, REVEAL - 0.02))}</div>`
+    + `<div style="left:0;top:${SPLIT - 5}px;width:1080px;height:10px;background:${INK}"></div>`
+    + (time >= 9.9 ? panel('sporge', 9.9, Math.min(time, REVEAL - 0.02), 'over') : '')
+    + label('Con il PDF', `bottom:${1920 - SPLIT + 18}px`, time) + label('Con il nostro menu', `top:${SPLIT + 18}px`, time, time >= ORDERED)
+    + (open > 0 ? `<div style="inset:0;clip-path:inset(${SPLIT * (1 - open)}px 0 0 0)"><div style="inset:0;transform-origin:56% 45%;scale:${1 + 0.05 * (time - REVEAL)}">${panel('finale', REVEAL, Math.max(time, REVEAL))}</div></div>` : '')
+}
+const LOW_CAPTION = 1062
+const dueTavoli: Video = {
+  length: TAVOLI_END + QUICK,
+  music: [[0, 6], [8, 10], [REVEAL, TAVOLI_END + QUICK]],
+  voice: [
+    { at: 0, who: 'voce', take: 'due-tavoli-voce', from: 0.3, to: 3.25, y: HIGH }, pidieffe(3.1, 0.18, 1.3, { y: HIGH }),
+    { at: 4.35, who: 'mo', take: 'due-tavoli-mo', from: 0, to: 1.62, y: LOW_CAPTION }, mo(6.32, 2.2, 2.8, { y: HIGH }), pidieffe(7, 4.1, 5.05, { y: HIGH }),
+    { at: 9.4, who: 'mo', take: 'due-tavoli-mo', from: 2.98, to: 4.1 }, mo(10.55, 6.45, 7.76, { y: HIGH }), { at: 12.05, who: 'mo', take: 'due-tavoli-mo', from: 4.42, to: 5.55, y: LOW_CAPTION },
+    { at: REVEAL + 0.1, who: 'voce', take: 'due-tavoli-voce', from: 3.78, to: 5.55, y: HIGH }, inviteVoice(TAVOLI_END + 0.15, { to: 1.15 }),
+  ],
+  scenes: [{ at: 0, html: tables }, { at: TAVOLI_END, html: quick }],
+  sounds: [
+    { at: 0, kind: 'colpo' }, { at: 1.55, kind: 'soffio' }, { at: 4.5, kind: 'soffio' }, { at: 4.6, kind: 'tocco' }, { at: ORDERED, kind: 'campanello' }, { at: 5.75, kind: 'soffio' }, { at: 6.35, kind: 'stop' }, { at: 7.5, kind: 'colpo' },
+    { at: 8.2, kind: 'soffio' }, { at: 8.8, kind: 'soffio' }, { at: 9.2, kind: 'campanello' }, { at: 9.35, kind: 'soffio' }, { at: 9.95, kind: 'soffio' }, { at: 10.35, kind: 'colpo' }, { at: REVEAL, kind: 'colpo' }, { at: REVEAL + 1, kind: 'soffio' }, ...inviteSounds(TAVOLI_END, PACE),
+  ],
+}
+
+export const videos: Record<string, Video> = { '00-chiusura': chiusura, '12-allarga': allarga, '13-due-tavoli': dueTavoli, '10-mascotte': mascotte, '03-video-sedie': sedie, '06-video-doppio-cheddar': cheddar, '08-video-tiramisu': tiramisu }
 
 /** Fascia e scritta di ogni voce, così si capisce chi parla anche senza audio. */
 const BANDS: Record<string, [back: string, ink: string]> = { voce: [INK, YELLOW], mo: [YELLOW, INK], pidieffe: [WHITE, INK] }
