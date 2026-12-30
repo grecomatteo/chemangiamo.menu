@@ -58,6 +58,9 @@ export const INVITE = 4.1
 /** Finale corto delle scenette: la voce dice solo «Scrivici MENU», il resto si legge, e tutto va un po' più svelto. */
 const QUICK = 2.5
 const PACE = 1.25
+/** Mo in tre dimensioni senza sfondo, i piedi sul bordo in basso: le pose le fa mondo/personaggi.py. */
+type Cutout = 'guarda' | 'mezza-bocca' | 'bocca-aperta' | 'contento' | 'occhi-chiusi'
+const cutout = (pose: Cutout, x: number, y: number, size: number) => `<img src="mondo/ritagli/mo-${pose}.webp" style="left:${x}px;top:${y}px;width:${size}px">`
 const quick = (time: number) => invite(time * PACE)
 const invite = (time: number) => {
   // Al primo istante il fumetto è già aperto e la M è scritta: chi guarda non aspetta.
@@ -73,9 +76,9 @@ const invite = (time: number) => {
   return fill(INK) + `<div style="inset:0;clip-path:circle(${mix(30, 130, ease(time, 0, 0.3))}% at 50% 40%)">` + fill(YELLOW)
     + text('Scrivici', { y: 262, size: 104, weight: 850, opacity: ease(t, 0.15, 0.2) })
     + `<div style="left:262px;top:${mix(480, 392, ease(t, 0.3, 0.35))}px;width:728px;height:${tall}px;border-radius:64px 64px 14px 64px;background:${WHITE};border:7px solid ${INK};transform-origin:100% 100%;scale:${ease(t, 0.3, 0.35) * (1 - sent * 0.05)}"><div style="left:37px;top:35px">${letters}</div></div>`
-    + mascot('mo', { mouth: wow, look: [0, t > 1.7 ? 0.8 : -0.8], blink: blinks(t, [3.1, 4]), arms: [-0.2, -0.2] }, 310, mix(1960, 558, arrive), 460)
+    + cutout(t < 1.75 ? 'guarda' : wow > 0.7 ? 'bocca-aperta' : wow > 0.15 ? 'mezza-bocca' : blinks(t, [3.1, 4]) > 0.3 ? 'occhi-chiusi' : 'contento', 280, mix(1960, 612, arrive), 520)
     + dish(201, 186, 250, 850, -5, t - 1.55) + dish(201, 1007, 830, 850, 5, t - 1.85) + dish(18, 1007, 540, 902, 0, t - 1.7)
-    + text('I tuoi primi piatti, già pronti.', { x: 0, width: 1080, y: 1288, size: 62, weight: 800, align: 'center', opacity: line })
+    + text('Rifacciamo il menu del tuo locale.', { x: 0, width: 1080, y: 1292, size: 56, weight: 800, align: 'center', opacity: line })
     + `<img src="../public/marchio/scritta.svg" style="left:230px;top:${1392 + (1 - ease(t, 2.4, 0.35)) * 40}px;width:620px;opacity:${ease(t, 2.4, 0.25)}">` + text('chemangiamo.menu', { x: 0, width: 1080, y: 1474, size: 44, weight: 600, align: 'center', opacity: ease(t, 2.6, 0.3) })
     + '</div>'
 }
