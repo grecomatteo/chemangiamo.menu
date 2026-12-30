@@ -34,7 +34,7 @@ Nuxt 4 e TypeScript, PostgreSQL con Drizzle, CSS semplice, Docker.
 | `server/api/` | API sottili che chiamano i servizi |
 | `app/assets/tokens.css` | Colori, font e misure di Che Mangiamo, per landing e admin |
 | `public/marchio/`, `marchio/` | Logo e icone di Che Mangiamo, il disegno da cui nascono e le immagini per i social |
-| `social/` | Post, caroselli e video verticali fatti con il codice, personaggi e voci compresi. Sono bozze: `node social/crea.mjs` le rifà, come spiegato in cima al file. Le scene in 3D stanno in `social/mondo/` e vogliono Python 3.13 con `pip install bpy` |
+| `social/` | Post, caroselli e video verticali fatti con il codice, personaggi e voci compresi. Sono bozze: `node social/crea.mjs` le rifà, come spiegato in cima al file. Le scene in 3D stanno in `social/mondo/` e si girano come spiegato in [docs/social.md](docs/social.md#come-si-gira-un-video-in-3d) |
 | `deploy/` | File per la VPS |
 
 Come viaggia una richiesta: `server/middleware/tenant.ts` legge il sottodominio e trova il ristorante. Da lì in poi ogni lettura e scrittura usa quel ristorante, mai un id arrivato dal browser. Le API dell'admin si scrivono solo con `defineAdminHandler`, che controlla ristorante, provenienza e accesso.

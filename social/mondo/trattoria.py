@@ -148,6 +148,7 @@ def tube(name, points, width, mat, parent=None):
 
 
 SERIF = '/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf'
+BRAND = os.path.join(HERE, '..', '..', 'public', 'fonts', 'che-mangiamo.woff2')
 SANS = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
 
 
@@ -168,10 +169,11 @@ def letters(name, say, size, mat, parent, at, font=SERIF, align='LEFT'):
 class Character:
     """Le parti che si muovono. pose() accetta le stesse parole di mascotte.ts."""
 
-    def __init__(self, name, half, eyes, eye_size, mouth, arms, front):
+    def __init__(self, name, half, eyes, eye_size, mouth, arms, front, skin=None):
         self.root, self.name, self.half = empty(name), name, half
         self.body = empty(f'{name}-corpo', self.root)
-        self.rubber = material('gomma', INK, 0.38, Coat_Weight=0.25, Coat_Roughness=0.3, bump=0.05, bump_scale=9)
+        self.rubber = skin or material('gomma', INK, 0.38, Coat_Weight=0.25, Coat_Roughness=0.3, bump=0.05, bump_scale=9)
+        self.slot = None
         self.eye_spots, self.eye_size, self.mouth_spot, self.arm_spots, self.front = eyes, eye_size, mouth, arms, front
         white, black = material('occhio', 'fbf9f4', 0.12, Coat_Weight=1.0), material('pupilla', '080706', 0.08, Coat_Weight=1.0)
         self.eyes, self.pupils, self.lids = [], [], []
@@ -238,8 +240,18 @@ class Character:
         opened = mouth > 0.06
         for part in (self.teeth, self.tongue):
             part.hide_render = not opened
-        self.smile.hide_render = opened
-        if opened:
+        self.smile.hide_render = opened or bool(self.slot)
+        if self.slot:
+            # La fessura della lettera è sempre aperta: parlando si allarga e mostra denti e lingua.
+            wide, tall = self.slot[0] + (width - self.slot[0]) * mouth, self.slot[1] + (height - self.slot[1]) * mouth
+            self.set_hole(wide, tall)
+            self.hole.location = (x, self.front, z)
+            for part in (self.teeth, self.tongue):
+                part.hide_render = mouth < 0.2
+            self.light.hide_render = mouth >= 0.2
+            self.teeth.scale, self.teeth.location = (wide * 0.68, 1, tall * 0.16), (x, self.front + 0.14, z + tall * 0.42)
+            self.tongue.scale, self.tongue.location = (wide * 0.38, self.depth * 0.6, tall * 0.24), (x, self.front + self.depth * 0.62, z - tall * 0.38)
+        elif opened:
             wide = width * (0.42 + 0.58 * mouth) if mood != 'stupito' else width * 0.45
             tall = 0.14 + (height - 0.14) * mouth
             self.set_hole(wide, tall)
@@ -273,19 +285,70 @@ class Character:
         self.hole.data.update()
 
 
-def make_mo():
+LOOKS = ('tovagliolo', 'giallo', 'lettera')
+
+
+def make_mo(look='tovagliolo'):
+    """Tre vestiti in prova: nero col tovagliolo giallo, corpo giallo, oppure la O del logo col bordo giallo."""
     front = -0.86
-    who = Character('mo', 1.18, [(-0.5, 2.36), (0.5, 2.36)], 0.33, (0, 1.28), [(-1.04, 1.22), (1.04, 1.22)], front)
-    who.line_mat = material('linea-chiara', 'f7f4ee', 0.4)
-    trunk = box('mo-tronco', (2.36, 1.72, 2.06), who.rubber, who.body, (0, 0, 1.41), 0.68, 14)
+    name = f'mo-{look}'
+    ink = material('gomma', INK, 0.38, Coat_Weight=0.25, Coat_Roughness=0.3, bump=0.05, bump_scale=9)
+    # La luce calda della sala tira il giallo verso l'arancio: qui è più freddo, così sullo schermo torna quello del marchio.
+    gold = material('gomma-gialla', 'ffda00', 0.4, Coat_Weight=0.2, Coat_Roughness=0.35, bump=0.05, bump_scale=9)
+    skin = gold if look == 'giallo' else ink
+    letter = look == 'lettera'
+    # Col tovagliolo la faccia sale, per lasciargli posto sul petto.
+    apart, eyes, mouth, side = {'lettera': (0.5, 3.0, 1.62, 1.35), 'tovagliolo': (0.5, 3.0, 2.1, 1.3), 'giallo': (0.5, 2.36, 1.28, 1.22)}[look]
+    tall = {'lettera': 2.6, 'tovagliolo': 2.68, 'giallo': 2.06}[look]
+    who = Character(name, 1.18, [(-apart, eyes), (apart, eyes)], 0.35 if letter else 0.33, (0, mouth), [(-1.04, side), (1.04, side)], front, skin)
+    who.line_mat = ink if skin == gold else material('linea-chiara', 'f7f4ee', 0.4)
+    trunk = box(f'{name}-tronco', (2.36, 1.72, tall), skin, who.body, (0, 0, 0.38 + tall / 2), 0.68, 14)
     for i, (x, z) in enumerate(who.eye_spots):
-        ball(f'mo-gobba{i}', 0.46, who.rubber, who.body, (x, front + 0.38, z), (1, 1, 1))
-        for part in (who.eyes[i], who.lids[i]):
-            part.location.y = front - 0.0
+        ball(f'{name}-gobba{i}', 0.48 if letter else 0.46, skin, who.body, (x, front + 0.38, z), (1, 1, 1))
+        if letter:
+            turned(f'{name}-bordo-occhio{i}', [(0, -0.3), (0.58, -0.3), (0.62, -0.2), (0.62, 0.2), (0.58, 0.3), (0, 0.3)], gold, who.body, (x, 0.3, z)).rotation_euler = (math.pi / 2, 0, 0)
+    if letter:
+        box(f'{name}-bordo', (2.68, 0.7, 2.92), gold, who.body, (0, 0.42, 1.68), 0.34, 12)
     for x in (-0.54, 0.54):
-        box(f'mo-gamba{x}', (0.44, 0.5, 0.8), who.rubber, who.root, (x, 0, 0.4), 0.09)
-    who.carve(trunk, 1.5, 1.12, 0.62)
+        box(f'{name}-gamba{x}', (0.44, 0.5, 0.8), ink, who.root, (x, 0, 0.4), 0.09)
+    for part in who.arms + who.hands:
+        part.data.materials[0] = ink
+    who.carve(trunk, 1.4 if letter else 1.5, {'lettera': 1.45, 'tovagliolo': 0.98, 'giallo': 1.12}[look], 0.62)
+    if letter:
+        who.slot = (0.36, 1.2)
+        # A bocca chiusa dalla fessura si vede il giallo, come nel logo.
+        who.light = box(f'{name}-fessura', (0.5, 0.05, 1.3), gold, who.body, (0, front + 0.3, mouth), 0)
+    if look == 'tovagliolo':
+        dress(who)
     return who
+
+
+def dress(who):
+    """Il tovagliolo al collo e la forchetta in mano: chi lo vede sa già che ha fame."""
+    cloth = material('tovagliolo', 'ffda00', 0.85, bump=0.35, bump_scale=30, Sheen_Weight=0.4)
+    rows, cols = 26, 30
+    points = []
+    for j in range(rows + 1):
+        down = j / rows
+        for i in range(cols + 1):
+            side = i / cols * 2 - 1
+            half = 0.36 + 0.62 * math.sin(min(1, down / 0.42) * math.pi / 2) if down < 0.42 else 0.04 + 0.94 * max(0, 1 - (down - 0.42) / 0.58) ** 0.85
+            x = side * half
+            # Segue la curva del corpo ai lati e fa due pieghe morbide.
+            y = -0.92 - 0.05 * down + 0.68 - math.sqrt(0.68 ** 2 - max(0, abs(x) - 0.5) ** 2) + 0.02 * math.sin(side * 8) * down
+            points.append((x, y, 1.6 - down * 1.14 - 0.05 * side ** 2 * (1 - down)))
+    mesh = bpy.data.meshes.new('tovagliolo')
+    mesh.from_pydata(points, [], [(j * (cols + 1) + i, j * (cols + 1) + i + 1, (j + 1) * (cols + 1) + i + 1, (j + 1) * (cols + 1) + i) for j in range(rows) for i in range(cols)])
+    add('tovagliolo', mesh, cloth, who.body).modifiers.new('spessore', 'SOLIDIFY').thickness = 0.05
+    # «MO» ricamato: il nome, e la fine della scritta del logo.
+    sign = letters('mo-ricamo', 'MO', 0.56, material('gomma'), who.body, (0, -1.01, 0.92), BRAND, 'CENTER')
+    sign.data.extrude, sign.rotation_euler = 0.02, (math.radians(93), 0, 0)
+    steel = material('acciaio', 'd8d8d4', 0.2, Metallic=1.0)
+    hand = who.hands[0]
+    tube('forchetta', [(0, -0.05, -0.55), (0, -0.05, 0.2), (0, -0.05, 0.9), (0, -0.05, 1.15)], 0.11, steel, hand)
+    tube('forchetta-ponte', [(-0.21, -0.05, 1.3), (-0.15, -0.05, 1.12), (0.15, -0.05, 1.12), (0.21, -0.05, 1.3)], 0.1, steel, hand)
+    for x in (-0.21, -0.07, 0.07, 0.21):
+        tube(f'dente{x}', [(x, -0.05, 1.16), (x, -0.05, 1.4), (x, -0.07, 1.6), (x, -0.1, 1.72)], 0.075, steel, hand)
 
 
 DISHES = [('Bruschetta al pomodoro', '8,00'), ('Lasagna al forno', '13,00'), ('Penne al ragù', '11,00'), ('Spaghetti alle vongole', '15,00'), ('Gnocchi al pesto', '12,00'), ('Risotto alla zucca', '13,00')]
@@ -335,8 +398,11 @@ def make_pidieffe():
         cut.object, cut.operation, cut.solver, cut.material_mode = who.hole, 'DIFFERENCE', 'EXACT', 'TRANSFER'
     # Stampato sopra: l'etichetta PDF e sei piatti scritti piccolissimi.
     ink = material('inchiostro', '1b1814', 0.6)
-    box('etichetta-pdf', (0.56, 0.02, 0.27), material('rosso-pdf', 'd8301c', 0.4), who.body, (-0.6, front - 0.005, 2.88), 0.05).modifiers[0].limit_method = 'NONE'
-    letters('pdf', 'PDF', 0.23, material('bianco-stampa', 'ffffff', 0.5), who.body, (-0.6, front - 0.018, 2.8), SANS, 'CENTER')
+    band = bpy.data.meshes.new('fascia')
+    top, base = high - 0.03, 2.66
+    band.from_pydata([(x, front - 0.004, z) for x, z in ((-half + 0.03, base), (half - 0.03, base), (half - 0.03, high - fold - 0.02), (half - fold - 0.02, top), (-half + 0.03, top))], [], [(0, 1, 2, 3, 4)])
+    add('fascia', band, material('rosso-pdf', 'd8301c', 0.4), who.body, smooth=False)
+    letters('pdf', 'PDF', 0.5, material('bianco-stampa', 'ffffff', 0.5), who.body, (-0.9, front - 0.012, 2.76), SANS)
     who.words = {}
     for i, (dish, price) in enumerate(DISHES):
         z = 0.92 - i * 0.078
