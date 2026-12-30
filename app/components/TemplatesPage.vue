@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import '~/landing/brand.css'
-import { styles } from '~/landing/content'
+import { idealFor, styles } from '~/landing/content'
 
 useLandingHead('Template di menu digitali per ristoranti | Che Mangiamo', 'I template pronti per il menu digitale del tuo ristorante. Prova la demo di ognuno dal telefono, poi lo prepariamo con i tuoi piatti, le tue foto e i tuoi colori.')
 useSearchData()
 const origin = useRequestURL()
+const go = (template: string) => document.getElementById(template)?.scrollIntoView()
 </script>
 
 <template>
@@ -18,13 +19,14 @@ const origin = useRequestURL()
           <LandingBlockText class="narrow" :lines="['SCEGLI', 'LO STILE']" :height=".2" play="load" aria-hidden="true" />
         </h1>
         <p class="lead">Apri le demo e sfogliale. Poi ci mettiamo i tuoi piatti e i tuoi colori.</p>
+        <LandingStyleFinder class="finder" @pick="go" />
         <p>I locali delle demo sono inventati.</p>
       </div>
       <section v-for="look in styles" :id="look.template" :key="look.template" :style="{ background: look.background, color: look.color }">
         <div class="text">
           <h2>{{ look.name }}</h2>
           <p class="lead">{{ look.text }}</p>
-          <p>{{ look.fits }}</p>
+          <p>{{ look.needs }} <strong>{{ idealFor(look.template) }}</strong></p>
           <a :href="clientUrl(look.site, origin)" class="button">Prova {{ look.name }}</a>
           <p class="note">{{ look.place }} di esempio.</p>
         </div>
@@ -44,6 +46,7 @@ const origin = useRequestURL()
 
 <style scoped>
 .head { display: grid; gap: 12px; padding: 12px var(--edge) 48px; background: var(--brand); }
+.finder { margin-block: 28px 20px; }
 h1 { margin-bottom: 16px; }
 .wide { display: none; }
 section { display: grid; gap: 40px; padding: 56px var(--edge); }

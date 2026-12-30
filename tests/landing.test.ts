@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { launched, samplePrices, styles } from '../app/landing/content'
+import { idealFor, launched, samplePrices, styleOf, styles, venues } from '../app/landing/content'
 import { fitLine, lineWidth } from '../app/landing/letters'
 import { addressName, signLines, syllables } from '../app/landing/sign'
 
@@ -24,6 +24,15 @@ it('non si va online con i prezzi di esempio', () => {
 it.each(styles)('il template $name ha la sua demo e le sue schermate', ({ template, site, image }) => {
   expect(JSON.parse(readFileSync(`clienti/${site}/cliente.json`, 'utf8')).template).toBe(template)
   for (const screen of ['copertina', 'menu']) expect(existsSync(`public/landing/${image}-${screen}.webp`)).toBe(true)
+})
+
+it('ogni tipo di locale ha uno stile consigliato e un’alternativa, e ogni stile ha il suo locale', () => {
+  for (const { best, other } of venues) {
+    expect(styleOf(best) && styleOf(other)).toBeTruthy()
+    expect(other).not.toBe(best)
+  }
+  for (const { template } of styles) expect(venues.some(({ best }) => best === template)).toBe(true)
+  expect(idealFor('tinte')).toBe('Ideale per pizzerie e pub.')
 })
 
 describe('insegna', () => {

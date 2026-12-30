@@ -21,7 +21,7 @@ Una copia vive per conto suo: le migliorie fatte dopo al template di partenza no
 3. Aggiungi la voce in `app/templates/index.ts`.
 4. Crea un cliente di prova `clienti/demo-<nome>` che lo usa. Per una copia dedicata basta scrivere il nuovo nome in `template` nella scheda del cliente; se è già online, `cliente aspetto <cliente>`.
 
-5. Per mostrarlo sulla landing e in `/template`: una voce in `styles` (`app/landing/content.ts`) e le due schermate della demo in `public/landing`, 390 × 844 ridotte a 520 px. La demo ha nome e foto inventati o liberi, mai un locale vero senza consenso.
+5. Per mostrarlo sulla landing e in `/template`: una voce in `styles` (`app/landing/content.ts`), almeno un tipo di locale a cui consigliarlo in `venues`, e le due schermate della demo in `public/landing`, 390 × 844 ridotte a 520 px. La demo ha nome e foto inventati o liberi, mai un locale vero senza consenso.
 
 I due file ricevono solo `menu: PublicMenu` (`shared/types.ts`). Un template non chiama API e non conosce nessun cliente per nome.
 

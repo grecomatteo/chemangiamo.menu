@@ -64,7 +64,7 @@ Crea `clienti/<nome>/cliente.json`. Un esempio completo, con logo, foto e un loc
 
 - **Obbligatori:** `name`, `plan`, `template`, `theme`, `sections` (anche vuoto, `[]`).
 - **Pacchetto** (`plan`): `assaggio`, `degustazione` o `alla-carta`. Decide la nostra firma in fondo al menu: **Assaggio ha la fascia gialla**, più visibile; **Degustazione e Alla carta hanno la firma**, una riga con il logo. Lo scegliamo noi: il ristoratore non lo vede e non lo cambia dall'admin. Se non sai quale ha comprato, chiedi a Matteo.
-- **Template:** si sceglie dalla tabella dei [template pronti](nuovo-template.md#i-template-pronti), guardando quante foto ci sono e quanto è lungo il menu.
+- **Template:** si parte da `venues` in `app/landing/content.ts`, che per ogni tipo di locale dice lo stile consigliato e l'alternativa, poi si guarda nella tabella dei [template pronti](nuovo-template.md#i-template-pronti) se le foto e la lunghezza del menu vanno bene.
 - **Solo suoi:** colori, font, logo e foto valgono per questo cliente e non toccano gli altri. Se gli serve una struttura diversa, non si modifica il template: si fa una copia dedicata. Regola completa in [nuovo-template.md](nuovo-template.md#solo-un-cliente-o-tutti).
 - **Colori:** testo e sfondo devono avere contrasto almeno 7:1. L'accento può essere qualsiasi colore del marchio.
 - **Font:** si parte da quelli del template (guarda la sua demo) e si cambiano solo quando lo dice Matteo. Un nome da `shared/fonts.ts`, oppure il font del cliente: metti il `.woff2` in `clienti/<nome>/font/` e scrivi `{ "name": "Nome Font", "file": "font/nome.woff2" }`. Solo con licenza web; se manca, scegli il più simile in elenco.
