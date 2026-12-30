@@ -54,7 +54,7 @@ Fatte con ElevenLabs, piano gratis, modello `eleven_v4`. Sempre la stessa voce p
 
 ## Come si gira un video in 3D
 
-Serve Python 3.13 con `pip install bpy`, più playwright e ffmpeg. Per un episodio nuovo si copia `social/mondo/allarga.py`, che contiene solo la scaletta: chi c'è, che posa fa, da dove si guarda. Sala, luci e personaggi stanno in `social/mondo/trattoria.py`, in comune a tutti i video.
+Serve Python 3.13 con `pip install bpy`, più playwright e ffmpeg. Per un episodio nuovo si copia `social/mondo/allarga.py`, che contiene solo la scaletta: chi c'è, che posa fa, da dove si guarda. Sala, luci e personaggi stanno in `social/mondo/trattoria.py`, in comune a tutti i video. In `social/mondo/telefono.py` c'è il telefono con un nostro menu vero sullo schermo, che scorre e apre la scheda di un piatto.
 
 1. **Copione.** Si parte solo da un copione e da personaggi approvati.
 2. **Voci.** Si registrano su ElevenLabs con le voci qui sopra, tutte le battute di un personaggio in un file solo, separate da pause. Il file va in `social/voci/` e le parole con i loro secondi in `battute.json`.
