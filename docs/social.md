@@ -31,12 +31,14 @@ Le scelte confermate da Matteo per Instagram e TikTok, in un posto solo. Chi scr
 
 - Più di un personaggio, non una mascotte sola.
 - Si parte con due: **Mo**, il cliente affamato al tavolo che non vuole aspettare, e **Pidieffe**, il vecchio menu in PDF, testardo e affezionato al locale. Quadro, il codice QR, può entrare dopo il primo mese. Din resta solo come suono del campanello. Esclusi: Boh e Seggiola.
-- Nei video i personaggi vivono in un mondo quasi vero: Mo di gomma nera e Pidieffe menu plastificato, in piedi sul tavolo di una trattoria. Matteo ha scartato la prima versione disegnata e piatta. Le scene si fanno con Blender (gratis) da `social/mondo/`: `trattoria.py` ha sala, luci e personaggi, un file per episodio ha la scaletta. In prova con «Allarga».
+- **Il mondo è confermato:** personaggi in 3D in un mondo quasi vero, in piedi sul tavolo di una trattoria, con tovaglia a quadri, bottiglie dietro e luce calda.
+- **L'aspetto di Mo è provvisorio.** Nella prima prova non si riconosceva abbastanza. Matteo sta scegliendo tra tre versioni: nero con tovagliolo giallo, nome e forchetta (consigliata), giallo, oppure la O del logo in piedi. Pidieffe ora ha la fascia rossa con «PDF» grande.
+- I personaggi si devono riconoscere anche in mezzo schermo, circa 1080×900.
 - Loghi colorati, poster e adesivi sono approvati e già pronti: [marchio](marchio.md#varianti-poster-e-adesivi-già-pronti).
 
 ## Voci
 
-Fatte con ElevenLabs, piano gratis, modello `eleven_v4`. Sempre la stessa voce per lo stesso personaggio. Scelte il 30 dicembre; le riserve restano pronte per un cambio. Le registrazioni di tutte e nove sono nella libreria del progetto, in `social/voci/elevenlabs/`.
+Fatte con ElevenLabs, piano gratis, modello `eleven_v4`. Sempre la stessa voce per lo stesso personaggio. Scelte da Matteo il 30 dicembre, dopo averle sentite insieme; le riserve restano pronte per un cambio. Le registrazioni di tutte e nove sono nella libreria del progetto, in `social/voci/elevenlabs/`.
 
 | Ruolo | Voce | Riserve |
 | --- | --- | --- |
@@ -47,6 +49,19 @@ Fatte con ElevenLabs, piano gratis, modello `eleven_v4`. Sempre la stessa voce p
 - Ogni voce ha la sua fascia nei sottotitoli: marchio giallo su nero, Mo nero su giallo, Pidieffe nero su bianco.
 - Nella repo stanno solo le registrazioni usate, in `social/voci/`, con i tempi delle parole in `battute.json`.
 - Le registrazioni fatte con il piano gratis sono solo prove: per usarle in pubblico vanno rifatte con un abbonamento attivo, e quelle poi restano utilizzabili ([regole di ElevenLabs](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform)). Se e quando pagare lo decide Matteo.
+
+## Come si gira un video in 3D
+
+Serve Python 3.13 con `pip install bpy`, più playwright e ffmpeg. Per un episodio nuovo si copia `social/mondo/allarga.py`, che contiene solo la scaletta: chi c'è, che posa fa, da dove si guarda. Sala, luci e personaggi stanno in `social/mondo/trattoria.py`, in comune a tutti i video.
+
+1. **Copione.** Si parte solo da un copione e da personaggi approvati.
+2. **Voci.** Si registrano su ElevenLabs con le voci qui sopra, tutte le battute di un personaggio in un file solo, separate da pause. Il file va in `social/voci/` e le parole con i loro secondi in `battute.json`.
+3. **Montaggio.** In `social/video.ts` si aggiunge il video, con battute, scene e suoni. `node social/crea.mjs 12 voci` scrive quando parla chi, così le bocche si muovono a tempo.
+4. **Prova.** `python social/mondo/allarga.py prova` fa una foto piccola per inquadratura; `personaggi.py` fotografa solo i personaggi.
+5. **Fotogrammi.** `python social/mondo/allarga.py` impiega circa mezz'ora; con `finale` escono più nitidi e ci vuole molto di più. Quelli già pronti si riusano, ma toccando `trattoria.py` si rifanno tutti.
+6. **Video.** `node social/crea.mjs 12 prova` dà un foglio per controllare in fretta, `node social/crea.mjs 12` il video in `social/.uscita/`.
+
+`.uscita` non sta nella repo: il video finito si copia nella libreria del progetto. Il video «Allarga» che c'è ora segue la prima storia, scartata perché non se ne capiva lo scopo: è un esempio di come si gira, non un video da usare.
 
 ## Schede dei video
 
@@ -87,6 +102,9 @@ Mancano: i prezzi veri, chi risponde ai messaggi, un locale vero da filmare, il 
 | Prima storia di «Allarga», solo battute e invito | Non si capiva lo scopo del video |
 | «Nessuno odia il QR» il primo giorno | Di QR e PDF parlano già tutti i concorrenti ([numeri](../social/copioni.md#con-chi-ci-confrontiamo)) |
 | Competere sul prezzo | Leggimenu ha un piano gratis per sempre: noi puntiamo sul menu fatto da noi, e bello |
-| Le cinque voci gratuite Supertonic | Scartate dopo l'ascolto, sostituite da ElevenLabs |
+| Personaggi disegnati e piatti nei video | Matteo vuole scene quasi vere, più credibili. I disegni restano per logo, adesivi e immagini |
+| Mo tutto nero, senza niente addosso | Poco riconoscibile |
+| Boh e Seggiola | Non piacciono a Matteo |
+| Le cinque voci gratuite Supertonic | Scartate dopo l'ascolto, sostituite da ElevenLabs. `social/voce.py` serve solo ai vecchi video `mascotte` e `tiramisu`, finché non si rifanno |
 
 Quando Matteo sceglie, la scelta entra qui nella stessa giornata.
