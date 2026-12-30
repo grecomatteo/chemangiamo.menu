@@ -22,6 +22,8 @@ export interface Line {
   to?: number
   /** Le parole ci sono già nella scena: niente sottotitolo. */
   written?: boolean
+  /** Quanto in basso sta il sottotitolo, se quello solito copre una faccia. */
+  y?: number
 }
 export interface Video { length: number, scenes: Scene[], sounds: Sound[], /** Quando suona la base ritmica. */ music: [number, number][], voice?: Line[] }
 
@@ -74,9 +76,8 @@ const invite = (time: number) => {
     + '</div>'
 }
 /** La voce e i suoni dell'invito, da aggiungere a un video che lo mette a `at`. La voce attacca sull'ultima scena. */
-const inviteVoice = (at: number): Line => ({ at: Math.max(0, at - 0.35), who: 'voce', take: VOICE, from: 3.02, written: true })
+const inviteVoice = (at: number): Line => ({ at: Math.max(0, at - 0.35), who: 'voce', take: 'invito', written: true })
 const inviteSounds = (at: number): Sound[] => [{ at, kind: 'campanello' }, ...[1, 2, 3].map(i => ({ at: at + i * 0.13, kind: 'tocco' as const })), { at: at + 0.65, kind: 'soffio' }, ...[1.05, 1.2, 1.35].map(wait => ({ at: at + wait, kind: 'tocco' as const }))]
-const VOICE = 'chris'
 const chiusura: Video = { length: INVITE, music: [[0.5, INVITE]], voice: [inviteVoice(0)], scenes: [{ at: 0, html: invite }], sounds: inviteSounds(0) }
 
 const demo = (color: string) => text('Locali inventati per la demo.', { x: 0, width: 1080, y: 210, size: 30, align: 'center', color })
@@ -238,71 +239,87 @@ const mascotte: Video = {
   sounds: [{ at: 1, kind: 'tocco' }, { at: 1.7, kind: 'soffio' }, ...GLYPHS.map((_, i) => ({ at: 3 + i * 0.3, kind: 'tocco' as const })), { at: 6.5, kind: 'colpo' }, { at: 9, kind: 'colpo' }, { at: 10.9, kind: 'campanello' }, { at: 11.5, kind: 'colpo' }],
 }
 
-// --- Mo e Pidieffe: «Allarga». Pidieffe parla in piccolo come è scritto, e Mo perde la pazienza.
+// --- Mo e Pidieffe: «Allarga». Mo prova a leggere una parola sola, e intanto il piatto passa.
 const FLOOR = 1330
-const stand = (name: 'mo' | 'pidieffe', pose: Pose, center: number, size: number) => mascot(name, pose, center - size / 2, FLOOR - size * 0.96, size)
-const whisper = (say: string, time: number, size = 34) => text(say, { x: 560, y: 700, width: 460, size, weight: 600, align: 'center', opacity: ease(time, 0.15, 0.2) })
-/** Il morso sul fianco del foglio: tre cerchi del colore del fondo. */
-const bite = (back: string) => [[560, 985, 62], [588, 1062, 74], [556, 1140, 60]].map(([x, y, r]) => `<div style="left:${x! - r!}px;top:${y! - r!}px;width:${r! * 2}px;height:${r! * 2}px;border-radius:50%;background:${back}"></div>`).join('')
 const SKY = '#8fb8ff'
+const ROOM = fill(SKY) + `<div style="left:0;top:${FLOOR - 60}px;width:1080px;height:700px;background:#79a6f5"></div>`
+const stand = (name: 'mo' | 'pidieffe', pose: Pose, center: number, size: number) => mascot(name, pose, center - size / 2, FLOOR - size * 0.96, size)
+/** Il foglio di Pidieffe, largo 1080 e scritto minuscolo. La camera inquadra `width` unità attorno a un punto. */
+const SHEET: [string, string[]][] = [
+  ['ANTIPASTI', ['Bruschetta al pomodoro', 'Tagliere della casa', 'Fiori di zucca', 'Insalata di mare', 'Polenta e funghi']],
+  ['PRIMI', ['Lasagna al forno', 'Penne al ragù', 'Spaghetti alle vongole', 'Gnocchi al pesto', 'Risotto alla zucca', 'Zuppa del giorno']],
+  ['SECONDI', ['Polpette al sugo', 'Tagliata e patate', 'Parmigiana', 'Orata al forno', 'Pollo alla griglia', 'Fritto misto']],
+  ['CONTORNI', ['Patate al forno', 'Insalata mista', 'Verdure grigliate', 'Cicoria']],
+  ['DOLCI', ['Tiramisù', 'Panna cotta', 'Crostata', 'Babà']],
+]
+const [RAGU_X, RAGU_Y] = [274, 484]
+const sheetText = (() => {
+  let y = 150
+  return SHEET.map(([name, dishes]) => {
+    y += 62
+    return `<text x="540" y="${y}" text-anchor="middle" font-size="24" letter-spacing="5">${name}</text>` + dishes.map((dish, i) => {
+      y += 30
+      const left = 'x="200" font-size="20"'
+      // «rag» e «ù» sono staccate: così si sa di preciso dove finisce lo schermo di chi legge.
+      const words = dish === 'Penne al ragù' ? `<text x="${RAGU_X - 6}" y="${y}" font-size="20" text-anchor="end">Penne al</text><text x="${RAGU_X}" y="${y}" font-size="20" textLength="26">rag</text><text x="${RAGU_X + 26.4}" y="${y}" font-size="20">ù</text>` : `<text ${left} y="${y}">${dish}</text>`
+      return `${words}<path d="M480 ${y}H840" stroke="#777" stroke-width="1.6" stroke-dasharray="1.6 5"/><text x="880" y="${y}" font-size="20" text-anchor="end">${8 + (i * 5 + dish.length) % 9},00</text>`
+    }).join('')
+  }).join('')
+})()
+function camera(x: number, y: number, width: number) {
+  const height = width * 1920 / 1080
+  // Il punto guardato sta a un terzo dello schermo: sotto ci sono il sottotitolo e Mo.
+  return `<svg viewBox="${x - width / 2} ${y - height * 0.33} ${width} ${height}" width="1080" height="1920" style="left:0;top:0"><rect x="-3000" y="-3000" width="7000" height="8000" fill="#6b6b6b"/><rect y="20" width="1080" height="1500" fill="#fff"/><g font-family="Liberation Serif, Times New Roman, serif" fill="#222"><text x="540" y="120" text-anchor="middle" font-size="44" letter-spacing="8">MENU</text>${sheetText}</g></svg>`
+}
+const RAG = RAGU_X + 13
+const reader = (pose: Pose) => mascot('mo', { mouth: talk('mo') * 0.7, arms: [-0.8, -0.8], ...pose }, 330, 1010, 440)
+/** Un piatto vero che attraversa la sala, visto dall'alto. */
+const plate = (x: number, y: number, size: number, turn: number) => `<div style="left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 9px ${INK};rotate:${turn}deg"><img src="../clienti/demo-nonna-dritta/foto/penne.webp" style="left:-5%;top:-4%;width:110%"></div>`
+const mo = (at: number, from: number, to: number, more: Partial<Line> = {}): Line => ({ at, who: 'mo', take: 'allarga-mo', from, to, ...more })
+const pidieffe = (at: number, from: number, to: number, more: Partial<Line> = {}): Line => ({ at, who: 'pidieffe', take: 'allarga-pidieffe', from, to, ...more })
+const ALLARGA_END = 14
 const allarga: Video = {
-  length: 16,
-  music: [[0, 4], [11, 16]],
+  length: ALLARGA_END + INVITE,
+  music: [[1.5, 5], [7.5, 9], [ALLARGA_END, ALLARGA_END + INVITE]],
+  voice: [
+    pidieffe(0.1, 0.18, 1.3, { y: 270 }), mo(1.55, 0.1, 1.5, { y: 270 }), pidieffe(3.05, 1.52, 2.25), pidieffe(3.95, 2.64, 3.7), mo(5.1, 2.2, 2.8), pidieffe(5.9, 4.1, 5.05), mo(6.95, 3.3, 3.75),
+    mo(7.55, 4.1, 5.1, { written: true }), mo(8.5, 5.25, 5.95, { y: 700 }), pidieffe(9.3, 6.16, 7.5), mo(10.9, 6.45, 7.76, { y: 270 }), pidieffe(12.25, 8.12, 9.3, { y: 270 }), inviteVoice(ALLARGA_END),
+  ],
   scenes: [
-    { at: 0, html: time => fill(YELLOW) + block(['CHE SI', 'MANGIA?'], 900, { y: 270, time, room: 430 }).html
-      + stand('mo', { mouth: Math.abs(Math.sin(time * 9)) * (time < 1.1 ? 0.8 : 0), arms: [-0.6, 0.6 + Math.sin(time * 12) * 0.2], squash: 1 + hop(time, 0.1, 0.45) * 0.1, blink: blinks(time, [1.5]) }, 540, 640) },
-    { at: 2, html: time => fill(SKY) + whisper('È tutto scritto qui.', time - 0.4)
-      + stand('pidieffe', { arms: [-0.7, 0.4], look: [-0.7, 0.2], step: Math.sin(time * 22) * (time < 0.6 ? 1 : 0) }, mix(1400, 790, ease(time, 0, 0.6)), 560)
-      + stand('mo', { look: [0.9, -0.1], arms: [-0.7, -0.5], blink: blinks(time, [1.2]) }, mix(540, 280, ease(time, 0, 0.5)), mix(640, 520, ease(time, 0, 0.5))) },
-    { at: 4, html: time => fill(SKY) + block(['DOVE?'], 900, { y: 270, time, room: 300 }).html + stand('pidieffe', { arms: [-0.7, 0.1], look: [-0.7, 0.2] }, 790, 560)
-      + stand('mo', { mood: 'scettico', look: [0.9, 0.3], arms: [-0.8, -0.8], lean: 9 * ease(time, 0, 0.5) }, 280, 520) },
-    { at: 5.5, html: time => fill(SKY) + whisper('Allarga.', time) + stand('pidieffe', { arms: [-0.7, 0.8], look: [-0.7, 0] }, 790, 560)
-      + stand('mo', { mood: 'scettico', look: [0.9, 0.3], arms: [-0.8, -0.8], lean: 9 }, 280, 520) },
-    // Si avvicina davvero: le righe restano righe, e la voce piccola diventa enorme.
-    { at: 7, html: (time) => {
-      const zoom = mix(1, 2.6, glide(time, 0, 0.4)) * mix(1, 2.5, glide(time, 1, 0.4))
-      const near = (say: string, y: number, from: number) => text(say, { x: 690, y, width: 220, size: 26, weight: 800, align: 'center', opacity: ease(time, from, 0.15), color: '#c9301c' })
-      return `<div style="inset:0;transform-origin:800px 1225px;scale:${zoom}">${fill(SKY)}${stand('pidieffe', { arms: [-0.7, 0.8], look: [0, 0.8] }, 790, 560)}${stand('mo', { mood: 'scettico', look: [0.9, 0.3], lean: 9 }, 280, 520)}${near('Di più.', 1155, 0.4)}</div>`
+    { at: 0, html: time => fill(SKY) + mascot('pidieffe', { mouth: talk('pidieffe'), look: [0, 0.3], arms: [-0.7, -0.7], squash: 1 + hop(time, 0, 0.3) * 0.04 }, -170, mix(420, 290, ease(time, 0, 0.3)), 1420) },
+    { at: 1.5, html: time => ROOM + stand('pidieffe', { arms: [-0.7, 0.3], look: [-0.8, 0.1], blink: blinks(time, [0.9]) }, 760, 820)
+      + stand('mo', { mood: 'scettico', mouth: talk('mo') * 0.8, look: [0.9, 0], arms: [-0.8, 0.5], lean: 10 * ease(time, 0, 0.5) }, mix(-200, 250, ease(time, 0, 0.35)), 560) },
+    // Due «Di più», due zoom: dal foglio intero a tre lettere. Poi lo schermo scorre di una lettera.
+    { at: 3, html: (time) => {
+      const width = mix(mix(1300, 330, glide(time, 0.15, 0.45)), 27, glide(time, 1.2, 0.45))
+      const near = glide(time, 0.15, 0.45)
+      const right = glide(time, 3.2, 0.5)
+      return camera(mix(mix(540, 430, near), RAG, glide(time, 1.2, 0.45)) + right * 26.5, mix(760, RAGU_Y, near), width)
+        + reader({ look: [mix(-0.2, 0.7, right), -0.9], mood: time > 3.9 ? 'stupito' : 'contento', blink: blinks(time, [2.8]) })
     } },
-    { at: 9, html: (time) => {
-      const bitten = time > 0.5
-      return fill(SKY) + (bitten ? text('Quello era il prezzo.', { y: 560, size: 64, weight: 700, align: 'center', opacity: ease(time, 0.75, 0.2) }) : '')
-        + stand('pidieffe', bitten ? { mood: 'stupito', mouth: 0.8, arms: [0.8, 0.8], squash: 1 + hop(time, 0.5, 0.35) * 0.1 } : { arms: [-0.7, 0.8], look: [-0.7, 0.2] }, 790, 560) + (bitten ? bite(SKY) : '')
-        + stand('mo', { mouth: bitten ? Math.abs(Math.sin(time * 11)) * 0.25 : glide(time, 0, 0.35), look: bitten ? [0, -0.2] : [0.9, 0], wide: bitten ? 1.12 : 1, arms: [-0.7, -0.7] }, 280 + 170 * (glide(time, 0.2, 0.3) - glide(time, 0.55, 0.3)), 520)
+    { at: 7.5, html: time => fill(YELLOW) + block(['RAGÙ'], 900, { y: 270, time, room: 400 }).html
+      + stand('mo', time < 0.95 ? { mouth: Math.max(talk('mo'), 0.4), arms: [0.9, 0.9], squash: 1 + hop(time, 0, 0.5) * 0.12, wide: 1.05 } : { mood: 'scettico', mouth: talk('mo') * 0.7, look: [0.6, -0.5], arms: [-0.8, 0.4], lean: 5 }, 540, 560) },
+    { at: 9.2, html: (time) => {
+      const left = glide(time, 0.35, 0.3) * 52 + glide(time, 0.95, 0.35) * 60
+      return camera(RAG + 26.5 - left, RAGU_Y, 27) + reader({ mood: 'scettico', look: [mix(0.8, -0.9, ease(time, 0.3, 0.6)), -0.8] })
     } },
-    { at: 11, html: time => fill(YELLOW) + block(['SA DI', 'CARTA'], 900, { y: 270, time, room: 430 }).html
-      + stand('mo', { mood: 'scettico', look: [0, 0.2], mouth: time < 0.7 ? Math.abs(Math.sin(time * 11)) * 0.3 : 0, arms: [-0.9, -0.9], wide: 1.1 }, 540, 640) },
-    { at: 13, html: closing },
+    { at: 10.7, html: (time) => {
+      const x = mix(-300, 1500, clamp(time / 2.3))
+      const watch = (from: number): [number, number] => [clamp((x - from) / 380, -1, 1), -0.8]
+      const tired = time > 2.35
+      return ROOM + plate(x, 660 + Math.sin(time * 9) * 8, 330, time * 22)
+        + stand('pidieffe', { mouth: talk('pidieffe'), arms: [-0.7, time > 1.7 ? 0.9 : -0.6], look: time > 1.6 ? [-0.7, 0] : watch(790) }, 790, 560)
+        + stand('mo', { mouth: Math.max(talk('mo'), time > 0.7 && time < 1.7 ? 0.35 : 0), arms: [-0.6, time < 1.7 ? 0.8 : -0.8], look: tired ? [0, 0] : watch(280), mood: tired ? 'scettico' : 'contento', blink: blinks(time, [2.9]) }, 280, 520)
+    } },
+    { at: ALLARGA_END, html: invite },
   ],
   sounds: [
-    { at: 0, kind: 'colpo' }, { at: 2, kind: 'soffio' }, { at: 2.6, kind: 'tocco' }, { at: 4, kind: 'stop' }, { at: 5.7, kind: 'tocco' }, { at: 7, kind: 'soffio' }, { at: 8, kind: 'soffio' },
-    { at: 9.5, kind: 'colpo' }, { at: 11, kind: 'colpo' }, { at: 13, kind: 'campanello' },
+    { at: 0, kind: 'colpo' }, { at: 1.5, kind: 'colpo' }, { at: 3.2, kind: 'soffio' }, { at: 4.25, kind: 'soffio' }, { at: 5, kind: 'stop' }, { at: 6.25, kind: 'soffio' }, { at: 7.5, kind: 'colpo' }, { at: 9.2, kind: 'stop' },
+    { at: 9.6, kind: 'soffio' }, { at: 10.2, kind: 'soffio' }, { at: 10.8, kind: 'campanello' }, ...inviteSounds(ALLARGA_END),
   ],
 }
 
-/** Provini delle voci: la stessa frase, una voce per volta. */
-const VOICES = {
-  marchio: ['voce', ['marcotrox', 'MarcoTrox', '503 mila persone la usano'], ['chris', 'Chris Basetta', '134 mila persone la usano'], ['lorenzo', 'Lorenzo', '14 mila persone la usano']],
-  mo: ['mo', ['antonio', 'Antonio', '45 mila persone la usano'], ['davide', 'Davide', '21 mila persone la usano'], ['andrea', 'Andrea Loco', '14 mila persone la usano']],
-  pidieffe: ['pidieffe', ['luca', 'Luca Brasi', '75 mila persone la usano'], ['corrado', 'Corrado Noventa', '34 mila persone la usano'], ['vito', 'Vito Pepe', '26 mila persone la usano']],
-} as unknown as Record<string, [string, ...[string, string, string][]]>
-const TURN = 9
-const provino = (role: string): Video => {
-  const [who, ...voices] = VOICES[role]!
-  const back = { marchio: YELLOW, mo: YELLOW, pidieffe: SKY }[role]!
-  return {
-    length: voices.length * TURN, music: [],
-    voice: voices.map(([take], i) => ({ at: i * TURN + 0.5, who, take })),
-    scenes: voices.map(([, name, about], i) => ({ at: i * TURN, html: (time: number) => fill(back) + block([String(i + 1)], 260, { x: 90, y: 270, time }).html
-      + text(name, { x: 400, y: 300, width: 640, size: 74, weight: 800 }) + text(about, { x: 400, y: 400, width: 640, size: 40, weight: 500 })
-      + (who === 'voce'
-        ? block(['CHE', 'MAN', 'GIA', 'MO'], 480 * (1 + talk(who) * 0.05), { x: 300 - talk(who) * 12, y: 1140 - talk(who) * 12 }).html
-        : mascot(who as 'mo', { mouth: talk(who), arms: [-0.6, 0.3 + talk(who) * 0.5], look: [0, -0.1], blink: blinks(time, [2.1, 4.6]) }, 215, 1010, 650)) })),
-    sounds: voices.map((_, i) => ({ at: i * TURN, kind: 'tocco' as const })),
-  }
-}
-
-export const videos: Record<string, Video> = { '00-chiusura': chiusura, '12-allarga': allarga, '13-voce-marchio': provino('marchio'), '14-voce-mo': provino('mo'), '15-voce-pidieffe': provino('pidieffe'), '10-mascotte': mascotte, '03-video-sedie': sedie, '06-video-doppio-cheddar': cheddar, '08-video-tiramisu': tiramisu }
+export const videos: Record<string, Video> = { '00-chiusura': chiusura, '12-allarga': allarga, '10-mascotte': mascotte, '03-video-sedie': sedie, '06-video-doppio-cheddar': cheddar, '08-video-tiramisu': tiramisu }
 
 /** Fascia e scritta di ogni voce, così si capisce chi parla anche senza audio. */
 const BANDS: Record<string, [back: string, ink: string]> = { voce: [INK, YELLOW], mo: [YELLOW, INK], pidieffe: [WHITE, INK] }
@@ -329,20 +346,20 @@ export function captions(words: Word[]) {
   return lines
 }
 const CAPTION_Y = 900
-function caption(who: string, words: Word[], time: number) {
+function caption(who: string, words: Word[], time: number, y = CAPTION_Y) {
   const line = captions(words).findLast(([, start]) => start - 0.06 <= time)
   if (!line || time > line[2] + 0.45) return ''
   const [back, ink] = BANDS[who] ?? BANDS.voce!
   const pop = mix(0.9, 1, ease(time, line[1] - 0.06, 0.16))
   const say = line[0].replace(/[.,:;]$/, '')
-  return `<div style="left:0;top:${CAPTION_Y}px;width:1080px;display:flex;justify-content:center"><span style="padding:12px 34px 20px;border-radius:20px;border:7px solid ${INK};background:${back};color:${ink};font-size:88px;line-height:1.05;font-weight:850;letter-spacing:-.02em;white-space:nowrap;scale:${pop}">${say}</span></div>`
+  return `<div style="left:0;top:${y}px;width:1080px;display:flex;justify-content:center"><span style="padding:12px 34px 20px;border-radius:20px;border:7px solid ${INK};background:${back};color:${ink};font-size:88px;line-height:1.05;font-weight:850;letter-spacing:-.02em;white-space:nowrap;scale:${pop}">${say}</span></div>`
 }
 
 export function frame(name: string, time: number): string {
   const { scenes, voice = [] } = videos[name]!
-  const spoken = (levels[name] ?? []).map((line, i) => ({ ...line, caption: voice[i]?.caption, written: voice[i]?.written, say: voice[i]?.say })).filter(({ from, to }) => time >= from && time < to)
+  const spoken = (levels[name] ?? []).map((line, i) => ({ ...line, caption: voice[i]?.caption, written: voice[i]?.written, y: voice[i]?.y, say: voice[i]?.say })).filter(({ from, to }) => time >= from && time < to)
   talking = Object.fromEntries(spoken.map(({ who, from, level }) => [who, level[Math.floor((time - from) * 30)] ?? 0]))
   const scene = scenes.findLast(({ at }) => at <= time)!
   return scene.html(time - scene.at) + spoken.filter(({ caption }) => caption).map(({ say, caption }) =>
-    `<div style="left:90px;top:${caption}px;width:900px;display:flex;justify-content:center"><span style="padding:14px 30px 18px;border-radius:18px;background:${INK};color:${WHITE};font-size:56px;font-weight:700">${say}</span></div>`).join('') + spoken.filter(({ words, written }) => words && !written).map(({ who, from, words }) => caption(who, words!, time - from)).join('')
+    `<div style="left:90px;top:${caption}px;width:900px;display:flex;justify-content:center"><span style="padding:14px 30px 18px;border-radius:18px;background:${INK};color:${WHITE};font-size:56px;font-weight:700">${say}</span></div>`).join('') + spoken.filter(({ words, written }) => words && !written).map(({ who, from, words, y }) => caption(who, words!, time - from, y)).join('')
 }

@@ -32,6 +32,20 @@ Le scelte confermate da Matteo per Instagram e TikTok, in un posto solo. Chi scr
 - Si parte con due: **Mo**, il cliente affamato al tavolo che non vuole aspettare, e **Pidieffe**, il vecchio menu in PDF, testardo e affezionato al locale. Quadro, il codice QR, può entrare dopo il primo mese. Din resta solo come suono del campanello. Esclusi: Boh e Seggiola.
 - Loghi colorati, poster e adesivi sono approvati e già pronti: [marchio](marchio.md#varianti-poster-e-adesivi-già-pronti).
 
+## Voci
+
+Fatte con ElevenLabs, piano gratis, modello `eleven_v4`. Sempre la stessa voce per lo stesso personaggio. In prova dal 30 dicembre: Matteo è ancora indeciso, le altre restano pronte per un cambio. Le registrazioni di tutte e nove sono nella libreria del progetto, in `social/voci/elevenlabs/`.
+
+| Ruolo | In prova | Riserve |
+| --- | --- | --- |
+| Marchio | Chris Basetta `t3hJ92dgZhDVtsff084B` | MarcoTrox `W71zT1VwIFFx3mMGH2uZ`, Lorenzo `DTGwzA4YLrWB1FAT6Uas` |
+| Mo | Andrea Loco `paraDwhkbSkX4FhBkAzc` | Antonio `JfznbVXrGXYh0gZo9Lcp`, Davide `ImsA1Fn5TNc843fFdz99` |
+| Pidieffe | Luca Brasi `UlwxMDtxqMDYmG6pk2q6` | Corrado Noventa `J098KweijcPPrlgo1irz`, Vito Pepe `TdZgLZ1h5vbFJrgh8QqK` |
+
+- Ogni voce ha la sua fascia nei sottotitoli: marchio giallo su nero, Mo nero su giallo, Pidieffe nero su bianco.
+- Nella repo stanno solo le registrazioni usate, in `social/voci/`, con i tempi delle parole in `battute.json`.
+- Il piano gratis non dà la licenza commerciale. Prima di pubblicare serve un mese a pagamento, oppure un'altra scelta: decide Matteo.
+
 ## Da scegliere
 
-Voce, data di partenza. Le cinque voci gratuite provate il 30 dicembre (Supertonic) sono scartate. Quando Matteo sceglie, la scelta entra qui nella stessa giornata.
+La data di partenza e la conferma delle voci. Le cinque voci gratuite provate prima (Supertonic) sono scartate. Quando Matteo sceglie, la scelta entra qui nella stessa giornata.
