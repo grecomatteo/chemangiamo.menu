@@ -25,3 +25,4 @@
 | Bozze e demo nascoste con `noindex`, non con `robots.txt` | Se un motore non può leggere la pagina, non legge nemmeno il divieto |
 | Niente `llms.txt` e niente dati strutturati per le domande frequenti | Google dichiara di non usarli. Le risposte sono già scritte nella pagina |
 | Un solo file di variabili, `tokens.css`, per landing e admin | Un colore si cambia in un posto. I menu dei clienti restano fuori: il loro aspetto è del locale |
+| Nel template `storie` la foto si muove solo all'arrivo | Un movimento continuo stanca e consuma batteria; 1,6 secondi bastano a farlo notare a fine scorrimento |
