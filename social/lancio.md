@@ -6,7 +6,8 @@ La data proposta è lunedì 1 febbraio 2027. Se cambia, si spostano tutte le alt
 
 ## Prima di partire
 
-- La voce scelta e la chiusura animata pronta.
+- La voce scelta, con il diritto di usarla. L'audio fatto con il piano gratis di ElevenLabs [non si può usare per lavoro](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform), nemmeno abbonandosi dopo: per ora le voci sono solo prove. Decide Matteo tra un mese pagato in cui registrare tutto, voci nostre o niente voce.
+- La chiusura animata pronta, lunga e corta.
 - I prezzi veri: è la prima domanda di chi scrive.
 - Una persona che risponde ai messaggi ogni giorno.
 - I primi sei contenuti finiti, non solo il primo.
@@ -23,7 +24,7 @@ La data proposta è lunedì 1 febbraio 2027. Se cambia, si spostano tutte le alt
 | Foto | `public/marchio/profilo-social.png` | La stessa |
 | Link | chemangiamo.menu, quando è online | Lo stesso, se l'account lo permette |
 
-Se il nome è occupato: `chemangiamo_menu` su tutti e due. Il profilo Instagram è aziendale.
+Il 30 dicembre 2026 il nome non risultava usato su nessuno dei due. Se è occupato: `chemangiamo_menu` su tutti e due. Il profilo Instagram è aziendale.
 
 In evidenza su Instagram: «Prima e dopo», «Come funziona», «Domande». «Prezzi» quando sono decisi.
 
@@ -45,17 +46,19 @@ I più forti stanno nei primi cinque giorni. Orario di partenza le 16, tra i due
 | Quando | Contenuto | Strada |
 | --- | --- | --- |
 | Lunedì 1 febbraio, ore 16 | Trovata: Mo si sveglia nel logo | Presentazione |
-| Lunedì 1 febbraio, ore 19 | Nessuno odia il QR | QR e PDF |
-| Martedì 2 | Allarga | Scenetta |
+| Lunedì 1 febbraio, ore 19 | Allarga | Scenetta |
+| Martedì 2 | Nessuno odia il QR | QR e PDF |
 | Mercoledì 3 | Trova il doppio cheddar | Menu rifatto |
 | Venerdì 5 | Ottima scelta | Scenetta |
 | Lunedì 8 | Il QR non ha colpe, carosello | QR e PDF |
 | Mercoledì 10 | Neanche un piatto | Menu rifatto |
 | Venerdì 12 | Fermo al 2019 | Scenetta |
-| Lunedì 15 | Lui non lo sa. Se è pronto prima, esce prima | Menu rifatto |
+| Lunedì 15 | Lui non lo sa. Appena c'è un locale vero, passa nella prima settimana | Menu rifatto |
 | Mercoledì 17 | Non buttare la carta, carosello | QR e PDF |
 
-Fissati in cima al profilo: Nessuno odia il QR, Allarga, Trova il doppio cheddar.
+La scenetta esce il primo giorno perché di QR e PDF parlano già tutti ([confronto](copioni.md#con-chi-ci-confrontiamo)).
+
+Fissati in cima al profilo: Allarga, Trova il doppio cheddar, Nessuno odia il QR. Quando c'è, Lui non lo sa prende il posto dell'ultimo.
 
 Storie della prima settimana: il video del giorno e un sondaggio, «Il tuo menu è un PDF?» con «Sì» e «Purtroppo sì».
 
@@ -91,8 +94,8 @@ Risposta in giornata, assaggio entro due giorni, al massimo cinque locali a sett
 | 2 | Immagine «Ci manca una O» | 29 gennaio |
 | 3 | Immagine «Qualcuno ha morso il menu» | 31 gennaio |
 | 4 | Video «Trovata» | 1 febbraio |
-| 5 | Video «Nessuno odia il QR» | 1 febbraio |
-| 6 | Video «Allarga» | 2 febbraio |
+| 5 | Video «Allarga», finale corto | 1 febbraio |
+| 6 | Video «Nessuno odia il QR» | 2 febbraio |
 | 7 | Video «Trova il doppio cheddar», nuova chiusura | 3 febbraio |
 | 8 | Video «Ottima scelta» | 5 febbraio |
 | 9 | Carosello «Il QR non ha colpe», nuova ultima slide | 8 febbraio |

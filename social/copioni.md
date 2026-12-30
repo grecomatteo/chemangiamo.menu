@@ -21,9 +21,12 @@ Tre strade provate alla pari: scenette, menu rifatti, QR e PDF. Pubblico, tono e
 
 ## Chiusura, uguale per tutti
 
-La voce parte sull'ultima battuta e la schermata finale resta circa due secondi e mezzo: più lunga, la gente scorre via prima.
+> Scrivici MENU: i tuoi primi piatti te li mostriamo già pronti.
 
-> Scrivici MENU. I tuoi primi piatti te li mostriamo già pronti.
+La voce parte sull'ultima battuta e la frase si legge sempre intera. Due lunghezze, da confrontare:
+
+- **Menu rifatti, QR e PDF:** la voce dice tutta la frase, circa quattro secondi.
+- **Scenette:** la voce dice solo «Scrivici MENU», circa due secondi e mezzo. In un video corto un finale lungo fa scorrere via.
 
 Vale il messaggio privato e vale il commento. Risposta: «Ciao, grazie. Come si chiama il locale? Mandaci una foto o il link del menu e ti prepariamo i primi piatti.»
 
@@ -42,7 +45,7 @@ Vale il messaggio privato e vale il commento. Risposta: «Ciao, grazie. Come si 
 | 10 | Un piatto passa verso un altro tavolo, Mo lo segue con gli occhi | Mo: «E quello cos'è?» Pidieffe: «Pagina quattro.» |
 | 12,5 | Chiusura | |
 
-Didascalia: «Il ragù era buonissimo. Dicono.»
+Didascalia: «Il ragù era buonissimo. Dicono. I piatti del finale sono di un locale inventato.»
 
 ### 2. Fermo al 2019
 
@@ -154,3 +157,11 @@ Calendario, attesa e risposte ai messaggi stanno in [lancio.md](lancio.md).
 3. Quanti lo mandano a qualcuno. Dice se fa girare il nome.
 
 Con tre post per strada un solo video fortunato può ingannare: si sceglie dopo almeno cinque post per strada.
+
+### Con chi ci confrontiamo
+
+Numeri letti il 30 dicembre 2026.
+
+- [Menumal](https://www.instagram.com/menumal.it/), 4.440 follower su Instagram: gli ultimi 11 video suoi hanno una mediana di 2.717 visualizzazioni. [Quello con un ristoratore vero](https://www.instagram.com/reel/DWllyTzjKMe/), di aprile, ne ha 17.543.
+- Su TikTok i piccoli menu digitali italiani parlano tutti di QR, PDF e ristampe, quasi sempre sotto le 700 visualizzazioni, spesso con video di pochi giorni. Se diciamo le stesse cose, dobbiamo dirle con Mo e Pidieffe.
+- Una scenetta di otto secondi di [un'osteria con 1.242 follower](https://www.tiktok.com/@sasirusso11/video/7709573035702881568) ne ha 405.037. È un'eccezione, e chi guarda non è per forza un ristoratore: per questo decide il numero di MENU, non le visualizzazioni.
