@@ -5,16 +5,31 @@
  */
 import wordmarkFile from '../public/marchio/scritta.svg'
 import { mascot, type Pose } from './mascotte'
-import { INK, WHITE, YELLOW, block, ease, fill, finger, glide, mix, phone, screen, text } from './pezzi'
+import { INK, WHITE, YELLOW, block, clamp, ease, fill, finger, glide, mix, phone, screen, text } from './pezzi'
 
 interface Scene { at: number, html: (time: number) => string }
 export interface Sound { at: number, kind: 'colpo' | 'tocco' | 'soffio' | 'campanello' | 'stop' }
 /** Una battuta detta a voce. Le voci sono in voce.py; con `caption` la frase si legge anche sotto, per chi guarda senza audio. */
-export interface Line { at: number, who: string, say: string, speed?: number, caption?: number }
+export interface Line {
+  at: number
+  who: string
+  say?: string
+  speed?: number
+  caption?: number
+  /** Una registrazione in voci/, tutta o solo da un secondo all'altro. I sottotitoli arrivano da soli da voci/battute.json. */
+  take?: string
+  from?: number
+  to?: number
+  /** Le parole ci sono già nella scena: niente sottotitolo. */
+  written?: boolean
+  /** Quanto in basso sta il sottotitolo, se quello solito copre una faccia. */
+  y?: number
+}
 export interface Video { length: number, scenes: Scene[], sounds: Sound[], /** Quando suona la base ritmica. */ music: [number, number][], voice?: Line[] }
 
 /** Quanto è forte la voce in ogni fotogramma: la scrive crea.mjs, e muove la bocca di chi parla. */
-const levels: Record<string, { who: string, from: number, to: number, level: number[] }[]> = {}
+type Word = [word: string, start: number, end: number]
+const levels: Record<string, { who: string, from: number, to: number, level: number[], words?: Word[] }[]> = {}
 export const setLevels = (name: string, lines: typeof levels[string]) => { levels[name] = lines }
 let talking: Record<string, number> = {}
 const talk = (who: string) => talking[who] ?? 0
@@ -33,6 +48,42 @@ const closing = (time: number) => {
   return fill(YELLOW) + made.html
     + text('Che mangiamo?<br>È scritto qui.', { x: 90, width: 900, y: 1130, size: 64, weight: 600, align: 'center', opacity: ease(time, 0.5, 0.4) })
 }
+/** Il piatto preso dal menu vero di Panmatto: x e y sono l'angolo della scheda nella schermata lunga. */
+const dish = (sx: number, sy: number, center: number, y: number, tilt: number, time: number) => {
+  const [width, pop] = [262, ease(time, 0, 0.4)]
+  return `<div style="left:${center - width / 2}px;top:${y + (1 - pop) * 260}px;width:${width}px;height:${width * 1.386}px;border-radius:26px;overflow:hidden;rotate:${tilt * pop}deg;scale:${0.4 + 0.6 * pop};opacity:${Math.min(1, pop * 3)};box-shadow:0 0 0 7px ${INK}"><div style="left:0;top:0;transform-origin:0 0;scale:${width / 171}">${`<img src="schermate/hamburgeria-lungo.webp" style="left:${-sx}px;top:${-sy}px;width:390px">`}</div></div>`
+}
+/** L'invito che chiude ogni video: qualcuno scrive MENU, Mo porta i primi piatti. La voce dice la stessa frase, ma si capisce anche senza. */
+export const INVITE = 4.1
+/** Finale corto delle scenette: la voce dice solo «Scrivici MENU», il resto si legge, e tutto va un po' più svelto. */
+const QUICK = 2.5
+const PACE = 1.25
+const quick = (time: number) => invite(time * PACE)
+const invite = (time: number) => {
+  // Al primo istante il fumetto è già aperto e la M è scritta: chi guarda non aspetta.
+  const t = time + 0.55
+  const typed = Math.floor(clamp((t - 0.42) / 0.13, 0, 4))
+  const word = block(['MENU'], 640, { x: 0, y: 0 })
+  const letters = word.html.split('<span ').map((part, i) => i > typed ? part.replace('style="', 'style="opacity:0;') : part).join('<span ')
+  const sent = Math.max(0, 1 - Math.abs(t - 1.2) * 7)
+  const tall = word.height + 84
+  const arrive = ease(t, 1.3, 0.45)
+  const wow = Math.max(ease(t, 1.75, 0.15) - ease(t, 2.9, 0.2), 0)
+  const line = ease(t, 1.9, 0.3)
+  return fill(INK) + `<div style="inset:0;clip-path:circle(${mix(30, 130, ease(time, 0, 0.3))}% at 50% 40%)">` + fill(YELLOW)
+    + text('Scrivici', { y: 262, size: 104, weight: 850, opacity: ease(t, 0.15, 0.2) })
+    + `<div style="left:262px;top:${mix(480, 392, ease(t, 0.3, 0.35))}px;width:728px;height:${tall}px;border-radius:64px 64px 14px 64px;background:${WHITE};border:7px solid ${INK};transform-origin:100% 100%;scale:${ease(t, 0.3, 0.35) * (1 - sent * 0.05)}"><div style="left:37px;top:35px">${letters}</div></div>`
+    + mascot('mo', { mouth: wow, look: [0, t > 1.7 ? 0.8 : -0.8], blink: blinks(t, [3.1, 4]), arms: [-0.2, -0.2] }, 310, mix(1960, 558, arrive), 460)
+    + dish(201, 186, 250, 850, -5, t - 1.55) + dish(201, 1007, 830, 850, 5, t - 1.85) + dish(18, 1007, 540, 902, 0, t - 1.7)
+    + text('I tuoi primi piatti, già pronti.', { x: 0, width: 1080, y: 1288, size: 62, weight: 800, align: 'center', opacity: line })
+    + `<img src="../public/marchio/scritta.svg" style="left:230px;top:${1392 + (1 - ease(t, 2.4, 0.35)) * 40}px;width:620px;opacity:${ease(t, 2.4, 0.25)}">` + text('chemangiamo.menu', { x: 0, width: 1080, y: 1474, size: 44, weight: 600, align: 'center', opacity: ease(t, 2.6, 0.3) })
+    + '</div>'
+}
+/** La voce e i suoni dell'invito, da aggiungere a un video che lo mette a `at`. La voce attacca sull'ultima scena. */
+const inviteVoice = (at: number, more: Partial<Line> = {}): Line => ({ at: Math.max(0, at - 0.35), who: 'voce', take: 'invito', written: true, ...more })
+const inviteSounds = (at: number, pace = 1): Sound[] => ([[0, 'campanello'], [0.13, 'tocco'], [0.26, 'tocco'], [0.39, 'tocco'], [0.65, 'soffio'], [1.05, 'tocco'], [1.2, 'tocco'], [1.35, 'tocco']] as [number, Sound['kind']][]).map(([wait, kind]) => ({ at: at + wait / pace, kind }))
+const chiusura: Video = { length: INVITE, music: [[0.5, INVITE]], voice: [inviteVoice(0)], scenes: [{ at: 0, html: invite }], sounds: inviteSounds(0) }
+
 const demo = (color: string) => text('Locali inventati per la demo.', { x: 0, width: 1080, y: 210, size: 30, align: 'center', color })
 
 /** Una faccia del prodotto: titolo sopra, telefono che sale e scorre. */
@@ -99,19 +150,20 @@ const ours = (time: number) => {
     + finger(x, y, Math.max(0, 1 - Math.abs(time - 0.75) * 8))
 }
 const cheddar: Video = {
-  length: 17,
-  music: [[0, 2], [9, 17]],
+  length: 12.5 + INVITE,
+  music: [[0, 2], [7, 12.5 + INVITE]],
+  voice: [inviteVoice(12.5)],
   scenes: [
-    { at: 0, html: title(['TROVA IL', 'DOPPIO', 'CHEDDAR'], YELLOW, { under: 'Sei seduto. Hai fame. Via.' }) },
-    { at: 2, html: time => fill('#e9e7e2') + block(['2 DITA'], 900, { y: 270, time, room: 210 }).html + text('Menu in PDF', { y: 510, size: 50, weight: 700 }) + phone(pdfView(time).html, { x: 190, y: 620, width: 700 }) },
-    { at: 8.5, html: title(['SI È', 'FREDDATO'], INK) },
-    { at: 10, html: time => fill('#1f5b3a') + block(['1 DITO'], 900, { y: 270, time, room: 210, color: WHITE }).html + text('Lo stesso menu, fatto da noi', { y: 510, size: 50, weight: 700, color: WHITE }) + phone(ours(time), { x: 190, y: 620, width: 700 }) },
-    { at: 13, html: title(['LE DITA', 'SERVONO', 'PER LE', 'PATATINE'], YELLOW) },
-    { at: 14.5, html: closing },
+    { at: 0, html: time => fill(YELLOW) + block(['TROVA IL', 'DOPPIO CHEDDAR'], 900, { y: 270, time, room: 320 }).html + phone(pdfView(time).html, { x: 190, y: 620, width: 700 }) },
+    { at: 2, html: time => fill('#e9e7e2') + block(['2 DITA'], 900, { y: 270, time, room: 210 }).html + text('Menu in PDF', { y: 510, size: 50, weight: 700 }) + phone(pdfView(time + 2).html, { x: 190, y: 620, width: 700 }) },
+    { at: 6.5, html: title(['SI È', 'FREDDATO'], INK) },
+    { at: 8, html: time => fill('#1f5b3a') + block(['1 DITO'], 900, { y: 270, time, room: 210, color: WHITE }).html + text('Lo stesso menu, fatto da noi', { y: 510, size: 50, weight: 700, color: WHITE }) + phone(ours(time), { x: 190, y: 620, width: 700 }) },
+    { at: 11, html: title(['LE DITA', 'SERVONO', 'PER LE', 'PATATINE'], YELLOW) },
+    { at: 12.5, html: invite },
   ],
   sounds: [
-    { at: 0, kind: 'colpo' }, { at: 1, kind: 'colpo' }, { at: 2, kind: 'stop' }, ...[2.7, 3.4, 4.4, 5.2, 7].map(at => ({ at, kind: 'soffio' as const })),
-    { at: 8.5, kind: 'colpo' }, { at: 10, kind: 'colpo' }, { at: 10.75, kind: 'tocco' }, { at: 11.6, kind: 'campanello' }, { at: 13, kind: 'colpo' }, { at: 14.5, kind: 'colpo' },
+    { at: 0, kind: 'colpo' }, { at: 2, kind: 'stop' }, ...[0.7, 1.4, 2.4, 3.2, 5].map(at => ({ at, kind: 'soffio' as const })),
+    { at: 6.5, kind: 'colpo' }, { at: 8, kind: 'colpo' }, { at: 8.75, kind: 'tocco' }, { at: 9.6, kind: 'campanello' }, { at: 11, kind: 'colpo' }, ...inviteSounds(12.5),
   ],
 }
 
@@ -191,25 +243,127 @@ const mascotte: Video = {
   sounds: [{ at: 1, kind: 'tocco' }, { at: 1.7, kind: 'soffio' }, ...GLYPHS.map((_, i) => ({ at: 3 + i * 0.3, kind: 'tocco' as const })), { at: 6.5, kind: 'colpo' }, { at: 9, kind: 'colpo' }, { at: 10.9, kind: 'campanello' }, { at: 11.5, kind: 'colpo' }],
 }
 
-/** Provini delle voci: la stessa frase, una voce per volta. */
-const VOICES: [string, string, string, string][] = [['A', 'voce-a', 'Uomo, vivace', YELLOW], ['B', 'voce-b', 'Uomo, profondo', '#ffb3c8'], ['C', 'voce-c', 'Donna, da annuncio', WHITE], ['D', 'voce-d', 'Donna, decisa', '#8fb8ff'], ['E', 'voce-e', 'Donna, giocosa', '#fff1d6']]
-const TURN = 7.5
-const provini: Video = {
-  length: VOICES.length * TURN,
-  music: [],
-  voice: VOICES.map(([, who], i) => ({ at: i * TURN + 0.4, who, say: 'Il tiramisù è finito, ma il menu non lo sa. Con noi lo togli dal telefono, a metà servizio.' })),
-  scenes: VOICES.map(([letter, who, about, back], i) => ({ at: i * TURN, html: (time: number) => fill(back) + block([letter], 420, { x: 330, y: 270, time }).html + text(about, { y: 660, size: 60, weight: 700, align: 'center' })
-    + mascot('mo', { mouth: talk(who), arms: [-0.6, 0.3 + talk(who) * 0.5], look: [0, -0.1], blink: blinks(time, [2.1, 4.6]) }, 240, 760, 600) })),
-  sounds: VOICES.map((_, i) => ({ at: i * TURN, kind: 'tocco' as const })),
+// --- Mo e Pidieffe: «Allarga». Mo prova a leggere una parola sola, e intanto il piatto passa.
+const FLOOR = 1330
+const SKY = '#8fb8ff'
+const ROOM = fill(SKY) + `<div style="left:0;top:${FLOOR - 60}px;width:1080px;height:700px;background:#79a6f5"></div>`
+const stand = (name: 'mo' | 'pidieffe', pose: Pose, center: number, size: number) => mascot(name, pose, center - size / 2, FLOOR - size * 0.96, size)
+/** Il foglio di Pidieffe, largo 1080 e scritto minuscolo. La camera inquadra `width` unità attorno a un punto. */
+const SHEET: [string, string[]][] = [
+  ['ANTIPASTI', ['Bruschetta al pomodoro', 'Tagliere della casa', 'Fiori di zucca', 'Insalata di mare', 'Polenta e funghi']],
+  ['PRIMI', ['Lasagna al forno', 'Penne al ragù', 'Spaghetti alle vongole', 'Gnocchi al pesto', 'Risotto alla zucca', 'Zuppa del giorno']],
+  ['SECONDI', ['Polpette al sugo', 'Tagliata e patate', 'Parmigiana', 'Orata al forno', 'Pollo alla griglia', 'Fritto misto']],
+  ['CONTORNI', ['Patate al forno', 'Insalata mista', 'Verdure grigliate', 'Cicoria']],
+  ['DOLCI', ['Tiramisù', 'Panna cotta', 'Crostata', 'Babà']],
+]
+const [RAGU_X, RAGU_Y] = [274, 484]
+const sheetText = (() => {
+  let y = 150
+  return SHEET.map(([name, dishes]) => {
+    y += 62
+    return `<text x="540" y="${y}" text-anchor="middle" font-size="24" letter-spacing="5">${name}</text>` + dishes.map((dish, i) => {
+      y += 30
+      const left = 'x="200" font-size="20"'
+      // «rag» e «ù» sono staccate: così si sa di preciso dove finisce lo schermo di chi legge.
+      const words = dish === 'Penne al ragù' ? `<text x="${RAGU_X - 6}" y="${y}" font-size="20" text-anchor="end">Penne al</text><text x="${RAGU_X}" y="${y}" font-size="20" textLength="26">rag</text><text x="${RAGU_X + 26.4}" y="${y}" font-size="20">ù</text>` : `<text ${left} y="${y}">${dish}</text>`
+      return `${words}<path d="M480 ${y}H840" stroke="#777" stroke-width="1.6" stroke-dasharray="1.6 5"/><text x="880" y="${y}" font-size="20" text-anchor="end">${8 + (i * 5 + dish.length) % 9},00</text>`
+    }).join('')
+  }).join('')
+})()
+function camera(x: number, y: number, width: number) {
+  const height = width * 1920 / 1080
+  // Il punto guardato sta a un terzo dello schermo: sotto ci sono il sottotitolo e Mo.
+  return `<svg viewBox="${x - width / 2} ${y - height * 0.33} ${width} ${height}" width="1080" height="1920" style="left:0;top:0"><rect x="-3000" y="-3000" width="7000" height="8000" fill="#6b6b6b"/><rect y="20" width="1080" height="1500" fill="#fff"/><g font-family="Liberation Serif, Times New Roman, serif" fill="#222"><text x="540" y="120" text-anchor="middle" font-size="44" letter-spacing="8">MENU</text>${sheetText}</g></svg>`
+}
+const RAG = RAGU_X + 13
+const reader = (pose: Pose) => mascot('mo', { mouth: talk('mo') * 0.7, arms: [-0.8, -0.8], ...pose }, 330, 1010, 440)
+/** Un piatto vero che attraversa la sala, visto dall'alto. */
+const plate = (x: number, y: number, size: number, turn: number) => `<div style="left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 9px ${INK};rotate:${turn}deg"><img src="../clienti/demo-nonna-dritta/foto/penne.webp" style="left:-5%;top:-4%;width:110%"></div>`
+const mo = (at: number, from: number, to: number, more: Partial<Line> = {}): Line => ({ at, who: 'mo', take: 'allarga-mo', from, to, ...more })
+const pidieffe = (at: number, from: number, to: number, more: Partial<Line> = {}): Line => ({ at, who: 'pidieffe', take: 'allarga-pidieffe', from, to, ...more })
+const ALLARGA_END = 14
+const allarga: Video = {
+  length: ALLARGA_END + QUICK,
+  music: [[1.5, 5], [7.5, 9], [ALLARGA_END, ALLARGA_END + QUICK]],
+  voice: [
+    pidieffe(0.1, 0.18, 1.3, { y: 270 }), mo(1.55, 0.1, 1.5, { y: 270 }), pidieffe(3.05, 1.52, 2.25), pidieffe(3.95, 2.64, 3.7), mo(5.1, 2.2, 2.8), pidieffe(5.9, 4.1, 5.05), mo(6.95, 3.3, 3.75),
+    mo(7.55, 4.1, 5.1, { written: true }), mo(8.5, 5.25, 5.95, { y: 700 }), pidieffe(9.3, 6.16, 7.5), mo(10.9, 6.45, 7.76, { y: 270 }), pidieffe(12.25, 8.12, 9.3, { y: 270 }), inviteVoice(ALLARGA_END, { to: 1.15 }),
+  ],
+  scenes: [
+    { at: 0, html: time => fill(SKY) + mascot('pidieffe', { mouth: talk('pidieffe'), look: [0, 0.3], arms: [-0.7, -0.7], squash: 1 + hop(time, 0, 0.3) * 0.04 }, -170, mix(420, 290, ease(time, 0, 0.3)), 1420) },
+    { at: 1.5, html: time => ROOM + stand('pidieffe', { arms: [-0.7, 0.3], look: [-0.8, 0.1], blink: blinks(time, [0.9]) }, 760, 820)
+      + stand('mo', { mood: 'scettico', mouth: talk('mo') * 0.8, look: [0.9, 0], arms: [-0.8, 0.5], lean: 10 * ease(time, 0, 0.5) }, mix(-200, 250, ease(time, 0, 0.35)), 560) },
+    // Due «Di più», due zoom: dal foglio intero a tre lettere. Poi lo schermo scorre di una lettera.
+    { at: 3, html: (time) => {
+      const width = mix(mix(1300, 330, glide(time, 0.15, 0.45)), 27, glide(time, 1.2, 0.45))
+      const near = glide(time, 0.15, 0.45)
+      const right = glide(time, 3.2, 0.5)
+      return camera(mix(mix(540, 430, near), RAG, glide(time, 1.2, 0.45)) + right * 26.5, mix(760, RAGU_Y, near), width)
+        + reader({ look: [mix(-0.2, 0.7, right), -0.9], mood: time > 3.9 ? 'stupito' : 'contento', blink: blinks(time, [2.8]) })
+    } },
+    { at: 7.5, html: time => fill(YELLOW) + block(['RAGÙ'], 900, { y: 270, time, room: 400 }).html
+      + stand('mo', time < 0.95 ? { mouth: Math.max(talk('mo'), 0.4), arms: [0.9, 0.9], squash: 1 + hop(time, 0, 0.5) * 0.12, wide: 1.05 } : { mood: 'scettico', mouth: talk('mo') * 0.7, look: [0.6, -0.5], arms: [-0.8, 0.4], lean: 5 }, 540, 560) },
+    { at: 9.2, html: (time) => {
+      const left = glide(time, 0.35, 0.3) * 52 + glide(time, 0.95, 0.35) * 60
+      return camera(RAG + 26.5 - left, RAGU_Y, 27) + reader({ mood: 'scettico', look: [mix(0.8, -0.9, ease(time, 0.3, 0.6)), -0.8] })
+    } },
+    { at: 10.7, html: (time) => {
+      const x = mix(-300, 1500, clamp(time / 2.3))
+      const watch = (from: number): [number, number] => [clamp((x - from) / 380, -1, 1), -0.8]
+      const tired = time > 2.35
+      return ROOM + plate(x, 660 + Math.sin(time * 9) * 8, 330, time * 22)
+        + stand('pidieffe', { mouth: talk('pidieffe'), arms: [-0.7, time > 1.7 ? 0.9 : -0.6], look: time > 1.6 ? [-0.7, 0] : watch(790) }, 790, 560)
+        + stand('mo', { mouth: Math.max(talk('mo'), time > 0.7 && time < 1.7 ? 0.35 : 0), arms: [-0.6, time < 1.7 ? 0.8 : -0.8], look: tired ? [0, 0] : watch(280), mood: tired ? 'scettico' : 'contento', blink: blinks(time, [2.9]) }, 280, 520)
+    } },
+    { at: ALLARGA_END, html: quick },
+  ],
+  sounds: [
+    { at: 0, kind: 'colpo' }, { at: 1.5, kind: 'colpo' }, { at: 3.2, kind: 'soffio' }, { at: 4.25, kind: 'soffio' }, { at: 5, kind: 'stop' }, { at: 6.25, kind: 'soffio' }, { at: 7.5, kind: 'colpo' }, { at: 9.2, kind: 'stop' },
+    { at: 9.6, kind: 'soffio' }, { at: 10.2, kind: 'soffio' }, { at: 10.8, kind: 'campanello' }, ...inviteSounds(ALLARGA_END, PACE),
+  ],
 }
 
-export const videos: Record<string, Video> = { '13-voci': provini, '10-mascotte': mascotte, '03-video-sedie': sedie, '06-video-doppio-cheddar': cheddar, '08-video-tiramisu': tiramisu }
+export const videos: Record<string, Video> = { '00-chiusura': chiusura, '12-allarga': allarga, '10-mascotte': mascotte, '03-video-sedie': sedie, '06-video-doppio-cheddar': cheddar, '08-video-tiramisu': tiramisu }
+
+/** Fascia e scritta di ogni voce, così si capisce chi parla anche senza audio. */
+const BANDS: Record<string, [back: string, ink: string]> = { voce: [INK, YELLOW], mo: [YELLOW, INK], pidieffe: [WHITE, INK] }
+/** Divide le parole in righe da leggere d'un fiato: si va a capo a ogni pausa, e una riga lunga si spezza dove non lascia in fondo un «è» o un «non». */
+const LONGEST = 20
+export function captions(words: Word[]) {
+  const lines: Word[] = []
+  const say = (part: Word[]) => part.map(([word]) => word).join(' ')
+  const split = (part: Word[]): { cost: number, parts: Word[][] } => {
+    if (say(part).length <= LONGEST) return { cost: 0, parts: [part] }
+    return part.slice(0, 4).map((_, i) => i + 1).filter(count => count < part.length && (count === 1 || say(part.slice(0, count)).length <= LONGEST)).map((count) => {
+      const rest = split(part.slice(count))
+      const size = say(part.slice(0, count)).length
+      return { cost: rest.cost + 10 + (part[count - 1]![0].length < 4 ? 20 : 0) + Math.abs(size - 12) + Math.max(0, 8 - say(rest.parts[0]!).length) * 3, parts: [part.slice(0, count), ...rest.parts] }
+    }).reduce((best, next) => next.cost < best.cost ? next : best)
+  }
+  let clause: Word[] = []
+  words.forEach((word, i) => {
+    clause.push(word)
+    if (!/[.,:;!?]$/.test(word[0]) && i < words.length - 1) return
+    lines.push(...split(clause).parts.map((part): Word => [say(part), part[0]![1], part.at(-1)![2]]))
+    clause = []
+  })
+  return lines
+}
+const CAPTION_Y = 900
+function caption(who: string, words: Word[], time: number, y = CAPTION_Y) {
+  const line = captions(words).findLast(([, start]) => start - 0.06 <= time)
+  if (!line || time > line[2] + 0.45) return ''
+  const [back, ink] = BANDS[who] ?? BANDS.voce!
+  const pop = mix(0.9, 1, ease(time, line[1] - 0.06, 0.16))
+  const say = line[0].replace(/[.,:;]$/, '')
+  return `<div style="left:0;top:${y}px;width:1080px;display:flex;justify-content:center"><span style="padding:12px 34px 20px;border-radius:20px;border:7px solid ${INK};background:${back};color:${ink};font-size:88px;line-height:1.05;font-weight:850;letter-spacing:-.02em;white-space:nowrap;scale:${pop}">${say}</span></div>`
+}
 
 export function frame(name: string, time: number): string {
   const { scenes, voice = [] } = videos[name]!
-  const spoken = (levels[name] ?? []).map((line, i) => ({ ...line, caption: voice[i]?.caption, say: voice[i]?.say })).filter(({ from, to }) => time >= from && time < to)
+  const spoken = (levels[name] ?? []).map((line, i) => ({ ...line, caption: voice[i]?.caption, written: voice[i]?.written, y: voice[i]?.y, say: voice[i]?.say })).filter(({ from, to }) => time >= from && time < to)
   talking = Object.fromEntries(spoken.map(({ who, from, level }) => [who, level[Math.floor((time - from) * 30)] ?? 0]))
   const scene = scenes.findLast(({ at }) => at <= time)!
   return scene.html(time - scene.at) + spoken.filter(({ caption }) => caption).map(({ say, caption }) =>
-    `<div style="left:90px;top:${caption}px;width:900px;display:flex;justify-content:center"><span style="padding:14px 30px 18px;border-radius:18px;background:${INK};color:${WHITE};font-size:56px;font-weight:700">${say}</span></div>`).join('')
+    `<div style="left:90px;top:${caption}px;width:900px;display:flex;justify-content:center"><span style="padding:14px 30px 18px;border-radius:18px;background:${INK};color:${WHITE};font-size:56px;font-weight:700">${say}</span></div>`).join('') + spoken.filter(({ words, written }) => words && !written).map(({ who, from, words, y }) => caption(who, words!, time - from, y)).join('')
 }

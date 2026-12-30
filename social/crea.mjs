@@ -41,22 +41,35 @@ async function sheet(name, images, width, columns) {
     .jpeg({ quality: 88 }).toFile(`${out}${name}-foglio.jpg`)
 }
 
+/** Prende una battuta registrata da voci/ e la porta allo stesso volume delle altre. */
+const takes = JSON.parse(readFileSync(here('voci/battute.json'), 'utf8'))
+function take({ take: name, from = 0, to = Infinity }) {
+  const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', here(`voci/${name}.mp3`), '-af', 'highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90', '-f', 'f32le', '-ar', '48000', '-ac', '1', '-'], { maxBuffer: 1e8 })
+  const samples = new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length)).slice(Math.round(from * 48000), to * 48000)
+  const loud = samples.filter(value => Math.abs(value) > 0.02)
+  const gain = 0.2 / Math.sqrt(loud.reduce((sum, value) => sum + value * value, 0) / loud.length)
+  const fade = 480
+  samples.forEach((value, i) => { samples[i] = Math.tanh(value * gain) * 0.95 * Math.min(1, i / fade, (samples.length - i) / fade) })
+  return { samples, words: takes[name].filter(([, start]) => start >= from && start < to).map(([word, start, end]) => [word, start - from, end - from]) }
+}
+
 /** Registra le battute con voce.py (una volta sola: quelle già fatte si riusano) e misura quanto è forte la voce a ogni fotogramma. */
 function record(lines) {
-  const files = lines.map(({ who, say, speed = 1 }) => ({ who, say, speed, file: `${out}voci/${createHash('sha1').update(JSON.stringify([who, say, speed, readFileSync(here('voce.py'), 'utf8')])).digest('hex').slice(0, 12)}.f32` }))
+  const files = lines.filter(line => line.say).map(({ who, say, speed = 1 }) => ({ who, say, speed, file: `${out}voci/${createHash('sha1').update(JSON.stringify([who, say, speed, readFileSync(here('voce.py'), 'utf8')])).digest('hex').slice(0, 12)}.f32` }))
   const missing = files.filter(({ file }) => !existsSync(file))
   mkdirSync(`${out}voci`, { recursive: true })
   if (missing.length) execFileSync(process.env.VOCE_PYTHON ?? 'python3', [here('voce.py')], { input: JSON.stringify(missing), stdio: ['pipe', 'inherit', 'inherit'] })
-  return lines.map(({ at, who }, i) => {
-    const data = readFileSync(files[i].file)
-    const samples = new Float32Array(data.buffer.slice(data.byteOffset, data.byteOffset + data.length))
+  return lines.map((spoken, i) => {
+    const { at, who, say } = spoken
+    const read = () => { const data = readFileSync(files.find(file => file.who === who && file.say === say).file); return { samples: new Float32Array(data.buffer.slice(data.byteOffset, data.byteOffset + data.length)) } }
+    const { samples, words } = spoken.take ? take(spoken) : read()
     const level = Array.from({ length: Math.ceil(samples.length / 1600) }, (_, n) => {
       const part = samples.subarray(n * 1600, n * 1600 + 1600)
       return Math.min(1, Math.sqrt(part.reduce((sum, value) => sum + value * value, 0) / part.length) * 4.5)
     })
     const to = at + samples.length / 48000
-    if (lines[i + 1] && to > lines[i + 1].at) console.warn(`La battuta «${lines[i].say}» finisce a ${to.toFixed(2)} s, dopo l'inizio della prossima.`)
-    return { at, samples, line: { who, from: at, to, level } }
+    if (lines[i + 1] && to > lines[i + 1].at) console.warn(`La battuta «${say ?? spoken.take}» finisce a ${to.toFixed(2)} s, dopo l'inizio della prossima.`)
+    return { at, samples, line: { who, from: at, to, level, words } }
   })
 }
 
@@ -64,6 +77,7 @@ const page = await open(1350)
 const { posts, videos } = await page.evaluate(() => ({ posts: Object.entries(window.posts).map(([name, slides]) => [name, slides.length]), videos: Object.entries(window.videos).map(([name, video]) => [name, JSON.parse(JSON.stringify(video))]) }))
 for (const [name, count] of posts.filter(([name]) => name.startsWith(only))) {
   const images = []
+  await page.setViewportSize({ width: 1080, height: name.endsWith('-storia') ? 1920 : 1350 })
   for (let slide = 0; slide < count; slide++) {
     await page.evaluate(([name, slide]) => window.drawSlide(name, slide), [name, slide])
     images.push(await shot(page))
@@ -83,7 +97,8 @@ for (const [name, video] of videos.filter(([name]) => name.startsWith(only))) {
     return shot(tab)
   }
   if (mode === 'prova') {
-    const times = Array.from({ length: Math.floor(video.length * 2) }, (_, i) => i / 2 + 0.3)
+    const step = video.length < 6 ? 0.25 : 0.5
+    const times = Array.from({ length: Math.floor(video.length / step) }, (_, i) => i * step + 0.1)
     const images = []
     for (let i = 0; i < times.length; i += TABS) images.push(...await Promise.all(times.slice(i, i + TABS).map((time, tab) => draw(tabs[tab], time))))
     await sheet(name, images, 240, 9)
