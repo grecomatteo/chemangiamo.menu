@@ -40,11 +40,7 @@ export function useSectionNav(bar: Readonly<Ref<HTMLElement | null>>, ids: () =>
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
   }
-  watch(active, async () => {
-    await nextTick()
-    const link = bar.value?.querySelector<HTMLElement>('[aria-current]')
-    if (bar.value && link) bar.value.scrollTo({ left: link.offsetLeft - (bar.value.clientWidth - link.offsetWidth) / 2, behavior: 'smooth' })
-  })
+  useActiveInView(bar, () => active.value)
 
   onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
   onBeforeUnmount(() => {
