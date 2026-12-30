@@ -7,7 +7,7 @@ import type { NodePgDatabase } from 'drizzle-orm/node-postgres'
 import type { Db } from '../server/db/client'
 import { connect } from '../server/db/client'
 import { restaurants } from '../server/db/schema'
-import { ClientError, createClient, grantAccess, readClient, setPlan, setStatus, updateLook } from '../server/services/clients'
+import { ClientError, createClient, grantAccess, importPhotos, readClient, recreateDemo, setPlan, setStatus, updateLook } from '../server/services/clients'
 
 const HELP = `Uso: npm run cliente -- <comando>
 
@@ -18,6 +18,8 @@ const HELP = `Uso: npm run cliente -- <comando>
   operatore <email>         crea il nostro accesso, valido nell'admin di tutti i clienti
   pubblica <nome>           mette online il menu
   sospendi <nome>           spegne menu e admin, senza cancellare nulla
+  rifai <demo>              ricrea una demo dalla scheda aggiornata; non vale per i clienti veri
+  foto <nome> <cartella>    copia le foto originali in clienti/<nome>/foto, ridotte e in WebP
   aspetto <nome>            riporta sul sito template, colori e font della scheda
   pacchetto <nome> <pacchetto>      assaggio, degustazione o alla-carta: cambia la firma in fondo al menu
   elenco                    mostra i clienti
@@ -62,6 +64,9 @@ async function run(db: Db, command: string, slug: string, email?: string, option
     case 'sospendi':
       await setStatus(db, slug, 'sospeso')
       return `"${slug}" è sospeso.`
+    case 'rifai':
+      await recreateDemo(db, DATA_DIR, slug, clientDir(slug))
+      return `"${slug}" rifatta dalla scheda.`
     case 'aspetto':
       await updateLook(db, DATA_DIR, slug, clientDir(slug))
       return `Aspetto di "${slug}" aggiornato.`
@@ -78,6 +83,11 @@ async function main() {
   if (command === 'controlla' && slug) {
     await readClient(clientDir(slug))
     console.log(`La scheda di "${slug}" è a posto.`)
+    return
+  }
+  if (command === 'foto' && slug && email) {
+    const names = await importPhotos(email, clientDir(slug))
+    console.log(`${names.length} foto in ${clientDir(slug)}/foto:\n${names.join('\n')}`)
     return
   }
   const withoutSlug = command === 'elenco' || command === 'migra'

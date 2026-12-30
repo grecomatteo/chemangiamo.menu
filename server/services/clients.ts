@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { join, resolve, sep } from 'node:path'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import { join, parse, resolve, sep } from 'node:path'
 import { eq } from 'drizzle-orm'
+import sharp from 'sharp'
 import { z } from 'zod'
 import type { Plan } from '../../shared/plans'
 import { PLAN_KEYS } from '../../shared/plans'
@@ -164,6 +165,35 @@ export async function createClient(db: Db, dataDir: string, slug: string, dir: s
       }
     }
   })
+}
+
+/** Rifà una demo dalla scheda aggiornata, tenendo gli accessi. Solo demo: il menu di un cliente vero è del ristoratore. */
+export async function recreateDemo(db: Db, dataDir: string, slug: string, dir: string): Promise<void> {
+  if (!slug.startsWith('demo-')) throw new ClientError(`"${slug}" non è una demo: il suo menu si cambia solo dall'admin`)
+  await db.transaction(async (tx) => {
+    const access = await tx.select({ email: users.email, passwordHash: users.passwordHash }).from(users)
+      .innerJoin(restaurants, eq(users.restaurantId, restaurants.id)).where(eq(restaurants.slug, slug))
+    const removed = await tx.delete(restaurants).where(eq(restaurants.slug, slug)).returning({ id: restaurants.id })
+    if (!removed.length) throw new ClientError(`Il cliente "${slug}" non esiste`)
+    await createClient(tx, dataDir, slug, dir)
+    const [restaurant] = await tx.select({ id: restaurants.id }).from(restaurants).where(eq(restaurants.slug, slug))
+    if (access.length) await tx.insert(users).values(access.map(user => ({ ...user, restaurantId: restaurant!.id })))
+  })
+}
+
+/** Porta le foto originali nella cartella del cliente: dritte, larghe al massimo 1080 px, in WebP. */
+export async function importPhotos(source: string, dir: string): Promise<string[]> {
+  const files = (await readdir(source)).filter(name => /\.(jpe?g|png|webp)$/i.test(name))
+  if (!files.length) throw new ClientError(`Nessuna foto JPG, PNG o WebP in ${source}`)
+  const names = files.map(name => `${parse(name).name.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.webp`)
+  const double = names.find((name, index) => names.indexOf(name) !== index)
+  if (double) throw new ClientError(`Due foto diventerebbero ${double}: cambia nome a una`)
+  await mkdir(join(dir, 'foto'), { recursive: true })
+  for (const [index, name] of files.entries()) {
+    await sharp(join(source, name)).rotate().resize({ width: 1080, withoutEnlargement: true })
+      .webp({ quality: 80 }).toFile(join(dir, 'foto', names[index]!))
+  }
+  return names
 }
 
 /** Aggiorna solo template, colori e font: menu e testi sono del ristoratore e non si toccano. */
