@@ -1,4 +1,5 @@
 /** Post e caroselli, 1080 × 1350. Ogni slide è l'HTML del suo contenuto: si legge come una scaletta. */
+import { write } from './calendario'
 import { INK, WHITE, YELLOW, block, fill, phone, photo, screen, text, wordmark } from './pezzi'
 
 const FOTO = '../clienti/'
@@ -50,7 +51,7 @@ export const posts: Record<string, string[]> = {
     words(['DUE DITA', 'PER UN', 'PANINO'], 'Allarghi. Ti sposti. Perdi il prezzo.<br>Ricominci.', INK),
     words(['SE DEVO', 'ZOOMARE', 'ORDINO LA', 'SOLITA'], 'Chi fatica a leggere va sul sicuro. E il piatto a cui tieni resta in cucina.'),
     shown(['UN DITO', 'BASTA'], 'Stessi 29 piatti, con le foto e le parole grandi il giusto. Il locale è inventato per la demo.', screen('hamburgeria-burger'), { back: '#1f5b3a', ink: WHITE }),
-    words(['MANDALO A', 'CHI HA', 'ANCORA', 'IL PDF'], 'Con affetto.', YELLOW, true),
+    write,
   ],
 
   '04-carosello-foto': [

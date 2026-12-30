@@ -1,11 +1,12 @@
 /** Disegna nella pagina una slide o un istante di video. La guida crea.mjs. */
 import { teasers } from './attesa'
+import { launch } from './calendario'
 import { posts as ready } from './post'
 import { proposals } from './proposte'
 import { singles, variants } from './varianti'
 import { frame, setFilm, setLevels, videos } from './video'
 
-const posts = { ...ready, ...teasers, ...proposals, ...variants }
+const posts = { ...ready, ...launch, ...teasers, ...proposals, ...variants }
 const sheet = document.querySelector('#foglio')!
 async function draw(html: string) {
   sheet.innerHTML = html
