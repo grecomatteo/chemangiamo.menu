@@ -30,7 +30,7 @@ Sono in `public/marchio`. Scritta, blocco e C esistono in nero, `-giallo` e `-bi
 
 - Nero su giallo, giallo su nero, nero su bianco. Mai giallo su bianco: non si legge.
 - Attorno al logo resta libero almeno lo spazio di mezza lettera.
-- Il logo non si inclina, non si stira e non prende ombre o contorni. La scritta non scende sotto i 100 px di larghezza.
+- Il logo non si inclina, non si stira e non prende ombre o contorni, tranne negli adesivi. La scritta non scende sotto i 100 px di larghezza.
 - «Che Mangiamo» nei testi, `chemangiamo.menu` per l'indirizzo, la scritta attaccata solo nel logo.
 - Su una foto il logo sta dentro un rettangolo giallo o nero, mai direttamente sopra.
 - Accanto al logo di un locale c'è solo la scritta, più piccola: il protagonista è il locale.
@@ -78,6 +78,19 @@ python marchio/post.py storia giallo "STASERA/CHE/MANGIAMO?" "La risposta è gi�
 - Titolo da due a quattro righe, una frase sola sotto. Il resto va nel testo del post.
 - Con la foto di un piatto: foto a tutto campo e una fascia gialla o nera con le parole, mai scritte sopra il cibo.
 - Le misure delle app cambiano: controllale prima di una campagna.
+
+## Varianti, poster e adesivi già pronti
+
+Approvati da Matteo il 30 dicembre 2026. Prima di disegnare qualcosa di nuovo per social, stampe o gadget si parte da qui. Il logo ufficiale resta quello giallo e nero.
+
+| `marchio/varianti/` | Cosa c'è |
+| --- | --- |
+| `scritta/`, `blocco/` | I loghi in otto colori, SVG senza sfondo. Il nome dice il colore o il fondo su cui vanno |
+| `poster/` | Tavole 1080 × 1350: colori, composizioni, logo con gli occhi di Mo, due motivi da sfondo, adesivi, Mo e Pidieffe |
+| `adesivi/` | Ogni adesivo con il suo bordo, su fondo trasparente, 1080 px |
+| `mo-nero/`, `mo-giallo/` | Otto pose di Mo in SVG |
+
+`node social/crea.mjs varianti` e poi `node social/pacchetto.mjs` li rifanno in alta risoluzione, PNG compresi. Le coppie di colori stanno in `social/varianti.ts`.
 
 ## Stampa
 

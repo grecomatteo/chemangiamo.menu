@@ -61,4 +61,14 @@ const withFace = (() => {
     + box(0, 1010, 1080, 340, INK, at(logoSvg('scritta', YELLOW), 90, 130, 900) + face(90 + 988 * 900 / 1090 + 9, 130, 84, 107, YELLOW))
 })()
 
+/** Gli adesivi uno per uno, 1080 × 1080 su fondo trasparente: li salva pacchetto.mjs. */
+const alone = (inside: string) => OUTLINE + `<div style="inset:0;filter:url(#ritaglio)">${inside}</div>`
+const phrase = (lines: string[]) => { const { height } = block(lines, 900, { room: 900 }); return alone(block(lines, 900, { y: (1080 - height) / 2, room: 900 }).html) }
+export const singles: Record<string, string> = {
+  'logo': alone(at(logoSvg('blocco', INK), 0, 0, 900).replace('left:0px;top:0px', 'left:90px;top:90px')),
+  'ho-fame': phrase(['HO', 'FAME']), 'e-finito': phrase(['È FINITO']), 'che-si-mangia': phrase(['CHE SI', 'MANGIA']),
+  ...Object.fromEntries(Object.entries(STICKERS).flatMap(([name, pose]) => [['mo', INK], ['mo-giallo', YELLOW]].map(([who, body]) => [`${who}-${name}`, alone(mascot('mo', { ...pose, body }, 170, 60, 740))]))),
+  'pidieffe-scontroso': alone(mascot('pidieffe', { arms: [-0.8, -0.8] }, 130, 60, 880)), 'pidieffe-spaventato': alone(mascot('pidieffe', { mood: 'stupito', mouth: 0.7, arms: [0.8, 0.8] }, 130, 60, 880)),
+}
+
 export const variants: Record<string, string[]> = { varianti: [colors, layouts, withFace, pattern(YELLOW, INK, '#d93a24'), pattern('#ffb3c8', '#3a0d20', '#d93a24'), stickers] }

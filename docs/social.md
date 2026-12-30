@@ -21,8 +21,9 @@ Le scelte confermate da Matteo per Instagram e TikTok, in un posto solo. Chi scr
 ## Personaggi e grafica
 
 - Più di un personaggio, non una mascotte sola.
-- In gara: Mo, Pidieffe, Quadro e Din. Esclusi: Boh e Seggiola.
+- Si parte con due: **Mo**, il cliente affamato al tavolo che non vuole aspettare, e **Pidieffe**, il vecchio menu in PDF, testardo e affezionato al locale. Quadro, il codice QR, può entrare dopo il primo mese. Din resta solo come suono del campanello. Esclusi: Boh e Seggiola.
+- Loghi colorati, poster e adesivi sono approvati e già pronti: [marchio](marchio.md#varianti-poster-e-adesivi-già-pronti).
 
 ## Da scegliere
 
-Strategia, personaggi finali, voce, data di partenza. Quando Matteo sceglie, la scelta entra qui nella stessa giornata.
+Strategia, voce, data di partenza. Le cinque voci gratuite provate il 30 dicembre (Supertonic) sono scartate. Quando Matteo sceglie, la scelta entra qui nella stessa giornata.
