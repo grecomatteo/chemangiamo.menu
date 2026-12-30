@@ -177,7 +177,8 @@ nav :focus-visible { outline-offset: -3px; }
 .name button span { display: block; }
 /* Si tocca tutta la schermata, non solo il nome. */
 .name button::after { content: ''; position: absolute; z-index: 1; inset: -200cqh 0; }
-.photo { position: absolute; right: 0; bottom: calc(var(--bench) - var(--strip) * .62); left: 0; height: var(--photo); margin: auto; width: 90%; }
+/* Due classi: deve vincere su StandPhoto, in qualunque ordine arrivino i fogli di stile. */
+.slide .photo { position: absolute; right: 0; bottom: calc(var(--bench) - var(--strip) * .62); left: 0; height: var(--photo); margin: auto; width: 90%; }
 .about { position: absolute; inset: calc(100% - var(--bench) + var(--strip) + 14px) var(--edge) auto; display: flex; justify-content: space-between; gap: 18px; color: var(--bg); }
 .words { display: grid; gap: 4px; min-width: 0; font-weight: 500; line-height: 1.3; }
 .words .text { display: -webkit-box; overflow: hidden; max-width: 34ch; text-wrap: balance; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
