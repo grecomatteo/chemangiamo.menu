@@ -62,7 +62,7 @@ export const plans: Plan[] = [
       'Sistemiamo noi logo e copertina',
       'I colori del tuo locale, controllati perché si leggano bene',
       'Caratteri scelti per il tuo stile',
-      'Scegli tra i nostri stili pronti, come Tinte, Giostra e Divisori',
+      'Scegli tra i nostri stili pronti, come Tinte, Giostra e Manifesto',
       'Con Storie i piatti scorrono a tutto schermo, come i video sui social',
       'Lo proviamo noi su telefono e computer',
       'Lo guardi e lo approvi prima che vada online',
@@ -129,6 +129,10 @@ export const styles: Style[] = [
   {
     template: 'divisori', name: 'Divisori', text: 'Ogni categoria è un foglio colorato, con le linguette sotto il pollice.', fits: 'Per ristoranti e bar con tante categorie, con o senza foto.',
     site: 'demo-pinnagialla', image: 'pinnagialla', place: 'Pinnagialla, ristorante di pesce', background: '#0f5563', color: '#f6f1e6',
+  },
+  {
+    template: 'manifesto', name: 'Manifesto', text: 'Solo lettere e due colori. Tocchi un nome e si apre la descrizione.', fits: 'Per wine bar e cocktail bar. Funziona anche senza foto.',
+    site: 'demo-tirabuio', image: 'tirabuio', place: 'Tirabuio, wine bar', background: '#f6b9d3', color: '#64092a',
   },
 ]
 export interface Style { template: TemplateKey, name: string, text: string, fits: string, site: string, image: string, place: string, background: string, color: string }

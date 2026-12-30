@@ -20,4 +20,5 @@ export const templates: Record<TemplateKey, ReturnType<typeof template>> = {
   tinte: template(() => import('./tinte/Cover.vue'), () => import('./tinte/Menu.vue')),
   giostra: template(() => import('./giostra/Cover.vue'), () => import('./giostra/Menu.vue')),
   divisori: template(() => import('./divisori/Cover.vue'), () => import('./divisori/Menu.vue')),
+  manifesto: template(() => import('./manifesto/Cover.vue'), () => import('./manifesto/Menu.vue')),
 }
