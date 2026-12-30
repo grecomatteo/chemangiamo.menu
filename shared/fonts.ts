@@ -1,6 +1,6 @@
 /**
  * Font pronti all'uso, in public/fonts. Licenza OFL, serviti dal nostro server.
- * Per aggiungerne uno: file .woff2 e licenza in public/fonts, poi una riga qui.
+ * Per aggiungerne uno: file .woff2 e licenza in public/fonts, una riga qui, poi `npx tsx scripts/larghezze.ts`.
  * Se il font non è variabile, `files` elenca i pesi: un file <nome>-<peso>.woff2 per ognuno.
  */
 export const FONTS = {
@@ -11,7 +11,10 @@ export const FONTS = {
   'nunito': { family: 'Nunito', weight: '200 1000', fallback: 'sans-serif' },
   'oswald': { family: 'Oswald', weight: '200 700', fallback: 'sans-serif' },
   'bebas-neue': { family: 'Bebas Neue', weight: '400', fallback: 'sans-serif' },
+  'anton': { family: 'Anton', weight: '400', fallback: 'sans-serif' },
   'bagel-fat-one': { family: 'Bagel Fat One', weight: '400', fallback: 'sans-serif' },
+  'shrikhand': { family: 'Shrikhand', weight: '400', fallback: 'serif' },
+  'gloock': { family: 'Gloock', weight: '400', fallback: 'serif' },
   'fraunces': { family: 'Fraunces', weight: '100 900', fallback: 'serif' },
   'newsreader': { family: 'Newsreader', weight: '200 800', fallback: 'serif' },
   'playfair-display': { family: 'Playfair Display', weight: '400 900', fallback: 'serif' },

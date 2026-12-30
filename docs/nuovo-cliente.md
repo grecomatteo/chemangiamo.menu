@@ -9,7 +9,7 @@ L'elenco completo, quello che legge il cliente, è in `plans` dentro `app/landin
 | | Assaggio | Degustazione | Alla carta |
 | --- | --- | --- | --- |
 | Piatti, allergeni e foto | Li carica il ristoratore, con **Incolla un menu intero** | Li carichiamo noi | Li carichiamo noi |
-| Template | `vetrina` | `vetrina`, `storie` o `tinte`, a scelta sua | Copia dedicata, disegnata per lui |
+| Template | `vetrina` | uno di quelli [pronti](nuovo-template.md#i-template-pronti), a scelta sua | Copia dedicata, disegnata per lui |
 | Colori e font | Una combinazione pronta | Quelli del locale | Quelli del locale, anche con il suo font |
 | Prova dell'admin insieme | No | Sì | Sì |
 
@@ -79,7 +79,7 @@ Nel template `storie` le foto verticali rendono molto di più, e in 9:16 riempio
 
 Ritaglia ogni foto con il piatto al centro e largo circa il 90% dell'immagine: scorrendo, i piatti restano fermi e della stessa grandezza. Prima di metterle nella repo riducile a 1080 px di larghezza, in WebP. Non si aggiungono parti inventate: chi legge deve vedere il piatto vero.
 
-**Foto senza sfondo, per il template `tinte`.** `python scripts/ritaglia.py clienti/<nome>/foto/*.jpg` toglie lo sfondo e scrive accanto `<nome>-ritaglio.webp` (serve Python; come installarlo è scritto nel file). Guarda ogni risultato: se il bordo è sbagliato, nella scheda metti la foto normale ritagliata quadrata attorno al piatto, e il template la mostra in un cerchio. Nelle prove 13 foto su 19 sono venute bene al primo colpo: hamburger, pizze intere e bicchieri quasi sempre, i piatti tagliati dal bordo della foto quasi mai. Dall'admin il ristoratore può caricare foto normali o PNG già senza sfondo.
+**Foto senza sfondo, per i template `tinte` e `giostra`.** `python scripts/ritaglia.py clienti/<nome>/foto/*.jpg` toglie lo sfondo e scrive accanto `<nome>-ritaglio.webp` (serve Python; come installarlo è scritto nel file). Guarda ogni risultato: se il bordo è sbagliato, nella scheda metti la foto normale ritagliata quadrata attorno al piatto, e il template la mostra in un cerchio (`tinte`) o in una cornice (`giostra`). Nelle prove 13 foto su 19 sono venute bene al primo colpo: hamburger, pizze intere e bicchieri quasi sempre, i piatti tagliati dal bordo della foto quasi mai. Dall'admin il ristoratore può caricare foto normali o PNG già senza sfondo.
 
 ## 3. Prova sul computer
 

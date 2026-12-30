@@ -4,7 +4,7 @@ import type { Theme, ThemeFont } from './themeSchema'
 export type { Theme, ThemeFont }
 
 /** Nomi dei template. Ogni nome ha una cartella in app/templates e una voce nel registro. */
-export const TEMPLATE_KEYS = ['base', 'vetrina', 'storie', 'tinte'] as const
+export const TEMPLATE_KEYS = ['base', 'vetrina', 'storie', 'tinte', 'giostra'] as const
 export type TemplateKey = (typeof TEMPLATE_KEYS)[number]
 
 function luminance(color: string): number {
