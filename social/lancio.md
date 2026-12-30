@@ -6,7 +6,7 @@ La data proposta è lunedì 1 febbraio 2027. Se cambia, si spostano tutte le alt
 
 ## Prima di partire
 
-- La voce scelta, con il diritto di usarla. L'audio fatto con il piano gratis di ElevenLabs [non si può usare per lavoro](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform), nemmeno abbonandosi dopo: per ora le voci sono solo prove. Decide Matteo tra un mese pagato in cui registrare tutto, voci nostre o niente voce.
+- Le voci: scelte, con il piano gratis di ElevenLabs. Che cosa comporta sta in [docs/social.md](../docs/social.md#voci).
 - La chiusura animata pronta, lunga e corta.
 - I prezzi veri: è la prima domanda di chi scrive.
 - Una persona che risponde ai messaggi ogni giorno.
