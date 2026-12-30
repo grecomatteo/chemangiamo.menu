@@ -21,6 +21,7 @@ Le scelte confermate da Matteo per Instagram e TikTok, in un posto solo. Chi scr
 
 ## Come lavoriamo
 
+- Prima di mostrare una proposta a Matteo si fa una revisione critica, con pro e contro di ogni alternativa.
 - Ogni video ha una conversazione tutta sua e parte solo quando Matteo ha approvato i personaggi e il copione. Strategia, calendario e copioni si decidono in una, personaggi, mondo, voci e grafica in un'altra.
 - Grafiche, video e voce si fanno con l'AI, in alta qualità. La voce è in italiano, pronunciata bene.
 - Nessuna spesa per strumenti e skill.
@@ -33,7 +34,7 @@ Le scelte confermate da Matteo per Instagram e TikTok, in un posto solo. Chi scr
 - Si parte con due: **Mo**, il cliente affamato al tavolo che non vuole aspettare, e **Pidieffe**, il vecchio menu in PDF, testardo e affezionato al locale. Quadro, il codice QR, può entrare dopo il primo mese. Din resta solo come suono del campanello. Esclusi: Boh e Seggiola.
 - **Il mondo è confermato:** personaggi in 3D in un mondo quasi vero, in piedi sul tavolo di una trattoria, con tovaglia a quadri, bottiglie dietro e luce calda.
 - **Mo e Pidieffe sono confermati** il 30 dicembre. Mo è nero come il logo, con il tovagliolo giallo che porta scritto MO e la forchetta in mano. Pidieffe è un menu plastificato con la fascia rossa «PDF» in cima. Non si cambiano da un video all'altro.
-- Sulle grafiche si usa lo stesso Mo senza sfondo, in `social/mondo/ritagli/`. Nella chiusura «Scrivici MENU» c'è già.
+- Sulle grafiche si usa lo stesso Mo senza sfondo, in `social/mondo/ritagli/`. Nella chiusura «Scrivici MENU» c'è già, con tre piatti di tre locali demo diversi (Cornicetto, Nonna Dritta e Panmatto): la didascalia deve dire che i locali sono inventati.
 - I personaggi si devono riconoscere anche in mezzo schermo, circa 1080×900.
 - Loghi colorati, poster e adesivi sono approvati e già pronti: [marchio](marchio.md#varianti-poster-e-adesivi-già-pronti).
 
