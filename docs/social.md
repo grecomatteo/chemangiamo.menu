@@ -50,12 +50,13 @@ Fatte con ElevenLabs, piano gratis, modello `eleven_v4`. Sempre la stessa voce p
 
 ## Schede dei video
 
-Battute, scene e secondi stanno in [social/copioni.md](../social/copioni.md); Trovata in [social/lancio.md](../social/lancio.md#trovata). Nessun copione è ancora approvato: quando succede, si scrive qui.
+Battute, scene e secondi stanno in [social/copioni.md](../social/copioni.md); Trovata in [social/lancio.md](../social/lancio.md#trovata). Matteo ha scelto di provare in video le due versioni del primo; gli altri copioni non sono ancora approvati.
 
 | | Scopo: chi lo guarda capisce che | Secondi | Finale | Stato |
 | --- | --- | --- | --- | --- |
 | Trovata | Mo siamo noi, e rifacciamo i menu | Da misurare | Lungo | Proposta |
-| 1. Allarga | Il PDF fa faticare il cliente, il nostro menu no | 18 | Corto | Storia riscritta, in attesa di Matteo |
+| 1. Allarga, versione A | Il PDF fa faticare il cliente, il nostro menu no | 18 | Corto | Da provare in video, scelta di Matteo |
+| 1. Due tavoli, versione B | Lo stesso, con i due menu a confronto | 18 | Corto | Da provare in video, scelta di Matteo |
 | 2. Fermo al 2019 | Con noi il prezzo si cambia dal telefono | 16 | Corto | Proposta |
 | 3. Ottima scelta | Con noi un piatto finito si toglie con un tocco | 16 | Corto | Proposta |
 | 4. Trova il doppio cheddar | Nel nostro menu un piatto si trova subito | 17 | Lungo | Video di prova fatto |
@@ -69,7 +70,8 @@ Battute, scene e secondi stanno in [social/copioni.md](../social/copioni.md); Tr
 
 Si va avanti così, ma Matteo non ha ancora confermato.
 
-- **Apertura:** due immagini di attesa, poi Trovata e «Allarga» lo stesso giorno. Il 30 dicembre Matteo non sapeva ancora scegliere.
+- **Apertura:** due immagini di attesa, poi Trovata e la prima scenetta lo stesso giorno. Il 30 dicembre Matteo non sapeva ancora scegliere, e non è sicuro che «Allarga» vada bene per prima.
+- **Primo video:** si decide guardando le versioni A e B. La proposta è «Due tavoli», perché si capisce dal primo secondo.
 - **Data:** lunedì 1 febbraio 2027. Calendario, profili e risposte ai messaggi in [social/lancio.md](../social/lancio.md).
 - **Finale corto per le scenette e lungo per gli altri**, per vedere quale porta più messaggi.
 - **Nome dei profili:** `chemangiamo.menu`.
@@ -81,6 +83,7 @@ Mancano: i prezzi veri, chi risponde ai messaggi, un locale vero da filmare, il 
 | Che cosa | Perché |
 | --- | --- |
 | Una strada principale, con le altre di contorno | Matteo vuole provarle tutte e confrontarle |
+| «Il ristoratore che guarda», terza storia per il primo video | Matteo ha scelto le altre due |
 | Prima storia di «Allarga», solo battute e invito | Non si capiva lo scopo del video |
 | «Nessuno odia il QR» il primo giorno | Di QR e PDF parlano già tutti i concorrenti ([numeri](../social/copioni.md#con-chi-ci-confrontiamo)) |
 | Competere sul prezzo | Leggimenu ha un piano gratis per sempre: noi puntiamo sul menu fatto da noi, e bello |

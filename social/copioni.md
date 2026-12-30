@@ -35,7 +35,7 @@ Vale il messaggio privato e vale il commento. Risposta: «Ciao, grazie. Come si 
 
 ## Scenette
 
-### 1. Allarga
+### 1. Allarga, versione A
 
 Scritta all'inizio: **Il tuo menu in PDF, visto da un cliente.**
 
@@ -54,6 +54,26 @@ Scritta all'inizio: **Il tuo menu in PDF, visto da un cliente.**
 Didascalia: «Il ragù era buonissimo. Il menu un po' meno. I piatti e il locale sono inventati.»
 
 Il menu sul telefono è quello della demo `demo-nonna-dritta`, che ha le penne al ragù.
+
+### 1. Due tavoli, versione B
+
+Schermo diviso in due, uno sopra l'altro, con due scritte fisse: **Con il PDF** e **Con il nostro menu**. Parla un riquadro per volta, mai due sottotitoli insieme.
+
+| Secondo | Sopra, con il PDF | Sotto, con il nostro menu | Si dice |
+| --- | --- | --- | --- |
+| 0 | Mo e Pidieffe | Mo e un telefono con il nostro menu | Voce: «Stesso locale, stessa fame. Chi ordina prima?» |
+| 3 | Scritte minuscole | | Pidieffe: «Allarga.» |
+| 4,5 | | Mo tocca la foto | Mo: «Penne al ragù. Prese.» |
+| 6,5 | Una parola enorme | Il telefono si spegne, arriva il pane | Mo: «Rag.» Pidieffe: «Vai a destra.» |
+| 9 | Mo cerca ancora | Arriva il piatto | |
+| 10 | Mo si sporge e guarda nel riquadro sotto | Mo mangia | Mo sopra: «E quello cos'è?» |
+| 12 | | A bocca piena | Mo sotto: «Pagina quattro.» |
+| 14 | | Il nostro menu, da vicino | Voce: «Rifacciamo il menu del tuo locale.» |
+| 15,5 | Chiusura | | |
+
+Didascalia: «Stesse penne al ragù. I piatti e il locale sono inventati.»
+
+A e B si girano tutti e due. Prima di pubblicare si fanno vedere a due o tre ristoratori senza spiegare niente e si chiede che cosa vendiamo: esce per primo quello che si capisce meglio.
 
 ### 2. Fermo al 2019
 
