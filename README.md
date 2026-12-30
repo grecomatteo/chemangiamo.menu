@@ -44,5 +44,6 @@ Come viaggia una richiesta: `server/middleware/tenant.ts` legge il sottodominio 
 - [Aggiungere un template](docs/nuovo-template.md)
 - [Design system: colori, testi, componenti, movimento](docs/design-system.md)
 - [Marchio: logo, tono, social e stampa](docs/marchio.md)
+- [Social: scelte confermate per Instagram e TikTok](docs/social.md)
 - [VPS, tunnel Cloudflare e aggiornamenti](docs/vps.md)
 - [Piano](docs/piano.md) e [decisioni](docs/decisioni.md)
