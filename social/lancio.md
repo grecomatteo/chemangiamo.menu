@@ -1,6 +1,6 @@
 # Lancio
 
-Proposta, Matteo deve ancora approvarla. I copioni dei video stanno in [copioni.md](copioni.md).
+Proposta, Matteo deve ancora approvarla. A che punto è ogni video sta nelle [schede](../docs/social.md#schede-dei-video). I copioni dei video stanno in [copioni.md](copioni.md).
 
 La data proposta è lunedì 1 febbraio 2027. Se cambia, si spostano tutte le altre.
 
@@ -72,6 +72,7 @@ Storie della prima settimana: il video del giorno e un sondaggio, «Il tuo menu 
 | La O rientra a piccoli passi, con la bocca piena di lettere | Mo: «Che si mangia?» |
 | Mo si gira verso il logo e lo guarda troppo a lungo | Voce: «No. Fermo. È il logo.» |
 | Morso | Mo: «Ciao. Sono Mo.» |
+| Mo in trattoria, davanti al nostro menu sul telefono | Voce: «Lui ha fame. Noi rifacciamo il menu del tuo locale.» |
 | Chiusura | |
 
 Didascalia: «L'abbiamo trovata. Ha ancora fame.»

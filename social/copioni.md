@@ -4,6 +4,7 @@ Tre strade provate alla pari: scenette, menu rifatti, QR e PDF. Pubblico, tono e
 
 ## Regole per ogni video
 
+- **Si capisce che cosa facciamo e per chi.** Una scritta nei primi tre secondi dice di chi è il problema. Prima della chiusura si vede il nostro menu, o l'admin, che lo risolve. La chiusura dice «Rifacciamo il menu del tuo locale». Prova: chi non ci conosce lo guarda una volta e sa dire che cosa vendiamo. Se non lo sa dire, il video non esce.
 - **Dura 12-20 secondi.** Il primo fotogramma è già dentro la scena: niente logo, niente saluti.
 - **La prima frase promette qualcosa** e la risposta arriva solo alla fine.
 - **Ogni uno o due secondi cambia qualcosa:** inquadratura, battuta, zoom, suono.
@@ -28,26 +29,35 @@ La voce parte sull'ultima battuta e la frase si legge sempre intera. Due lunghez
 - **Menu rifatti, QR e PDF:** la voce dice tutta la frase, circa quattro secondi.
 - **Scenette:** la voce dice solo «Scrivici MENU», circa due secondi e mezzo. In un video corto un finale lungo fa scorrere via.
 
+In tutti e due i casi, sotto si legge «Rifacciamo il menu del tuo locale».
+
 Vale il messaggio privato e vale il commento. Risposta: «Ciao, grazie. Come si chiama il locale? Mandaci una foto o il link del menu e ti prepariamo i primi piatti.»
 
 ## Scenette
 
 ### 1. Allarga
 
+Scritta all'inizio: **Il tuo menu in PDF, visto da un cliente.**
+
 | Secondo | Si vede | Si dice |
 | --- | --- | --- |
 | 0 | Pidieffe riempie lo schermo, scritte minuscole | Pidieffe: «Allarga.» |
-| 1 | Mo strizza gli occhi | Mo: «Vedo delle formiche.» |
-| 2,5 | Due zoom, uno a battuta | Pidieffe: «Di più.» «Di più.» |
-| 5 | Una parola enorme esce dallo schermo | Mo: «Rag.» |
-| 6 | L'immagine scorre | Pidieffe: «Vai a destra.» Mo: «Ù.» |
-| 8 | | Mo: «Ragù. Con cosa?» Pidieffe: «Torna a sinistra.» |
-| 10 | Un piatto passa verso un altro tavolo, Mo lo segue con gli occhi | Mo: «E quello cos'è?» Pidieffe: «Pagina quattro.» |
-| 12,5 | Chiusura | |
+| 1,5 | Mo strizza gli occhi | Mo: «Vedo delle formiche.» |
+| 3 | Zoom, una parola enorme esce dallo schermo | Pidieffe: «Di più.» Mo: «Rag.» |
+| 5 | L'immagine scorre | Pidieffe: «Vai a destra.» Mo: «Ù.» |
+| 7 | Un piatto passa verso un altro tavolo, Mo lo segue con gli occhi | Mo: «E quello cos'è?» Pidieffe: «Pagina quattro.» |
+| 9,5 | Si accende un telefono con il nostro menu: foto grande, penne al ragù, prezzo | Voce: «Noi il menu te lo rifacciamo così.» |
+| 12 | Mo tocca la foto | Mo: «Quello. Lo prendo.» |
+| 13,5 | Pidieffe si sporge a guardare | Pidieffe: «Ha pure la foto.» |
+| 15 | Chiusura | |
 
-Didascalia: «Il ragù era buonissimo. Dicono. I piatti del finale sono di un locale inventato.»
+Didascalia: «Il ragù era buonissimo. Il menu un po' meno. I piatti e il locale sono inventati.»
+
+Il menu sul telefono è quello della demo `demo-nonna-dritta`, che ha le penne al ragù.
 
 ### 2. Fermo al 2019
+
+Scritta all'inizio: **Il tuo menu, quando cambia un prezzo.**
 
 | Secondo | Si vede | Si dice |
 | --- | --- | --- |
@@ -55,13 +65,15 @@ Didascalia: «Il ragù era buonissimo. Dicono. I piatti del finale sono di un lo
 | 2 | Mo punta un piatto | Mo: «Carbonara, 8 euro. Presa.» |
 | 4 | | Pidieffe: «Otto era nel 2019.» Mo: «E oggi?» |
 | 6 | Stacca un'etichetta, ne trova un'altra, poi un'altra | Pidieffe: «Nove. Dieci. Undici.» |
-| 9 | | Mo: «Prendo solo il pane.» Pidieffe: «Il pane è nel coperto.» |
-| 11 | Silenzio, poi Pidieffe stacca un'altra etichetta | Mo: «E il coperto?» |
-| 13 | Chiusura | |
+| 8,5 | Il nostro admin sul telefono: 8 diventa 11, il menu cambia subito | Voce: «Con noi il prezzo lo cambi dal telefono.» |
+| 11,5 | Mo guarda il menu nuovo | Mo: «Undici. La prendo lo stesso.» |
+| 13,5 | Chiusura | |
 
-Didascalia: «Da noi il prezzo lo cambi dal telefono. Il QR resta quello.»
+Didascalia: «Cambi il prezzo, il QR resta quello. Il locale di questo video è inventato.»
 
 ### 3. Ottima scelta
+
+Scritta all'inizio: **Il tuo menu, quando un piatto finisce.**
 
 | Secondo | Si vede | Si dice |
 | --- | --- | --- |
@@ -71,7 +83,7 @@ Didascalia: «Da noi il prezzo lo cambi dal telefono. Il QR resta quello.»
 | 4,5 | Ancora più veloce | Mo: «La cheesecake.» «Ottima scelta.» Campanello. |
 | 6 | Pausa | Mo: «Che cosa è rimasto?» Pidieffe: «Io.» |
 | 8 | Mo gli morde un angolo del foglio | Mo: «Sa di stampante.» |
-| 10 | Il nostro admin: un tocco, «Esaurito» | Voce: «Un piatto finito si toglie con un tocco.» |
+| 10 | Il nostro admin: un tocco, «Esaurito» | Voce: «Con noi un piatto finito si toglie con un tocco.» |
 | 13 | Chiusura | |
 
 Didascalia: «Il tiramisù è finito. Il menu non lo sa.» Prende il posto della bozza `tiramisu`.
@@ -85,6 +97,8 @@ Didascalia: «Il tiramisù è finito. Il menu non lo sa.» Prende il posto della
 Didascalia: «Con il PDF, quanto ci hai messo? Il locale è inventato, il problema no.»
 
 ### 5. Neanche un piatto
+
+Scritta all'inizio: **Il menu di un locale, rifatto da noi.**
 
 | Secondo | Si vede | Si dice |
 | --- | --- | --- |
@@ -124,7 +138,8 @@ Se non c'è ancora un locale, al suo posto esce «Il caffè è passato a 1,30»:
 | 6 | Un pacco | «Ci ritiri i pacchi.» |
 | 8 | Un tavolo. Si inquadra il QR, esce Pidieffe | «Poi ti siedi a mangiare.» Pidieffe: «Allarga.» |
 | 11 | Titolo pieno | Voce: «Nessuno odia il QR. Odiano quello che ci trovano dentro.» |
-| 14 | Chiusura | |
+| 14 | Stesso tavolo, stesso QR: si apre il nostro menu | Voce: «Noi ci mettiamo un menu che si legge.» |
+| 16 | Chiusura | |
 
 Didascalia: «Il QR non ha colpe.»
 
